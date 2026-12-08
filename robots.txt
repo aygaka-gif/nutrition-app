@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://aygaka-gif.github.io/nutrition-app/sitemap.xml
