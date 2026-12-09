@@ -1,0 +1,55 @@
+{
+  "id": "/nutrition-app/",
+  "name": "Nutrition Eye Pro",
+  "short_name": "Nutrition Eye",
+  "description": "منصة التغذية العلاجية وتخطيط الوجبات الذكية للصيادلة وأخصائيي التغذية — 300 صنف غذائي، أنظمة الماكروز والسايكل، وفحص التداخلات الدوائية.",
+  "start_url": "/nutrition-app/?source=pwa",
+  "scope": "/nutrition-app/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0f766e",
+  "background_color": "#f8fafc",
+  "categories": ["health", "medical", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "إنشاء خطة تغذية",
+      "short_name": "خطة جديدة",
+      "url": "/nutrition-app/?source=pwa",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
