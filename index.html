@@ -1643,6 +1643,7 @@ async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
                 <div class="tips-box" id="clinicalTips">
                     <h5 data-i18n="tipsTitle">⚠️ إرشادات السلامة الطبية وتوجيهات الحالات الخاصة:</h5>
                     <ul id="tipsList"><li>تم تلوين الأغذية بناءً على التوجيه الإكلينيكي للحالة المحددة.</li></ul>
+                    <p id="clinicalRefNotice" data-i18n="clinicalRefNotice" style="margin-top:10px; padding-top:8px; border-top:1px dashed #fcd34d; font-size:11px; color:#78350f; line-height:1.6;">📚 المرجع والتحديث: القيم الغذائية تقديرات مرجعية لحصص قياسية وليست بديلاً عن بطاقة المنتج أو التقييم السريري الفردي، خصوصاً لمرضى الكلى والكبد والسكري والأطفال ومن يتناولون مميعات الدم (مثل Warfarin). آخر تحديث للبيانات: ديسمبر 2026.</p>
                 </div>
 
                 <h4 data-i18n="tableTitle" style="margin-top: 20px; font-size: 14px; color: var(--dark);">جدول الوجبات والبدائل مع التدقيق اللحظي:</h4>
@@ -1860,6 +1861,7 @@ const I18N = {
         suppTitle: "التوصيات والرعاية الصيدلانية بالمكملات الغذائية المقترحة:",
         tipsTitle: "⚠️ إرشادات السلامة الطبية وتوجيهات الحالات الخاصة:",
         tipsDefault: "تم تلوين الأغذية بناءً على التوجيه الإكلينيكي للحالة المحددة.",
+        clinicalRefNotice: "📚 المرجع والتحديث: القيم الغذائية تقديرات مرجعية لحصص قياسية وليست بديلاً عن بطاقة المنتج أو التقييم السريري الفردي، خصوصاً لمرضى الكلى والكبد والسكري والأطفال ومن يتناولون مميعات الدم (مثل Warfarin). آخر تحديث للبيانات: ديسمبر 2026.",
         tableTitle: "جدول الوجبات والبدائل مع التدقيق اللحظي:",
         btnPrint: "طباعة التقرير / حفظ PDF",
         btnWa: "إرسال عبر واتساب العيادة",
@@ -2088,6 +2090,7 @@ const I18N = {
         suppTitle: "Suggested Pharmaceutical & Supplement Care:",
         tipsTitle: "⚠️ Clinical Safety Guidelines & Special Conditions:",
         tipsDefault: "Foods are color-coded based on clinical guidance for the selected condition(s).",
+        clinicalRefNotice: "📚 Reference & Update: Nutritional values are standard serving estimates and do not replace product labels or individualized clinical evaluation—especially for CKD, liver disease, diabetes, pediatrics, or anticoagulant therapy (e.g., Warfarin). Last data update: December 2026.",
         tableTitle: "Daily Meal Plan & Exchanges (Live Recalculation):",
         btnPrint: "Print Report / Save PDF",
         btnWa: "Send via Clinic WhatsApp",
@@ -3779,6 +3782,7 @@ const EXTRA_I18N = {
         suppTitle: "Compléments alimentaires suggérés :",
         tipsTitle: "⚠️ Conseils de sécurité clinique :",
         tipsDefault: "Aliments classés par couleur selon les conditions sélectionnées.",
+        clinicalRefNotice: "📚 Référence : Les valeurs nutritionnelles sont des estimations standard et ne remplacent pas l'étiquette du produit ni un avis clinique personnalisé (insuffisance rénale, diabète, foie, pédiatrie, anticoagulants). Dernière mise à jour : décembre 2026.",
         tableTitle: "Plan de repas quotidien (recalcul en direct) :",
         btnPrint: "Imprimer / Enregistrer PDF",
         btnWa: "Envoyer via WhatsApp",
@@ -3887,6 +3891,7 @@ const EXTRA_I18N = {
         suppTitle: "Önerilen Takviyeler:",
         tipsTitle: "⚠️ Klinik Güvenlik Rehberi:",
         tipsDefault: "Besinler seçilen duruma göre renklendirilmiştir.",
+        clinicalRefNotice: "📚 Kaynak ve Güncelleme: Besin değerleri standart porsiyon tahminleridir; ürün etiketlerinin veya bireysel klinik değerlendirmenin (böbrek, karaciğer, diyabet, çocuklar, kan sulandırıcılar) yerini tutmaz. Son güncelleme: Aralık 2026.",
         tableTitle: "Günlük Öğün Planı (Anlık Hesaplama):",
         btnPrint: "Yazdır / PDF Kaydet",
         btnWa: "WhatsApp ile Gönder",
