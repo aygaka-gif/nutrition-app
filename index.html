@@ -781,6 +781,46 @@
         html[dir="ltr"] .floating-wa { right: auto; left: 22px; }
         html[dir="ltr"] .print-header-branding .clinic-details { text-align: right; }
         html[dir="ltr"] .fdi-card-ltr { border-right: 1px solid var(--border-color) !important; border-left: 5px solid var(--primary) !important; }
+
+        /* Global Country Selector */
+        .country-btn {
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            color: var(--dark);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .country-btn:hover { border-color: var(--primary); background: var(--light); }
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .country-card {
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 10px;
+            background: #f8fafc;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .country-card:hover, .country-card.active {
+            border-color: var(--primary);
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+        .country-card .flag { font-size: 28px; display: block; margin-bottom: 6px; }
+        .country-card strong { display: block; font-size: 13px; color: var(--text-main); }
+        .country-card span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
@@ -1246,6 +1286,7 @@ async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
             </div>
             <div class="header-actions">
                 <span class="sub-pill" id="activePlanBadge"><i class="fa-solid fa-crown"></i> اشتراك نشط</span>
+                <button type="button" class="country-btn" id="headerCountryBtn" onclick="openCountryModal()" title="Select Country"><span id="headerCountryFlag">🇪🇬</span> <span id="headerCountryCode">EG</span></button>
                 <button type="button" class="lang-switch-btn" onclick="toggleLanguage()"><i class="fa-solid fa-language"></i> <span class="lang-toggle-label">English</span></button>
                 <button type="button" class="action-btn" onclick="toggleSettings()"><i class="fa-solid fa-gear"></i> <span data-i18n="btnSettings">إعدادات الصيدلية</span></button>
                 <button type="button" class="action-btn" id="cloudAuthBtn" onclick="openCloudAuthModal()"><i class="fa-solid fa-cloud"></i> <span id="cloudAuthBtnLabel">حساب العيادة</span></button>
@@ -3661,6 +3702,362 @@ document.addEventListener("DOMContentLoaded", function() {
         if (savedLang && (savedLang === "ar" || savedLang === "en")) setLanguage(savedLang);
     } catch (e) {}
 });
+
+// ==================== GLOBAL COUNTRY & MULTI-LANGUAGE ENGINE (7 COUNTRIES) ====================
+const COUNTRY_STORAGE_KEY = "nutrition_eye_country";
+const GLOBAL_COUNTRIES = [
+    { code: "eg", flag: "🇪🇬", name: "مصر", sub: "العربية • 300 صنف", lang: "ar", dir: "rtl", file: "foods/eg.json" },
+    { code: "sa", flag: "🇸🇦", name: "السعودية", sub: "العربية • 328 صنف", lang: "ar", dir: "rtl", file: "foods/sa.json" },
+    { code: "ae", flag: "🇦🇪", name: "الإمارات / الخليج", sub: "العربية • 321 صنف", lang: "ar", dir: "rtl", file: "foods/ae.json" },
+    { code: "us", flag: "🇺🇸", name: "United States", sub: "English • 329 foods", lang: "en", dir: "ltr", file: "foods/us.json" },
+    { code: "gb", flag: "🇬🇧", name: "United Kingdom", sub: "English • 321 foods", lang: "en", dir: "ltr", file: "foods/gb.json" },
+    { code: "fr", flag: "🇫🇷", name: "France", sub: "Français • 376 aliments", lang: "fr", dir: "ltr", file: "foods/fr.json" },
+    { code: "tr", flag: "🇹🇷", name: "Türkiye", sub: "Türkçe • 358 besin", lang: "tr", dir: "ltr", file: "foods/tr.json" }
+];
+
+const EXTRA_I18N = {
+    fr: {
+        toggleLabel: "العربية",
+        pageTitleTag: "Nutrition Eye Pro | Nutrition Clinique & Soins Pharmaceutiques",
+        appSubTitle: "Nutrition Eye Pro | Plateforme de nutrition clinique",
+        btnSettings: "Paramètres",
+        btnSaveFile: "Enregistrer",
+        btnPackages: "Forfaits",
+        tabGeneral: "Général & Audit",
+        tabThinness: "Prise de poids",
+        tabChildThinness: "Enfant (3-10 ans)",
+        tabAdolescentThinness: "Ado (11-18 ans)",
+        tabChildObesity: "Obésité infantile",
+        tabLunchbox: "Boîte repas",
+        tabFitness: "Programme Fitness",
+        tabTaichi: "Tai Chi",
+        tabFdi: "Interactions Médicaments",
+        tabBarcode: "Code-barres",
+        tabPlate: "Analyse d'assiette",
+        tabReminders: "Rappels repas",
+        lblName: "Nom complet :",
+        phName: "Entrez le nom",
+        lblAge: "Âge :",
+        lblGender: "Sexe :",
+        optMale: "Homme",
+        optFemale: "Femme",
+        lblWeight: "Poids (kg) :",
+        lblHeight: "Taille (cm) :",
+        lblActivity: "Niveau d'activité :",
+        act1: "Sédentaire",
+        act2: "Légèrement actif (1-3 j/sem)",
+        act3: "Modérément actif (3-5 j/sem)",
+        act4: "Très actif (quotidien)",
+        lblGoal: "Objectif principal :",
+        lblCycling: "Distribution des macros :",
+        cyc1: "Cyclage intelligent (Glucides + Protéines)",
+        cyc2: "Macros équilibrées",
+        cyc3: "Riche en protéines / Pauvre en glucides",
+        lblConditions: 'Conditions médicales <span style="font-size:11px; color:var(--primary);">(Sélection multiple)</span> :',
+        lblHistory: "Antécédents médicaux / Notes :",
+        phHistory: "Notes cliniques...",
+        btnGenerate: "Calculer et générer le plan sur 6 jours",
+        resultHeader: "Rapport nutritionnel & Plan sur 6 jours",
+        legendGreen: "Vert : Idéal",
+        legendBlue: "Bleu : Autorisé",
+        legendRed: "Rouge : Déconseillé",
+        cardProtein: "Protéines cibles",
+        cardCarb: "Glucides cibles",
+        cardFat: "Lipides cibles",
+        suppTitle: "Compléments alimentaires suggérés :",
+        tipsTitle: "⚠️ Conseils de sécurité clinique :",
+        tipsDefault: "Aliments classés par couleur selon les conditions sélectionnées.",
+        tableTitle: "Plan de repas quotidien (recalcul en direct) :",
+        btnPrint: "Imprimer / Enregistrer PDF",
+        btnWa: "Envoyer via WhatsApp",
+        dayWord: "Jour",
+        targetWord: "Cible",
+        actualWord: "Réel",
+        calUnit: "kcal",
+        kcalDay: "kcal/jour",
+        gramUnit: "g",
+        gShort: "g",
+        cShort: "G",
+        pShort: "P",
+        fShort: "L",
+        carbLabel: "Glucides",
+        protLabel: "Protéines",
+        fatLabel: "Lipides",
+        mealBreakfast: "🍳 Petit-déjeuner :",
+        mealSnack1: "🥜 Collation 1 :",
+        mealLunch: "🍲 Déjeuner :",
+        mealSnack2: "🥛 Collation 2 :",
+        mealDinner: "🥗 Dîner :",
+        demoBadge: "Mode Aperçu",
+        defaultPharmacy: "Pharmacie Dr. Ayman Gamal",
+        defaultDoctor: "Dr. Ayman Gamal El-Din Kamel",
+        defaultAddress: "3 St 257, Maadi, Le Caire",
+        defaultSlogan: "Soins pharmaceutiques & nutrition clinique",
+        defaultPatient: "Patient",
+        plateTitle: "Analyse d'assiette par photo",
+        plateDesc: "Prenez ou importez une photo de votre repas pour estimer les calories.",
+        plateUploadBtn: "Appuyez pour photographier ou importer une image",
+        plateAiBtn: "Analyser avec l'IA",
+        plateCalcBtn: "Calculer les calories",
+        remTitle: "Rappels des horaires de repas",
+        remSaveBtn: "Enregistrer les rappels",
+        remBreakfast: "🍳 Petit-déjeuner",
+        remLunch: "🍲 Déjeuner",
+        remSnack1: "🥜 Collation après-midi",
+        remSnack2: "🥛 Collation soir",
+        remDinner: "🥗 Dîner",
+        conditions: {
+            none: "Normal / Aucune pathologie",
+            dm: "Diabète",
+            prediabetes: "Prédiabète",
+            hypertension: "Hypertension",
+            celiac: "Maladie cœliaque (Sans gluten)",
+            g6pd: "Déficit en G6PD (Favisme)",
+            gout: "Goutte",
+            ckd: "Insuffisance rénale chronique",
+            pe: "Embolie pulmonaire (Alerte Vit. K)",
+            iron_anemia: "Anémie ferriprive",
+            b12_deficiency: "Carence en vitamine B12",
+            vit_d_deficiency: "Carence en vitamine D",
+            gerd: "Reflux gastro-œsophagien (RGO)",
+            ibs: "Syndrome de l'intestin irritable",
+            fatty_liver: "Stéatose hépatique"
+        }
+    },
+    tr: {
+        toggleLabel: "العربية",
+        pageTitleTag: "Nutrition Eye Pro | Klinik Beslenme ve Eczacılık Platformu",
+        appSubTitle: "Nutrition Eye Pro | Klinik Beslenme Platformu",
+        btnSettings: "Ayarlar",
+        btnSaveFile: "Kaydet",
+        btnPackages: "Paketler",
+        tabGeneral: "Genel ve Analiz",
+        tabThinness: "Kilo Alma",
+        tabChildThinness: "Çocuk (3-10)",
+        tabAdolescentThinness: "Genç (11-18)",
+        tabChildObesity: "Çocuk Obezitesi",
+        tabLunchbox: "Beslenme Çantası",
+        tabFitness: "Fitness Programı",
+        tabTaichi: "Tai Chi",
+        tabFdi: "İlaç-Besin Etkileşimi",
+        tabBarcode: "Barkod Tarayıcı",
+        tabPlate: "Tabak Fotoğraf Analizi",
+        tabReminders: "Öğün Hatırlatıcı",
+        lblName: "Ad Soyad:",
+        phName: "Adınızı girin",
+        lblAge: "Yaş:",
+        lblGender: "Cinsiyet:",
+        optMale: "Erkek",
+        optFemale: "Kadın",
+        lblWeight: "Kilo (kg):",
+        lblHeight: "Boy (cm):",
+        lblActivity: "Aktivite Düzeyi:",
+        act1: "Hareketsiz",
+        act2: "Hafif aktif (1-3 gün/hafta)",
+        act3: "Orta aktif (3-5 gün/hafta)",
+        act4: "Çok aktif (her gün)",
+        lblGoal: "Ana Hedef:",
+        lblCycling: "Makro Dağılımı:",
+        cyc1: "Akıllı Döngü (Karbonhidrat + Protein)",
+        cyc2: "Dengeli Makrolar",
+        cyc3: "Yüksek Protein / Düşük Karbonhidrat",
+        lblConditions: 'Tıbbi Durumlar <span style="font-size:11px; color:var(--primary);">(Çoklu seçim)</span>:',
+        lblHistory: "Tıbbi Geçmiş / Notlar:",
+        phHistory: "Klinik notlar...",
+        btnGenerate: "6 Günlük Beslenme Planı Oluştur",
+        resultHeader: "Beslenme Raporu ve 6 Günlük Plan",
+        legendGreen: "Yeşil: İdeal",
+        legendBlue: "Mavi: Uygun",
+        legendRed: "Kırmızı: Önerilmez",
+        cardProtein: "Hedef Protein",
+        cardCarb: "Hedef Karbonhidrat",
+        cardFat: "Hedef Yağ",
+        suppTitle: "Önerilen Takviyeler:",
+        tipsTitle: "⚠️ Klinik Güvenlik Rehberi:",
+        tipsDefault: "Besinler seçilen duruma göre renklendirilmiştir.",
+        tableTitle: "Günlük Öğün Planı (Anlık Hesaplama):",
+        btnPrint: "Yazdır / PDF Kaydet",
+        btnWa: "WhatsApp ile Gönder",
+        dayWord: "Gün",
+        targetWord: "Hedef",
+        actualWord: "Gerçek",
+        calUnit: "kcal",
+        kcalDay: "kcal/gün",
+        gramUnit: "g",
+        gShort: "g",
+        cShort: "K",
+        pShort: "P",
+        fShort: "Y",
+        carbLabel: "Karbonhidrat",
+        protLabel: "Protein",
+        fatLabel: "Yağ",
+        mealBreakfast: "🍳 Kahvaltı:",
+        mealSnack1: "🥜 Ara Öğün 1:",
+        mealLunch: "🍲 Öğle Yemeği:",
+        mealSnack2: "🥛 Ara Öğün 2:",
+        mealDinner: "🥗 Akşam Yemeği:",
+        demoBadge: "Önizleme Modu",
+        defaultPharmacy: "Dr. Ayman Gamal Eczanesi",
+        defaultDoctor: "Dr. Ayman Gamal El-Din Kamel",
+        defaultAddress: "3 St 257, Maadi, Kahire",
+        defaultSlogan: "Eczacılık Bakımı ve Klinik Beslenme",
+        defaultPatient: "Danışan",
+        plateTitle: "Fotoğraftan Tabak Kalori Analizi",
+        plateDesc: "Kalori tahmini için öğün fotoğrafınızı çekin veya yükleyin.",
+        plateUploadBtn: "Fotoğraf çekmek veya yüklemek için dokunun",
+        plateAiBtn: "Yapay Zeka ile Analiz Et",
+        plateCalcBtn: "Kalori Hesapla",
+        remTitle: "Günlük Öğün Hatırlatıcıları",
+        remSaveBtn: "Hatırlatıcıları Kaydet",
+        remBreakfast: "🍳 Kahvaltı",
+        remLunch: "🍲 Öğle",
+        remSnack1: "🥜 İkindi Ara Öğünü",
+        remSnack2: "🥛 Akşam Ara Öğünü",
+        remDinner: "🥗 Akşam Yemeği",
+        conditions: {
+            none: "Normal / Kronik hastalık yok",
+            dm: "Diyabet",
+            prediabetes: "Prediyabet",
+            hypertension: "Hipertansiyon",
+            celiac: "Çölyak (Glutensiz)",
+            g6pd: "G6PD Eksikliği (Favizm)",
+            gout: "Gut",
+            ckd: "Kronik Böbrek Hastalığı",
+            pe: "Pulmoner Emboli (K Vit. Uyarısı)",
+            iron_anemia: "Demir Eksikliği Anemisi",
+            b12_deficiency: "B12 Vitamini Eksikliği",
+            vit_d_deficiency: "D Vitamini Eksikliği",
+            gerd: "Reflü (GERD)",
+            ibs: "İrritabl Bağırsak Sendromu",
+            fatty_liver: "Karaciğer Yağlanması"
+        }
+    }
+};
+
+// Merge FR & TR packs into I18N safely (inheriting English fallbacks for any omitted key)
+Object.keys(EXTRA_I18N).forEach(code => {
+    I18N[code] = Object.assign({}, I18N.en, EXTRA_I18N[code]);
+    if (typeof modeConfigsI18n !== "undefined" && !modeConfigsI18n[code]) {
+        modeConfigsI18n[code] = modeConfigsI18n.en;
+    }
+});
+
+// Override setLanguage to support ar / en / fr / tr
+const _baseSetLanguage = setLanguage;
+setLanguage = function(lang) {
+    const allowed = ["ar", "en", "fr", "tr"];
+    const target = allowed.includes(lang) ? lang : "ar";
+    currentLang = target;
+    try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = (currentLang === "ar") ? "rtl" : "ltr";
+    document.title = t("pageTitleTag");
+
+    document.querySelectorAll(".lang-toggle-label").forEach(el => {
+        el.innerText = t("toggleLabel");
+    });
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[currentLang] && I18N[currentLang][key] !== undefined) el.innerText = I18N[currentLang][key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (I18N[currentLang] && I18N[currentLang][key] !== undefined) el.innerHTML = I18N[currentLang][key];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (I18N[currentLang] && I18N[currentLang][key] !== undefined) el.placeholder = I18N[currentLang][key];
+    });
+    const condSel = document.getElementById("medicalCondition");
+    if (condSel && I18N[currentLang].conditions) {
+        Array.from(condSel.options).forEach(opt => {
+            if (I18N[currentLang].conditions[opt.value]) opt.text = I18N[currentLang].conditions[opt.value];
+        });
+    }
+    applyPharmacyConfig();
+    switchMode(currentMode);
+    searchInteractions();
+    if (typeof populatePlateDropdowns === "function") populatePlateDropdowns();
+    if (typeof renderMealReminders === "function") renderMealReminders();
+    if (document.getElementById("resultBox") && document.getElementById("resultBox").style.display === "block") {
+        generatePlan();
+    }
+};
+
+let currentCountryCode = "eg";
+const _originalFoodDataBackup = JSON.parse(JSON.stringify(foodExchangesData));
+
+function renderCountryCards() {
+    const grid = document.getElementById("countryCardsGrid");
+    if (!grid) return;
+    grid.innerHTML = GLOBAL_COUNTRIES.map(c => `
+        <div class="country-card ${c.code === currentCountryCode ? 'active' : ''}" onclick="selectCountry('${c.code}')">
+            <span class="flag">${c.flag}</span>
+            <strong>${c.name}</strong>
+            <span>${c.sub}</span>
+        </div>
+    `).join("");
+}
+
+function openCountryModal() {
+    renderCountryCards();
+    const m = document.getElementById("countrySelectModal");
+    if (m) m.classList.add("open");
+}
+
+function closeCountryModal() {
+    const m = document.getElementById("countrySelectModal");
+    if (m) m.classList.remove("open");
+}
+
+async function selectCountry(code, silent = false) {
+    const cfg = GLOBAL_COUNTRIES.find(c => c.code === code) || GLOBAL_COUNTRIES[0];
+    currentCountryCode = cfg.code;
+    try { localStorage.setItem(COUNTRY_STORAGE_KEY, cfg.code); } catch (e) {}
+
+    const flagEl = document.getElementById("headerCountryFlag");
+    const codeEl = document.getElementById("headerCountryCode");
+    if (flagEl) flagEl.innerText = cfg.flag;
+    if (codeEl) codeEl.innerText = cfg.code.toUpperCase();
+
+    const statusEl = document.getElementById("countryLoadStatus");
+    if (statusEl && !silent) statusEl.innerText = "Loading " + cfg.name + " food database...";
+
+    try {
+        const res = await fetch(cfg.file);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const pack = await res.json();
+        if (pack && pack.categories) {
+            Object.keys(pack.categories).forEach(cat => {
+                foodExchangesData[cat] = pack.categories[cat];
+            });
+        }
+        if (statusEl) statusEl.innerText = `${cfg.flag} ${cfg.name} (${pack.total_items || 300}+ items loaded)`;
+    } catch (e) {
+        // Fallback cleanly to embedded base dataset if served without foods/ folder
+        Object.keys(_originalFoodDataBackup).forEach(cat => {
+            foodExchangesData[cat] = _originalFoodDataBackup[cat];
+        });
+        if (statusEl) statusEl.innerText = `${cfg.flag} ${cfg.name} (Offline base loaded)`;
+    }
+
+    setLanguage(cfg.lang);
+    renderCountryCards();
+    if (!silent) {
+        closeCountryModal();
+        showToast(`${cfg.flag} ${cfg.name} (${cfg.lang.toUpperCase()})`, "success");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    let savedCountry = null;
+    try { savedCountry = localStorage.getItem(COUNTRY_STORAGE_KEY); } catch (e) {}
+    if (savedCountry && GLOBAL_COUNTRIES.some(c => c.code === savedCountry)) {
+        selectCountry(savedCountry, true);
+    } else {
+        setTimeout(() => { openCountryModal(); }, 350);
+    }
+});
 </script>
 <script src="play-store-safe.js"></script>
 
@@ -3890,5 +4287,19 @@ async function handleDeletePatientCloud(id) {
 }
 document.addEventListener("DOMContentLoaded", () => { setTimeout(syncCloudAuthUI, 400); });
 </script>
+
+<!-- ==================== GLOBAL COUNTRY SELECTOR MODAL ==================== -->
+<div class="modal-backdrop" id="countrySelectModal" style="z-index: 9998;">
+    <div class="modal-box" style="max-width: 560px;">
+        <button type="button" class="modal-close" onclick="closeCountryModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div style="text-align:center; margin-bottom:10px;">
+            <div style="font-size:30px; margin-bottom:4px;">🌍</div>
+            <h3 style="font-size:19px; font-weight:900; color:var(--dark);">Select Your Country / اختر بلدك</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Language &amp; 300+ local food items switch automatically.<br>تتحول اللغة وقاعدة الطعام (أكثر من 300 صنف) تلقائياً حسب بلدك.</p>
+        </div>
+        <div class="country-grid" id="countryCardsGrid"></div>
+        <div id="countryLoadStatus" style="font-size:12px; text-align:center; color:var(--primary); font-weight:700; min-height:18px;"></div>
+    </div>
+</div>
 </body>
 </html>
