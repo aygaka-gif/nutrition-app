@@ -5,7 +5,7 @@
   "flag": "🇬🇧",
   "native_lang": "en",
   "dir": "ltr",
-  "total_items": 321,
+  "total_items": 258,
   "note": "Standard reference estimates per typical serving.",
   "categories": {
     "starch": [
@@ -82,22 +82,6 @@
         "green"
       ],
       [
-        "[Gluten] 1/2 Egyptian Baladi Pita",
-        80,
-        15,
-        3,
-        0,
-        "blue"
-      ],
-      [
-        "[Gluten] 1 Whole Egyptian Baladi Pita",
-        160,
-        30,
-        6,
-        0,
-        "blue"
-      ],
-      [
         "[Gluten] 1 Slice White Toast",
         80,
         15,
@@ -106,43 +90,11 @@
         "blue"
       ],
       [
-        "[Gluten] 1 Medium Samoli / Fino Roll",
-        160,
-        30,
-        6,
-        2,
-        "blue"
-      ],
-      [
-        "[Gluten] 1 Small Egyptian Simit",
-        200,
-        38,
-        6,
-        3,
-        "blue"
-      ],
-      [
         "[Gluten] 1 Cup Cooked Pasta",
         160,
         30,
         6,
         0,
-        "blue"
-      ],
-      [
-        "[Gluten] 1 Plate Pasta Béchamel (200g)",
-        350,
-        32,
-        14,
-        18,
-        "blue"
-      ],
-      [
-        "[Gluten] 1 Medium Egyptian Koshari Bowl (250g)",
-        380,
-        65,
-        12,
-        8,
         "blue"
       ],
       [
@@ -216,70 +168,6 @@
         4,
         1,
         "green"
-      ],
-      [
-        "1 Plate Stuffed Vegetables / Mahshi (8-10 pcs)",
-        320,
-        45,
-        7,
-        12,
-        "blue"
-      ],
-      [
-        "[Gluten-Free] 1 Cup Cooked Taro (150g)",
-        115,
-        25,
-        2,
-        0,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Chicken Machboos (250g)",
-        380,
-        45,
-        22,
-        12,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Meat Thareed (250g)",
-        340,
-        35,
-        18,
-        14,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Meat Harees (200g)",
-        310,
-        30,
-        16,
-        12,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Meat & Veg Margoog (250g)",
-        320,
-        40,
-        18,
-        10,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Chicken Madrouba (250g)",
-        330,
-        38,
-        20,
-        11,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Balaleet with Egg (150g)",
-        290,
-        42,
-        8,
-        10,
-        "blue"
       ]
     ],
     "legumes": [
@@ -306,14 +194,6 @@
         6,
         0.6,
         "green"
-      ],
-      [
-        "[High Potassium] 1/2 Cup Foul Medames (Light Oil)",
-        120,
-        15,
-        7,
-        3,
-        "blue"
       ],
       [
         "[High Potassium] 1/2 Cup Cooked Yellow/Green Lentils",
@@ -354,30 +234,6 @@
         5,
         0.4,
         "green"
-      ],
-      [
-        "1/2 Cup Boiled Salted Lupini Beans",
-        100,
-        8,
-        13,
-        3,
-        "blue"
-      ],
-      [
-        "2 Oven-Baked Falafel Patties",
-        140,
-        14,
-        5,
-        7,
-        "blue"
-      ],
-      [
-        "2 Traditional Fried Egyptian Falafel",
-        210,
-        14,
-        5,
-        15,
-        "blue"
       ]
     ],
     "protein": [
@@ -518,22 +374,6 @@
         "blue"
       ],
       [
-        "90g Grilled Venison",
-        175,
-        0,
-        24,
-        8,
-        "green"
-      ],
-      [
-        "90g Grilled Ostrich Meat",
-        160,
-        0,
-        23,
-        7,
-        "green"
-      ],
-      [
         "90g Cooked Turkey",
         170,
         0,
@@ -558,27 +398,11 @@
         "blue"
       ],
       [
-        "100g Cottage / Quraish Cheese (Oil-Free)",
-        80,
-        3,
-        11,
-        2,
-        "green"
-      ],
-      [
         "100g Cooked Beef Liver",
         175,
         1,
         26,
         7,
-        "blue"
-      ],
-      [
-        "[Gluten Coating] 1 Fried Breaded Chicken Escalope (100g)",
-        260,
-        12,
-        18,
-        15,
         "blue"
       ],
       [
@@ -598,38 +422,6 @@
         "green"
       ],
       [
-        "[Processed] 3 Slices Beef Luncheon (60g)",
-        180,
-        2,
-        8,
-        15,
-        "blue"
-      ],
-      [
-        "[Processed] 3 Slices Chicken Luncheon (60g)",
-        150,
-        3,
-        9,
-        11,
-        "blue"
-      ],
-      [
-        "[Cured Meat] 50g Pastirma / Basturma",
-        130,
-        1,
-        14,
-        8,
-        "blue"
-      ],
-      [
-        "[Canned] 100g Corned Beef",
-        250,
-        0,
-        16,
-        20,
-        "blue"
-      ],
-      [
         "[Canned] 1 Can Drained Sardines (100g)",
         208,
         0,
@@ -646,51 +438,11 @@
         "green"
       ],
       [
-        "[Cheese] 30g Istanboli White Cheese",
-        100,
-        1,
-        5,
-        8,
-        "blue"
-      ],
-      [
-        "[Cheese] 30g Baramili White Cheese",
-        110,
-        1,
-        6,
-        9,
-        "blue"
-      ],
-      [
-        "[Cheese] 30g Aged Mish Cheese",
-        130,
-        1,
-        7,
-        11,
-        "blue"
-      ],
-      [
-        "[Cheese] 30g Aged Roumy Cheese",
-        115,
-        0,
-        7,
-        10,
-        "blue"
-      ],
-      [
         "[Cheese] 30g Cheddar Cheese",
         120,
         1,
         7,
         10,
-        "blue"
-      ],
-      [
-        "[Cheese] 30g Edam / Falamank Cheese",
-        110,
-        1,
-        7,
-        9,
         "blue"
       ],
       [
@@ -702,27 +454,11 @@
         "green"
       ],
       [
-        "[Cheese] 30g Processed Cheddar (Kraft)",
-        95,
-        1,
-        5,
-        8,
-        "blue"
-      ],
-      [
         "[Cheese] 2 Cheese Triangles",
         60,
         1,
         3,
         5,
-        "blue"
-      ],
-      [
-        "[Cheese] 30g Creamy Kiri Cheese",
-        100,
-        1,
-        2,
-        10,
         "blue"
       ],
       [
@@ -766,36 +502,12 @@
         "green"
       ],
       [
-        "150g Grilled Nile Perch Fillet",
-        155,
-        0,
-        31,
-        2.5,
-        "green"
-      ],
-      [
         "100g Fresh Grilled Mackerel",
         262,
         0,
         24,
         18,
         "green"
-      ],
-      [
-        "100g Smoked Herring (Ringa)",
-        217,
-        0,
-        20,
-        15,
-        "blue"
-      ],
-      [
-        "100g Salted Mullet (Feseekh)",
-        190,
-        0,
-        22,
-        11,
-        "blue"
       ],
       [
         "100g Boiled Crab",
@@ -878,22 +590,6 @@
         "blue"
       ],
       [
-        "100g Cooked Chicken Gizzards",
-        154,
-        0,
-        30,
-        2.7,
-        "blue"
-      ],
-      [
-        "100g Cooked Rabbit Meat",
-        197,
-        0,
-        29,
-        8,
-        "green"
-      ],
-      [
         "100g Skinless Roasted Duck",
         201,
         0,
@@ -902,36 +598,12 @@
         "blue"
       ],
       [
-        "1 Grilled Pigeon (No Rice)",
-        230,
-        0,
-        25,
-        14,
-        "blue"
-      ],
-      [
-        "100g Grilled Quail",
-        227,
-        0,
-        25,
-        14,
-        "green"
-      ],
-      [
         "100g Grilled Ribeye Steak",
         271,
         0,
         24,
         19,
         "blue"
-      ],
-      [
-        "100g Grilled Beef Escalope (Unbreaded)",
-        195,
-        0,
-        28,
-        8.5,
-        "green"
       ],
       [
         "2-Egg Vegetable Omelette",
@@ -1062,14 +734,6 @@
         "green"
       ],
       [
-        "100g Grilled Egyptian Sausage",
-        310,
-        2,
-        16,
-        26,
-        "blue"
-      ],
-      [
         "100g Homemade Grilled Beef Burger",
         225,
         2,
@@ -1107,14 +771,6 @@
         0,
         29,
         2.5,
-        "green"
-      ],
-      [
-        "150g Bran-Grilled Mullet Fish",
-        240,
-        4,
-        30,
-        11,
         "green"
       ]
     ],
@@ -1181,22 +837,6 @@
         7.0,
         1.8,
         0.1,
-        "green"
-      ],
-      [
-        "[New] 100g Cooked Mallow (Khobiza)",
-        35,
-        6.0,
-        3.0,
-        0.5,
-        "green"
-      ],
-      [
-        "[New] 100g Cooked Molokhia",
-        30,
-        5.0,
-        4.0,
-        0.3,
         "green"
       ],
       [
@@ -1424,14 +1064,6 @@
         "green"
       ],
       [
-        "100g Fresh Armenian Cucumber",
-        15,
-        3.2,
-        0.7,
-        0.1,
-        "green"
-      ],
-      [
         "100g Boiled Asparagus",
         22,
         4.1,
@@ -1501,30 +1133,6 @@
         9,
         2,
         0.6,
-        "green"
-      ],
-      [
-        "100g Light Baked Moussaka (Unfried)",
-        65,
-        8,
-        2,
-        3,
-        "green"
-      ],
-      [
-        "100g Baba Ganoush (Light Tahini)",
-        95,
-        7,
-        2,
-        7,
-        "green"
-      ],
-      [
-        "100g Baked Mixed Veg Casserole (Torly)",
-        70,
-        11,
-        2.5,
-        2,
         "green"
       ],
       [
@@ -1988,14 +1596,6 @@
         "blue"
       ],
       [
-        "2 Tbsp Fresh Baladi Cream (30g)",
-        110,
-        1,
-        1,
-        11,
-        "blue"
-      ],
-      [
         "1 Cup Low-Fat Chocolate Milk (240ml)",
         160,
         24,
@@ -2052,14 +1652,6 @@
         0,
         15,
         "green"
-      ],
-      [
-        "30g Roumy Cheese",
-        115,
-        0,
-        7,
-        10,
-        "blue"
       ],
       [
         "[Nuts] 15g Raw Almonds (~12 pcs)",
@@ -2392,22 +1984,6 @@
         "blue"
       ],
       [
-        "1 Piece Basbousa (100g)",
-        380,
-        55,
-        4,
-        16,
-        "blue"
-      ],
-      [
-        "1 Piece Kunafa w/ Cream (100g)",
-        400,
-        48,
-        6,
-        21,
-        "blue"
-      ],
-      [
         "3 Oreo Cookies",
         160,
         25,
@@ -2421,30 +1997,6 @@
         35,
         1,
         0,
-        "blue"
-      ],
-      [
-        "[Gulf] 5 Luqaimat w/ Syrup (100g)",
-        350,
-        50,
-        4,
-        15,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Khanfaroosh Pastry (80g)",
-        280,
-        35,
-        5,
-        13,
-        "blue"
-      ],
-      [
-        "[Gulf] 1 Plate Date Asida w/ Ghee (200g)",
-        420,
-        70,
-        5,
-        14,
         "blue"
       ],
       [
@@ -2478,30 +2030,6 @@
         2.5,
         10.5,
         "green"
-      ],
-      [
-        "1 Cup Low-Sugar Rice Pudding (150g)",
-        210,
-        34,
-        5,
-        5.5,
-        "blue"
-      ],
-      [
-        "1 Cup Milk Mahalabia (150g)",
-        185,
-        28,
-        4.5,
-        5,
-        "blue"
-      ],
-      [
-        "1 Bowl Om Ali w/ Nuts (150g)",
-        340,
-        42,
-        8,
-        16,
-        "blue"
       ],
       [
         "1 Cup Crème Caramel (120g)",
@@ -2544,30 +2072,6 @@
         "blue"
       ],
       [
-        "2 Baked Qatayef w/ Nuts",
-        210,
-        30,
-        4,
-        8,
-        "blue"
-      ],
-      [
-        "5 Zalabia / Honey Dumplings",
-        240,
-        38,
-        3,
-        9,
-        "blue"
-      ],
-      [
-        "2 Balah El Sham w/ Syrup",
-        260,
-        40,
-        3,
-        10,
-        "blue"
-      ],
-      [
         "3 Almond-Stuffed Dates",
         120,
         19,
@@ -2582,14 +2086,6 @@
         2.5,
         5.5,
         "green"
-      ],
-      [
-        "30g Sesame Halawa",
-        155,
-        17,
-        3.8,
-        8.5,
-        "blue"
       ],
       [
         "1 Tbsp Natural Honey (21g)",
