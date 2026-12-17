@@ -1,0 +1,2966 @@
+{
+  "country_code": "tr",
+  "country_name": "Türkiye",
+  "country_name_en": "Turkey",
+  "flag": "🇹🇷",
+  "native_lang": "tr",
+  "dir": "ltr",
+  "total_items": 358,
+  "note": "Standard reference estimates per typical serving. Core staples include English fallback names where localized equivalents are still expanding.",
+  "categories": {
+    "starch": [
+      [
+        "❌ None (Skip Starches)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[TR] 1 Adet Susamlı Simit (100g)",
+        280,
+        48,
+        9,
+        6,
+        "blue"
+      ],
+      [
+        "[TR] 1 Dilim Tam Buğday Ekmeği (35g)",
+        85,
+        15,
+        3.5,
+        1,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Pirinç Pilavı (150g)",
+        215,
+        42,
+        4,
+        3.5,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Bulgur Pilavı (150g)",
+        165,
+        31,
+        5.2,
+        2.2,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Mercimek Çorbası (250ml)",
+        145,
+        22,
+        8.5,
+        2.8,
+        "green"
+      ],
+      [
+        "[TR] 1 Adet Lahmacun (120g)",
+        240,
+        29,
+        11,
+        9,
+        "blue"
+      ],
+      [
+        "[TR] 1 Dilim Kıymalı Pide (150g)",
+        320,
+        38,
+        14,
+        12,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Mantı (200g, Yoğurtlu)",
+        360,
+        46,
+        16,
+        12,
+        "blue"
+      ],
+      [
+        "[TR] 1 Adet Peynirli Gözleme (160g)",
+        340,
+        40,
+        12,
+        14,
+        "blue"
+      ],
+      [
+        "[TR] 1 Dilim Su Böreği (120g)",
+        295,
+        28,
+        10,
+        16,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Ezogelin Çorbası (250ml)",
+        150,
+        24,
+        7,
+        3,
+        "green"
+      ],
+      [
+        "[TR] 1 Orta Boy Haşlanmış Patates (160g)",
+        140,
+        32,
+        3,
+        0.2,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Tarhana Çorbası (250ml)",
+        135,
+        21,
+        5,
+        3.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Adet Küçük Lavaş (50g)",
+        140,
+        27,
+        4.5,
+        1,
+        "blue"
+      ],
+      [
+        "[TR] 1/2 Su Bardağı Yulaf Ezmesi (Pişmiş)",
+        150,
+        27,
+        5,
+        3,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Kısır (150g)",
+        225,
+        34,
+        5,
+        7.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Makarna (Pişmiş, 150g)",
+        200,
+        39,
+        7,
+        1.5,
+        "blue"
+      ],
+      [
+        "[Gluten] 1/2 Egyptian Baladi Pita",
+        80,
+        15,
+        3,
+        0,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Whole Egyptian Baladi Pita",
+        160,
+        30,
+        6,
+        0,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Slice White Toast",
+        80,
+        15,
+        3,
+        1,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Medium Samoli / Fino Roll",
+        160,
+        30,
+        6,
+        2,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Small Egyptian Simit",
+        200,
+        38,
+        6,
+        3,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Cup Cooked Pasta",
+        160,
+        30,
+        6,
+        0,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Plate Pasta Béchamel (200g)",
+        350,
+        32,
+        14,
+        18,
+        "blue"
+      ],
+      [
+        "[Gluten] 1 Medium Egyptian Koshari Bowl (250g)",
+        380,
+        65,
+        12,
+        8,
+        "blue"
+      ],
+      [
+        "[Gluten-Free][Low GI] 1/2 Cup Cooked Rice",
+        80,
+        15,
+        3,
+        0,
+        "green"
+      ],
+      [
+        "[Gluten-Free][Low GI] 1 Cup Cooked Basmati Rice",
+        160,
+        30,
+        6,
+        0,
+        "green"
+      ],
+      [
+        "[Gluten-Free][Low GI] 1/2 Cup Cooked Quinoa",
+        110,
+        20,
+        4,
+        2,
+        "green"
+      ],
+      [
+        "[Gluten-Free] 1 Baked Potato (180g)",
+        160,
+        30,
+        6,
+        0,
+        "blue"
+      ],
+      [
+        "[New] 100g Boiled/Baked Potato",
+        87,
+        20,
+        2,
+        0.1,
+        "green"
+      ],
+      [
+        "[Gluten-Free] 1 Large Sweet Potato",
+        160,
+        30,
+        6,
+        0,
+        "blue"
+      ],
+      [
+        "[Gluten-Free][Low GI] 1/2 Cup Boiled Sweet Corn",
+        90,
+        19,
+        3,
+        1,
+        "blue"
+      ],
+      [
+        "[Low GI] 1/2 Whole Wheat / Bran Pita",
+        80,
+        15,
+        3,
+        0,
+        "green"
+      ],
+      [
+        "[Low GI] 1 Medium Oat Bread",
+        90,
+        16,
+        4,
+        1,
+        "green"
+      ],
+      [
+        "1 Plate Stuffed Vegetables / Mahshi (8-10 pcs)",
+        320,
+        45,
+        7,
+        12,
+        "blue"
+      ],
+      [
+        "[Gluten-Free] 1 Cup Cooked Taro (150g)",
+        115,
+        25,
+        2,
+        0,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Chicken Machboos (250g)",
+        380,
+        45,
+        22,
+        12,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Meat Thareed (250g)",
+        340,
+        35,
+        18,
+        14,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Meat Harees (200g)",
+        310,
+        30,
+        16,
+        12,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Meat & Veg Margoog (250g)",
+        320,
+        40,
+        18,
+        10,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Chicken Madrouba (250g)",
+        330,
+        38,
+        20,
+        11,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Balaleet with Egg (150g)",
+        290,
+        42,
+        8,
+        10,
+        "blue"
+      ]
+    ],
+    "legumes": [
+      [
+        "❌ None (Skip Legumes)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Kuru Fasulye (150g)",
+        165,
+        26,
+        10,
+        2.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Nohut Yemeği (150g)",
+        180,
+        27,
+        9,
+        4,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Yeşil Mercimek Yemeği (150g)",
+        155,
+        23,
+        10,
+        2.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Barbunya Pilaki (150g)",
+        190,
+        25,
+        8,
+        6.5,
+        "green"
+      ],
+      [
+        "[High Potassium] 1/2 Cup Foul Medames (Light Oil)",
+        120,
+        15,
+        7,
+        3,
+        "blue"
+      ],
+      [
+        "[High Potassium] 1/2 Cup Cooked Yellow/Green Lentils",
+        115,
+        20,
+        9,
+        0.5,
+        "blue"
+      ],
+      [
+        "[High Potassium] 1/2 Cup Boiled Chickpeas",
+        135,
+        22,
+        7,
+        2,
+        "blue"
+      ],
+      [
+        "[High Potassium] 1/2 Cup Cooked White Beans",
+        125,
+        22,
+        8,
+        0.5,
+        "blue"
+      ],
+      [
+        "[High Potassium] 1/2 Cup Cooked Black-Eyed Peas",
+        110,
+        19,
+        7,
+        0.5,
+        "blue"
+      ],
+      [
+        "[New] 100g Cooked Green Peas",
+        81,
+        14,
+        5,
+        0.4,
+        "green"
+      ],
+      [
+        "1/2 Cup Boiled Salted Lupini Beans",
+        100,
+        8,
+        13,
+        3,
+        "blue"
+      ],
+      [
+        "2 Oven-Baked Falafel Patties",
+        140,
+        14,
+        5,
+        7,
+        "blue"
+      ],
+      [
+        "2 Traditional Fried Egyptian Falafel",
+        210,
+        14,
+        5,
+        15,
+        "blue"
+      ]
+    ],
+    "protein": [
+      [
+        "❌ None (Skip Protein)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[TR] 150g Izgara Tavuk Göğsü",
+        245,
+        0,
+        45,
+        5,
+        "green"
+      ],
+      [
+        "[TR] 120g Izgara Köfte (4 adet)",
+        260,
+        4,
+        24,
+        16,
+        "blue"
+      ],
+      [
+        "[TR] 120g Adana / Urfa Kebap (1 Porsiyon)",
+        310,
+        2,
+        23,
+        23,
+        "blue"
+      ],
+      [
+        "[TR] 120g Tavuk Şiş (Izgara)",
+        215,
+        2,
+        31,
+        9,
+        "green"
+      ],
+      [
+        "[TR] 120g Et Döner (Ekmeksiz)",
+        285,
+        2,
+        26,
+        19,
+        "blue"
+      ],
+      [
+        "[TR] 120g Tavuk Döner (Ekmeksiz)",
+        225,
+        2,
+        29,
+        11,
+        "green"
+      ],
+      [
+        "[TR] 150g Izgara Levrek",
+        186,
+        0,
+        35,
+        3.8,
+        "green"
+      ],
+      [
+        "[TR] 150g Izgara Çipura",
+        205,
+        0,
+        29,
+        9.5,
+        "green"
+      ],
+      [
+        "[TR] 150g Izgara Hamsi",
+        240,
+        0,
+        28,
+        14,
+        "green"
+      ],
+      [
+        "[TR] 150g Izgara Somon",
+        312,
+        0,
+        30,
+        20,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Menemen (2 Yumurta)",
+        220,
+        9,
+        13,
+        15,
+        "green"
+      ],
+      [
+        "[TR] 2 Haşlanmış Yumurta",
+        155,
+        1.1,
+        12.6,
+        10.6,
+        "green"
+      ],
+      [
+        "[TR] 100g Beyaz Peynir (Az Tuzlu)",
+        240,
+        2,
+        16,
+        18,
+        "blue"
+      ],
+      [
+        "[TR] 100g Lor Peyniri (Tuzsuz)",
+        95,
+        3,
+        13,
+        3.5,
+        "green"
+      ],
+      [
+        "[TR] 50g Kaşar Peyniri",
+        170,
+        1,
+        12,
+        13,
+        "blue"
+      ],
+      [
+        "[TR] 50g Tulum Peyniri",
+        160,
+        1,
+        10,
+        13,
+        "blue"
+      ],
+      [
+        "[TR] 100g İskender Kebap (Yoğurtsuz)",
+        295,
+        10,
+        22,
+        18,
+        "blue"
+      ],
+      [
+        "[TR] 100g Sucuk (Izgara)",
+        330,
+        2,
+        16,
+        28,
+        "blue"
+      ],
+      [
+        "[TR] 100g Pastırma (Çemensiz)",
+        250,
+        1,
+        29,
+        14,
+        "blue"
+      ],
+      [
+        "2 Eggs",
+        140,
+        1,
+        12,
+        10,
+        "green"
+      ],
+      [
+        "3 Eggs",
+        210,
+        1,
+        18,
+        15,
+        "green"
+      ],
+      [
+        "4 Eggs",
+        280,
+        2,
+        24,
+        20,
+        "green"
+      ],
+      [
+        "180g Chicken",
+        297,
+        0,
+        54,
+        7,
+        "green"
+      ],
+      [
+        "210g Chicken",
+        346,
+        0,
+        63,
+        8,
+        "green"
+      ],
+      [
+        "[New] 100g Cooked Chicken Thighs",
+        200,
+        0,
+        25,
+        10,
+        "green"
+      ],
+      [
+        "1 Egg White",
+        17,
+        0,
+        3.6,
+        0.1,
+        "blue"
+      ],
+      [
+        "30g Cooked Chicken Breast",
+        55,
+        0,
+        7,
+        3,
+        "blue"
+      ],
+      [
+        "90g Cooked Chicken Breast",
+        165,
+        0,
+        21,
+        9,
+        "green"
+      ],
+      [
+        "90g Grilled Lean Beef",
+        165,
+        0,
+        21,
+        9,
+        "blue"
+      ],
+      [
+        "90g Grilled Venison",
+        175,
+        0,
+        24,
+        8,
+        "green"
+      ],
+      [
+        "90g Grilled Ostrich Meat",
+        160,
+        0,
+        23,
+        7,
+        "green"
+      ],
+      [
+        "90g Cooked Turkey",
+        170,
+        0,
+        25,
+        6,
+        "green"
+      ],
+      [
+        "90g Grilled Tilapia / Mullet Fish",
+        165,
+        0,
+        21,
+        9,
+        "blue"
+      ],
+      [
+        "1 Whole Boiled Egg",
+        75,
+        0,
+        7,
+        5,
+        "blue"
+      ],
+      [
+        "100g Cottage / Quraish Cheese (Oil-Free)",
+        80,
+        3,
+        11,
+        2,
+        "green"
+      ],
+      [
+        "100g Cooked Beef Liver",
+        175,
+        1,
+        26,
+        7,
+        "blue"
+      ],
+      [
+        "[Gluten Coating] 1 Fried Breaded Chicken Escalope (100g)",
+        260,
+        12,
+        18,
+        15,
+        "blue"
+      ],
+      [
+        "1 Medium Fried Tilapia/Mullet (150g)",
+        310,
+        5,
+        26,
+        20,
+        "blue"
+      ],
+      [
+        "[Canned] 1 Can Drained Tuna (185g)",
+        190,
+        0,
+        42,
+        2.5,
+        "green"
+      ],
+      [
+        "[Processed] 3 Slices Beef Luncheon (60g)",
+        180,
+        2,
+        8,
+        15,
+        "blue"
+      ],
+      [
+        "[Processed] 3 Slices Chicken Luncheon (60g)",
+        150,
+        3,
+        9,
+        11,
+        "blue"
+      ],
+      [
+        "[Cured Meat] 50g Pastirma / Basturma",
+        130,
+        1,
+        14,
+        8,
+        "blue"
+      ],
+      [
+        "[Canned] 100g Corned Beef",
+        250,
+        0,
+        16,
+        20,
+        "blue"
+      ],
+      [
+        "[Canned] 1 Can Drained Sardines (100g)",
+        208,
+        0,
+        24,
+        12,
+        "green"
+      ],
+      [
+        "[Canned] 100g Canned Mackerel",
+        205,
+        0,
+        19,
+        14,
+        "green"
+      ],
+      [
+        "[Cheese] 30g Istanboli White Cheese",
+        100,
+        1,
+        5,
+        8,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Baramili White Cheese",
+        110,
+        1,
+        6,
+        9,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Aged Mish Cheese",
+        130,
+        1,
+        7,
+        11,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Aged Roumy Cheese",
+        115,
+        0,
+        7,
+        10,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Cheddar Cheese",
+        120,
+        1,
+        7,
+        10,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Edam / Falamank Cheese",
+        110,
+        1,
+        7,
+        9,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Low-Salt White Cheese",
+        80,
+        1,
+        5,
+        6,
+        "green"
+      ],
+      [
+        "[Cheese] 30g Processed Cheddar (Kraft)",
+        95,
+        1,
+        5,
+        8,
+        "blue"
+      ],
+      [
+        "[Cheese] 2 Cheese Triangles",
+        60,
+        1,
+        3,
+        5,
+        "blue"
+      ],
+      [
+        "[Cheese] 30g Creamy Kiri Cheese",
+        100,
+        1,
+        2,
+        10,
+        "blue"
+      ],
+      [
+        "150g Grilled Salmon",
+        312,
+        0,
+        30,
+        20,
+        "green"
+      ],
+      [
+        "150g Grilled Shrimp",
+        148,
+        1,
+        31,
+        1.8,
+        "green"
+      ],
+      [
+        "150g Grilled Squid / Calamari",
+        138,
+        4.6,
+        23.4,
+        2.1,
+        "green"
+      ],
+      [
+        "150g Grilled Sea Bream (Denis)",
+        205,
+        0,
+        29,
+        9.5,
+        "green"
+      ],
+      [
+        "150g Grilled Sea Bass",
+        186,
+        0,
+        35,
+        3.8,
+        "green"
+      ],
+      [
+        "150g Grilled Nile Perch Fillet",
+        155,
+        0,
+        31,
+        2.5,
+        "green"
+      ],
+      [
+        "100g Fresh Grilled Mackerel",
+        262,
+        0,
+        24,
+        18,
+        "green"
+      ],
+      [
+        "100g Smoked Herring (Ringa)",
+        217,
+        0,
+        20,
+        15,
+        "blue"
+      ],
+      [
+        "100g Salted Mullet (Feseekh)",
+        190,
+        0,
+        22,
+        11,
+        "blue"
+      ],
+      [
+        "100g Boiled Crab",
+        97,
+        0,
+        19,
+        1.5,
+        "green"
+      ],
+      [
+        "120g Grilled Lean Beef Fillet",
+        215,
+        0,
+        31,
+        9.5,
+        "green"
+      ],
+      [
+        "100g Ground Beef (90% Lean)",
+        176,
+        0,
+        26,
+        7.5,
+        "green"
+      ],
+      [
+        "100g Trimmed Grilled Lamb",
+        250,
+        0,
+        26,
+        16,
+        "blue"
+      ],
+      [
+        "100g Charcoal-Grilled Kofta",
+        240,
+        3,
+        21,
+        16,
+        "blue"
+      ],
+      [
+        "100g Grilled Beef Kebab",
+        230,
+        1,
+        24,
+        14,
+        "blue"
+      ],
+      [
+        "100g Beef Shawarma (No Bread)",
+        245,
+        3,
+        22,
+        16,
+        "blue"
+      ],
+      [
+        "100g Chicken Shawarma (No Bread)",
+        195,
+        3,
+        26,
+        8.5,
+        "green"
+      ],
+      [
+        "150g Grilled Shish Tawook",
+        240,
+        3,
+        35,
+        9.5,
+        "green"
+      ],
+      [
+        "100g Cooked Chicken Liver",
+        167,
+        1,
+        24.5,
+        6.5,
+        "blue"
+      ],
+      [
+        "100g Cooked Chicken Gizzards",
+        154,
+        0,
+        30,
+        2.7,
+        "blue"
+      ],
+      [
+        "100g Cooked Rabbit Meat",
+        197,
+        0,
+        29,
+        8,
+        "green"
+      ],
+      [
+        "100g Skinless Roasted Duck",
+        201,
+        0,
+        23.5,
+        11,
+        "blue"
+      ],
+      [
+        "1 Grilled Pigeon (No Rice)",
+        230,
+        0,
+        25,
+        14,
+        "blue"
+      ],
+      [
+        "100g Grilled Quail",
+        227,
+        0,
+        25,
+        14,
+        "green"
+      ],
+      [
+        "100g Grilled Ribeye Steak",
+        271,
+        0,
+        24,
+        19,
+        "blue"
+      ],
+      [
+        "100g Grilled Beef Escalope (Unbreaded)",
+        195,
+        0,
+        28,
+        8.5,
+        "green"
+      ],
+      [
+        "2-Egg Vegetable Omelette",
+        165,
+        3,
+        13,
+        11,
+        "green"
+      ],
+      [
+        "2 Boiled Eggs",
+        155,
+        1.1,
+        12.6,
+        10.6,
+        "green"
+      ],
+      [
+        "3 Boiled Egg Whites",
+        51,
+        0.7,
+        10.8,
+        0.2,
+        "green"
+      ],
+      [
+        "1 Scoop Whey Protein (30g)",
+        120,
+        2,
+        24,
+        1.5,
+        "green"
+      ],
+      [
+        "1 Scoop Casein Protein (30g)",
+        118,
+        3,
+        24,
+        1,
+        "green"
+      ],
+      [
+        "1 Scoop Plant Protein (30g)",
+        120,
+        4,
+        22,
+        2,
+        "green"
+      ],
+      [
+        "100g Cottage Cheese w/ Cumin & Olive Oil",
+        125,
+        3,
+        11,
+        7,
+        "green"
+      ],
+      [
+        "50g Light Feta Cheese",
+        85,
+        2,
+        7.5,
+        5,
+        "green"
+      ],
+      [
+        "50g Full-Fat Feta Cheese",
+        132,
+        2,
+        7,
+        10.5,
+        "blue"
+      ],
+      [
+        "50g Grilled Halloumi Cheese",
+        160,
+        1.5,
+        11,
+        12.5,
+        "blue"
+      ],
+      [
+        "50g Light Mozzarella Cheese",
+        125,
+        1.5,
+        13,
+        7.5,
+        "green"
+      ],
+      [
+        "50g Low-Fat Ricotta Cheese",
+        69,
+        2.5,
+        5.7,
+        3.9,
+        "green"
+      ],
+      [
+        "30g Grated Parmesan Cheese",
+        129,
+        1.2,
+        11.4,
+        8.6,
+        "blue"
+      ],
+      [
+        "50g Soaked Akkawi Cheese",
+        145,
+        1,
+        11,
+        11,
+        "blue"
+      ],
+      [
+        "100g Firm Tofu (Plant Protein)",
+        144,
+        2.8,
+        17.3,
+        8.7,
+        "green"
+      ],
+      [
+        "100g Boiled Edamame",
+        121,
+        8.9,
+        11.9,
+        5.2,
+        "green"
+      ],
+      [
+        "100g Grilled Egyptian Sausage",
+        310,
+        2,
+        16,
+        26,
+        "blue"
+      ],
+      [
+        "100g Homemade Grilled Beef Burger",
+        225,
+        2,
+        24,
+        13,
+        "blue"
+      ],
+      [
+        "100g Homemade Grilled Chicken Burger",
+        170,
+        2,
+        22,
+        8,
+        "green"
+      ],
+      [
+        "100g Smoked Turkey Breast",
+        105,
+        2,
+        20,
+        1.8,
+        "green"
+      ],
+      [
+        "100g Boiled Hot Dog / Sausage",
+        290,
+        4,
+        11,
+        25,
+        "blue"
+      ],
+      [
+        "150g Grilled Dover Sole Fish",
+        145,
+        0,
+        29,
+        2.5,
+        "green"
+      ],
+      [
+        "150g Bran-Grilled Mullet Fish",
+        240,
+        4,
+        30,
+        11,
+        "green"
+      ]
+    ],
+    "veg": [
+      [
+        "❌ None (Skip Vegetables)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Zeytinyağlı Taze Fasulye (150g)",
+        95,
+        11,
+        2.5,
+        4.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon İmam Bayıldı (150g)",
+        140,
+        12,
+        2,
+        9.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Karnıyarık (180g)",
+        230,
+        11,
+        11,
+        16,
+        "blue"
+      ],
+      [
+        "[TR] 1 Kase Çoban Salata (200g)",
+        85,
+        9,
+        2,
+        4.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Ispanak Yemeği (150g)",
+        75,
+        6,
+        4,
+        4,
+        "green"
+      ],
+      [
+        "[TR] 1 Porsiyon Kabak Mücver (2 adet, Fırın)",
+        145,
+        15,
+        6,
+        7,
+        "green"
+      ],
+      [
+        "[TR] 4 Adet Zeytinyağlı Yaprak Sarma",
+        160,
+        22,
+        3,
+        7,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Semizotu Salatası (150g)",
+        80,
+        6,
+        2.5,
+        5,
+        "green"
+      ],
+      [
+        "1 Cup Green Salad w/ 1 tsp Olive Oil",
+        70,
+        5,
+        2,
+        5,
+        "green"
+      ],
+      [
+        "1 Cup Chopped Cucumber & Tomato",
+        25,
+        5,
+        1,
+        0,
+        "blue"
+      ],
+      [
+        "[Low Potassium] 1/2 Cup Boiled Zucchini",
+        25,
+        4,
+        1,
+        0,
+        "green"
+      ],
+      [
+        "[High Potassium] 1/2 Cup Cooked Broccoli",
+        25,
+        5,
+        2,
+        0,
+        "blue"
+      ],
+      [
+        "[High Vitamin K] 1/2 Cup Boiled Spinach",
+        20,
+        3,
+        2,
+        0,
+        "blue"
+      ],
+      [
+        "[New] 100g Cooked Okra",
+        33,
+        7.5,
+        1.9,
+        0.2,
+        "green"
+      ],
+      [
+        "[New] 100g Cooked Green Beans",
+        31,
+        7.0,
+        1.8,
+        0.1,
+        "green"
+      ],
+      [
+        "[New] 100g Cooked Mallow (Khobiza)",
+        35,
+        6.0,
+        3.0,
+        0.5,
+        "green"
+      ],
+      [
+        "[New] 100g Cooked Molokhia",
+        30,
+        5.0,
+        4.0,
+        0.3,
+        "green"
+      ],
+      [
+        "[New] 100g Cooked Spinach",
+        23,
+        3.6,
+        2.9,
+        0.4,
+        "green"
+      ],
+      [
+        "[New] 100g Fresh Cucumber",
+        15,
+        3.6,
+        0.6,
+        0.1,
+        "green"
+      ],
+      [
+        "[New] 100g Fresh Lettuce",
+        15,
+        2.9,
+        1.4,
+        0.2,
+        "green"
+      ],
+      [
+        "[New] 100g Fresh Arugula (Rocket)",
+        25,
+        3.7,
+        2.6,
+        0.7,
+        "green"
+      ],
+      [
+        "[New] 100g Fresh/Cooked Eggplant",
+        25,
+        6.0,
+        1.0,
+        0.2,
+        "green"
+      ],
+      [
+        "[New] 100g Fresh Tomatoes",
+        18,
+        3.9,
+        0.9,
+        0.2,
+        "green"
+      ],
+      [
+        "[New] 100g Bell Pepper",
+        31,
+        6.0,
+        1.0,
+        0.3,
+        "green"
+      ],
+      [
+        "[New] 100g Chili Pepper",
+        40,
+        9.0,
+        2.0,
+        0.4,
+        "blue"
+      ],
+      [
+        "[New] 100g Colored Bell Peppers",
+        30,
+        6.0,
+        1.0,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Boiled/Roasted Cauliflower",
+        25,
+        5,
+        1.9,
+        0.3,
+        "green"
+      ],
+      [
+        "100g Fresh/Boiled White Cabbage",
+        25,
+        5.8,
+        1.3,
+        0.1,
+        "green"
+      ],
+      [
+        "100g Fresh Red Cabbage",
+        31,
+        7.4,
+        1.4,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Oven-Roasted Zucchini",
+        24,
+        4.2,
+        1.5,
+        0.3,
+        "green"
+      ],
+      [
+        "100g Fresh Carrots",
+        41,
+        9.6,
+        0.9,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Boiled Beetroot",
+        44,
+        10,
+        1.7,
+        0.2,
+        "blue"
+      ],
+      [
+        "100g Cooked / Lightly Pickled Turnip",
+        22,
+        5.1,
+        0.7,
+        0.1,
+        "green"
+      ],
+      [
+        "100g Fresh Red/White Radish",
+        16,
+        3.4,
+        0.7,
+        0.1,
+        "green"
+      ],
+      [
+        "100g White/Red Onion",
+        40,
+        9.3,
+        1.1,
+        0.1,
+        "green"
+      ],
+      [
+        "50g Fresh Green Onion",
+        16,
+        3.7,
+        0.9,
+        0.1,
+        "green"
+      ],
+      [
+        "10g Fresh Minced Garlic",
+        15,
+        3.3,
+        0.6,
+        0,
+        "green"
+      ],
+      [
+        "50g Fresh Parsley",
+        18,
+        3.2,
+        1.5,
+        0.4,
+        "green"
+      ],
+      [
+        "50g Fresh Coriander",
+        12,
+        1.8,
+        1.1,
+        0.3,
+        "green"
+      ],
+      [
+        "50g Fresh Dill",
+        21,
+        3.5,
+        1.7,
+        0.5,
+        "green"
+      ],
+      [
+        "50g Fresh Mint",
+        22,
+        4.2,
+        1.6,
+        0.4,
+        "green"
+      ],
+      [
+        "100g Fresh Celery",
+        14,
+        3,
+        0.7,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Fresh/Grilled Mushrooms",
+        28,
+        4.3,
+        3.1,
+        0.4,
+        "green"
+      ],
+      [
+        "100g Boiled Artichoke",
+        53,
+        11.9,
+        2.9,
+        0.3,
+        "green"
+      ],
+      [
+        "100g Boiled Pumpkin",
+        26,
+        6.5,
+        1,
+        0.1,
+        "green"
+      ],
+      [
+        "100g Fresh Armenian Cucumber",
+        15,
+        3.2,
+        0.7,
+        0.1,
+        "green"
+      ],
+      [
+        "100g Boiled Asparagus",
+        22,
+        4.1,
+        2.4,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Cooked Brussels Sprouts",
+        36,
+        7.1,
+        2.6,
+        0.5,
+        "green"
+      ],
+      [
+        "100g Fresh Cherry Tomatoes",
+        18,
+        3.9,
+        0.9,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Iceberg Lettuce",
+        14,
+        3,
+        0.9,
+        0.1,
+        "green"
+      ],
+      [
+        "[High Vitamin K] 100g Kale",
+        35,
+        4.4,
+        2.9,
+        1.5,
+        "blue"
+      ],
+      [
+        "[High Vitamin K] 100g Cooked Swiss Chard",
+        20,
+        4.1,
+        1.9,
+        0.1,
+        "blue"
+      ],
+      [
+        "100g Fresh Baby Spinach",
+        23,
+        3.6,
+        2.9,
+        0.4,
+        "blue"
+      ],
+      [
+        "100g Sautéed Green Beans",
+        35,
+        7,
+        1.8,
+        0.5,
+        "green"
+      ],
+      [
+        "100g Mixed Sautéed Vegetables",
+        48,
+        9,
+        2,
+        0.6,
+        "green"
+      ],
+      [
+        "100g Light Baked Moussaka (Unfried)",
+        65,
+        8,
+        2,
+        3,
+        "green"
+      ],
+      [
+        "100g Baba Ganoush (Light Tahini)",
+        95,
+        7,
+        2,
+        7,
+        "green"
+      ],
+      [
+        "100g Baked Mixed Veg Casserole (Torly)",
+        70,
+        11,
+        2.5,
+        2,
+        "green"
+      ],
+      [
+        "1 Cup Clear Vegetable Soup",
+        55,
+        10,
+        2,
+        1,
+        "green"
+      ],
+      [
+        "100g Boiled Vine Leaves (Unstuffed)",
+        93,
+        17,
+        5.6,
+        2.1,
+        "green"
+      ],
+      [
+        "100g Green Olives (~20 small)",
+        145,
+        3.8,
+        1,
+        15.3,
+        "blue"
+      ],
+      [
+        "100g Black Olives",
+        115,
+        6.3,
+        0.8,
+        10.7,
+        "blue"
+      ],
+      [
+        "50g Pickled Cucumber",
+        6,
+        1.2,
+        0.2,
+        0.1,
+        "blue"
+      ],
+      [
+        "100g Pickled Carrots & Turnips",
+        24,
+        5.5,
+        0.5,
+        0.1,
+        "blue"
+      ],
+      [
+        "100g Natural Cooked Tomato Sauce",
+        42,
+        8.5,
+        1.6,
+        0.4,
+        "green"
+      ],
+      [
+        "100g Baby Corn",
+        26,
+        5.2,
+        2.1,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Bean Sprouts",
+        31,
+        5.9,
+        3,
+        0.2,
+        "green"
+      ],
+      [
+        "100g Fresh Leek",
+        61,
+        14.1,
+        1.5,
+        0.3,
+        "green"
+      ]
+    ],
+    "fruit": [
+      [
+        "❌ None (Skip Fruit)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[Low GI] 1 Medium Apple",
+        60,
+        15,
+        0,
+        0,
+        "green"
+      ],
+      [
+        "[High Potassium] 1 Medium Banana",
+        105,
+        27,
+        1,
+        0,
+        "blue"
+      ],
+      [
+        "3 Dates (Dry/Fresh)",
+        60,
+        15,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "Banana (per 100g)",
+        89,
+        22.8,
+        1.1,
+        0.3,
+        "blue"
+      ],
+      [
+        "Orange (per 100g)",
+        47,
+        11.8,
+        0.9,
+        0.1,
+        "green"
+      ],
+      [
+        "Mandarin / Tangerine (per 100g)",
+        53,
+        13.3,
+        0.8,
+        0.3,
+        "green"
+      ],
+      [
+        "Melon / Honeydew (per 100g)",
+        34,
+        8.2,
+        0.8,
+        0.2,
+        "green"
+      ],
+      [
+        "Watermelon (per 100g)",
+        30,
+        7.6,
+        0.6,
+        0.2,
+        "green"
+      ],
+      [
+        "Peach (per 100g)",
+        39,
+        9.5,
+        0.9,
+        0.3,
+        "green"
+      ],
+      [
+        "Plum (per 100g)",
+        46,
+        11.4,
+        0.7,
+        0.3,
+        "green"
+      ],
+      [
+        "Apricot (per 100g)",
+        48,
+        11.1,
+        1.4,
+        0.4,
+        "green"
+      ],
+      [
+        "Pomegranate (per 100g)",
+        83,
+        18.7,
+        1.7,
+        1.2,
+        "green"
+      ],
+      [
+        "Grapes (per 100g)",
+        69,
+        18.1,
+        0.7,
+        0.2,
+        "blue"
+      ],
+      [
+        "Mango (per 100g)",
+        60,
+        15.0,
+        0.8,
+        0.4,
+        "blue"
+      ],
+      [
+        "Cantaloupe (per 100g)",
+        34,
+        8.2,
+        0.8,
+        0.2,
+        "green"
+      ],
+      [
+        "Pineapple (per 100g)",
+        50,
+        13.1,
+        0.5,
+        0.1,
+        "blue"
+      ],
+      [
+        "Figs (per 100g)",
+        74,
+        19.2,
+        0.8,
+        0.3,
+        "blue"
+      ],
+      [
+        "Fresh Dates (per 100g)",
+        142,
+        37.5,
+        1.9,
+        0.2,
+        "blue"
+      ],
+      [
+        "Dried Dates (per 100g)",
+        282,
+        75.0,
+        2.5,
+        0.4,
+        "blue"
+      ],
+      [
+        "Apple (per 100g)",
+        52,
+        14.0,
+        0.3,
+        0.2,
+        "green"
+      ],
+      [
+        "Pear (per 100g)",
+        57,
+        15.2,
+        0.4,
+        0.1,
+        "green"
+      ],
+      [
+        "Kiwi (per 100g)",
+        61,
+        14.7,
+        1.1,
+        0.5,
+        "green"
+      ],
+      [
+        "Strawberries (per 100g)",
+        32,
+        7.7,
+        0.7,
+        0.3,
+        "green"
+      ]
+    ],
+    "milk": [
+      [
+        "❌ None (Skip Dairy)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[TR] 1 Bardak Ayran (200ml)",
+        75,
+        6,
+        4.2,
+        3.8,
+        "green"
+      ],
+      [
+        "[TR] 1 Kase Ev Yoğurdu (180g)",
+        115,
+        8.5,
+        6.5,
+        6,
+        "green"
+      ],
+      [
+        "[TR] 1 Kase Süzme Yoğurt (150g)",
+        145,
+        5,
+        12,
+        8.5,
+        "green"
+      ],
+      [
+        "[TR] 1 Bardak Kefir (200ml)",
+        95,
+        9,
+        6.5,
+        3.5,
+        "green"
+      ],
+      [
+        "1 Cup Skim Milk",
+        90,
+        12,
+        8,
+        0,
+        "blue"
+      ],
+      [
+        "1 Cup Whole Milk",
+        150,
+        12,
+        8,
+        8,
+        "blue"
+      ],
+      [
+        "1 Cup Full-Fat Yogurt (170g)",
+        140,
+        10,
+        7,
+        8,
+        "blue"
+      ],
+      [
+        "1 Cup Semi-Skim Milk (240ml)",
+        122,
+        12,
+        8,
+        4.8,
+        "green"
+      ],
+      [
+        "1 Cup Natural Buttermilk / Rayeb (240ml)",
+        110,
+        11,
+        8,
+        3.5,
+        "green"
+      ],
+      [
+        "1 Cup Plain Low-Fat Greek Yogurt (170g)",
+        115,
+        6,
+        17,
+        2.5,
+        "green"
+      ],
+      [
+        "1 Cup Full-Fat Greek Yogurt (170g)",
+        165,
+        7,
+        15,
+        8.5,
+        "green"
+      ],
+      [
+        "1 Cup Light / Fat-Free Yogurt (170g)",
+        85,
+        11,
+        9,
+        0.3,
+        "green"
+      ],
+      [
+        "1 Cup Fruit Yogurt (170g)",
+        160,
+        26,
+        6,
+        3.5,
+        "blue"
+      ],
+      [
+        "1 Cup Probiotic Yogurt (105g)",
+        82,
+        7.5,
+        4.5,
+        3.5,
+        "green"
+      ],
+      [
+        "1 Cup Fermented Kefir (240ml)",
+        110,
+        12,
+        9,
+        2.5,
+        "green"
+      ],
+      [
+        "1 Cup Fresh Camel Milk (240ml)",
+        110,
+        11,
+        7,
+        4.5,
+        "green"
+      ],
+      [
+        "1 Cup Fresh Goat Milk (240ml)",
+        168,
+        11,
+        9,
+        10,
+        "blue"
+      ],
+      [
+        "[Plant] 1 Cup Unsweetened Almond Milk (240ml)",
+        35,
+        1.5,
+        1.2,
+        2.8,
+        "green"
+      ],
+      [
+        "[Plant] 1 Cup Oat Milk (240ml)",
+        120,
+        16,
+        3,
+        5,
+        "blue"
+      ],
+      [
+        "[Plant] 1 Cup Unsweetened Soy Milk (240ml)",
+        80,
+        4,
+        7,
+        4,
+        "green"
+      ],
+      [
+        "[Plant] 1 Cup Coconut Milk Beverage (240ml)",
+        45,
+        2,
+        0.5,
+        4.5,
+        "green"
+      ],
+      [
+        "2 Tbsp Low-Fat Labneh (40g)",
+        60,
+        2,
+        4,
+        4,
+        "green"
+      ],
+      [
+        "2 Tbsp Full-Fat Labneh (40g)",
+        95,
+        2,
+        3.5,
+        8,
+        "blue"
+      ],
+      [
+        "2 Tbsp Light Cream (30g)",
+        55,
+        1.5,
+        1.5,
+        5,
+        "blue"
+      ],
+      [
+        "2 Tbsp Fresh Baladi Cream (30g)",
+        110,
+        1,
+        1,
+        11,
+        "blue"
+      ],
+      [
+        "1 Cup Low-Fat Chocolate Milk (240ml)",
+        160,
+        24,
+        8,
+        2.5,
+        "blue"
+      ],
+      [
+        "1 Cup Date Milk (No Added Sugar - 240ml)",
+        190,
+        29,
+        8,
+        5,
+        "blue"
+      ],
+      [
+        "1 Cup Berry Yogurt Smoothie (240ml)",
+        155,
+        22,
+        9,
+        3,
+        "green"
+      ],
+      [
+        "30g Whole Milk Powder (2 Tbsp)",
+        149,
+        11.5,
+        7.9,
+        8,
+        "blue"
+      ]
+    ],
+    "fat": [
+      [
+        "❌ None (Skip Added Fats)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "1 tsp Olive Oil",
+        45,
+        0,
+        0,
+        5,
+        "green"
+      ],
+      [
+        "1 Tbsp Olive Oil",
+        135,
+        0,
+        0,
+        15,
+        "green"
+      ],
+      [
+        "30g Roumy Cheese",
+        115,
+        0,
+        7,
+        10,
+        "blue"
+      ],
+      [
+        "[Nuts] 15g Raw Almonds (~12 pcs)",
+        87,
+        3.2,
+        3.2,
+        7.5,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Raw Almonds (1 Handful)",
+        174,
+        6.4,
+        6.4,
+        15,
+        "green"
+      ],
+      [
+        "[Nuts] 15g Walnuts (~7 halves)",
+        98,
+        2.1,
+        2.3,
+        9.8,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Walnuts",
+        196,
+        4.1,
+        4.6,
+        19.6,
+        "green"
+      ],
+      [
+        "[Nuts] 15g Unsalted Roasted Cashews",
+        83,
+        4.5,
+        2.7,
+        6.6,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Cashews",
+        166,
+        9,
+        5.4,
+        13.2,
+        "blue"
+      ],
+      [
+        "[Nuts] 15g Shelled Pistachios",
+        84,
+        4.2,
+        3,
+        6.8,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Pistachios",
+        168,
+        8.4,
+        6,
+        13.6,
+        "blue"
+      ],
+      [
+        "[Nuts] 15g Raw Hazelnuts",
+        94,
+        2.5,
+        2.2,
+        9.1,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Hazelnuts",
+        188,
+        5,
+        4.5,
+        18.2,
+        "blue"
+      ],
+      [
+        "[Nuts] 15g Pecans",
+        104,
+        2.1,
+        1.4,
+        10.8,
+        "green"
+      ],
+      [
+        "[Nuts] 15g Macadamia Nuts",
+        108,
+        2.1,
+        1.2,
+        11.4,
+        "blue"
+      ],
+      [
+        "[Nuts] 15g Brazil Nuts (3 pcs)",
+        99,
+        1.8,
+        2.1,
+        9.9,
+        "green"
+      ],
+      [
+        "[Nuts] 15g Pine Nuts",
+        101,
+        2,
+        2.1,
+        10.2,
+        "green"
+      ],
+      [
+        "[Nuts] 20g Unsalted Roasted Peanuts",
+        117,
+        4.3,
+        4.8,
+        9.9,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Peanuts",
+        176,
+        6.4,
+        7.3,
+        14.9,
+        "blue"
+      ],
+      [
+        "[Nuts] 1 Tbsp Natural Peanut Butter (16g)",
+        94,
+        3.2,
+        4,
+        8,
+        "green"
+      ],
+      [
+        "[Nuts] 1 Tbsp Natural Almond Butter (16g)",
+        98,
+        3,
+        3.4,
+        8.9,
+        "green"
+      ],
+      [
+        "[Nuts] 1 Tbsp Cashew Butter (16g)",
+        94,
+        4.4,
+        2.8,
+        7.9,
+        "green"
+      ],
+      [
+        "[Nuts] 30g Raw Mixed Nuts",
+        182,
+        5.2,
+        5.4,
+        16.2,
+        "green"
+      ],
+      [
+        "1 Tbsp Chia Seeds (15g)",
+        73,
+        6.3,
+        2.5,
+        4.6,
+        "green"
+      ],
+      [
+        "1 Tbsp Ground Flaxseeds (10g)",
+        53,
+        2.9,
+        1.8,
+        4.2,
+        "green"
+      ],
+      [
+        "1 Tbsp Sesame Seeds (10g)",
+        57,
+        2.3,
+        1.8,
+        5,
+        "green"
+      ],
+      [
+        "1 Tbsp Pure Sesame Tahini (15g)",
+        89,
+        3.2,
+        2.6,
+        8,
+        "green"
+      ],
+      [
+        "15g Unsalted Pumpkin Seeds",
+        84,
+        1.6,
+        4.5,
+        7.3,
+        "green"
+      ],
+      [
+        "15g Shelled Sunflower Seeds",
+        88,
+        3,
+        3.1,
+        7.7,
+        "green"
+      ],
+      [
+        "1 Tbsp Hemp Seeds (10g)",
+        55,
+        0.9,
+        3.2,
+        4.9,
+        "green"
+      ],
+      [
+        "1 Tbsp Unsweetened Shredded Coconut (10g)",
+        66,
+        2.4,
+        0.7,
+        6.5,
+        "blue"
+      ],
+      [
+        "1/2 Medium Avocado (75g)",
+        120,
+        6.4,
+        1.5,
+        11,
+        "green"
+      ],
+      [
+        "1 tsp Black Seed Oil (5ml)",
+        45,
+        0,
+        0,
+        5,
+        "green"
+      ],
+      [
+        "1 tsp Flaxseed Oil (5ml)",
+        45,
+        0,
+        0,
+        5,
+        "green"
+      ],
+      [
+        "1 tsp Coconut Oil (5ml)",
+        45,
+        0,
+        0,
+        5,
+        "blue"
+      ],
+      [
+        "1 tsp Natural Ghee (5g)",
+        45,
+        0,
+        0,
+        5,
+        "blue"
+      ],
+      [
+        "1 tsp Natural Butter (5g)",
+        36,
+        0,
+        0,
+        4,
+        "blue"
+      ],
+      [
+        "1 Tbsp Light Mayonnaise (15g)",
+        49,
+        1.5,
+        0.2,
+        4.8,
+        "blue"
+      ],
+      [
+        "1 Tbsp Regular Mayonnaise (15g)",
+        100,
+        0.5,
+        0.2,
+        11,
+        "blue"
+      ],
+      [
+        "1 Tbsp Basil Olive Oil Pesto (15g)",
+        80,
+        1,
+        1.5,
+        8,
+        "green"
+      ]
+    ],
+    "sweets": [
+      [
+        "❌ None (Skip Sweets)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "[TR] 2 Dilim Fıstıklı Baklava (80g)",
+        330,
+        42,
+        5.5,
+        16,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Sütlaç (200g)",
+        240,
+        41,
+        6,
+        5.5,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Künefe (120g)",
+        390,
+        45,
+        8,
+        20,
+        "blue"
+      ],
+      [
+        "[TR] 2 Adet Türk Lokumu (30g)",
+        110,
+        27,
+        0.2,
+        0.1,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Aşure (200g)",
+        275,
+        52,
+        6,
+        5,
+        "blue"
+      ],
+      [
+        "[TR] 1 Porsiyon Güllaç (150g)",
+        190,
+        32,
+        4.5,
+        4.5,
+        "blue"
+      ],
+      [
+        "1 Piece Basbousa (100g)",
+        380,
+        55,
+        4,
+        16,
+        "blue"
+      ],
+      [
+        "1 Piece Kunafa w/ Cream (100g)",
+        400,
+        48,
+        6,
+        21,
+        "blue"
+      ],
+      [
+        "3 Oreo Cookies",
+        160,
+        25,
+        2,
+        7,
+        "blue"
+      ],
+      [
+        "1 Cup Fresh Mango Juice (250ml)",
+        140,
+        35,
+        1,
+        0,
+        "blue"
+      ],
+      [
+        "[Gulf] 5 Luqaimat w/ Syrup (100g)",
+        350,
+        50,
+        4,
+        15,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Khanfaroosh Pastry (80g)",
+        280,
+        35,
+        5,
+        13,
+        "blue"
+      ],
+      [
+        "[Gulf] 1 Plate Date Asida w/ Ghee (200g)",
+        420,
+        70,
+        5,
+        14,
+        "blue"
+      ],
+      [
+        "20g 85% Dark Chocolate",
+        118,
+        4.5,
+        2,
+        10,
+        "green"
+      ],
+      [
+        "20g 70% Dark Chocolate",
+        115,
+        7.5,
+        1.6,
+        8.5,
+        "green"
+      ],
+      [
+        "25g Milk Chocolate",
+        134,
+        14.8,
+        1.9,
+        7.4,
+        "blue"
+      ],
+      [
+        "25g Dark Chocolate w/ Almonds",
+        138,
+        9,
+        2.5,
+        10.5,
+        "green"
+      ],
+      [
+        "1 Cup Low-Sugar Rice Pudding (150g)",
+        210,
+        34,
+        5,
+        5.5,
+        "blue"
+      ],
+      [
+        "1 Cup Milk Mahalabia (150g)",
+        185,
+        28,
+        4.5,
+        5,
+        "blue"
+      ],
+      [
+        "1 Bowl Om Ali w/ Nuts (150g)",
+        340,
+        42,
+        8,
+        16,
+        "blue"
+      ],
+      [
+        "1 Cup Crème Caramel (120g)",
+        165,
+        26,
+        4,
+        5,
+        "blue"
+      ],
+      [
+        "1 Cup Sugar-Free Diet Jelly (120ml)",
+        10,
+        0,
+        1.5,
+        0,
+        "green"
+      ],
+      [
+        "2 Homemade Oat & Banana Pancakes",
+        220,
+        34,
+        8,
+        5,
+        "green"
+      ],
+      [
+        "1 Oat & Honey Cookie (35g)",
+        145,
+        21,
+        3,
+        5.5,
+        "green"
+      ],
+      [
+        "1 Piece Pistachio Baklava (50g)",
+        215,
+        26,
+        3.5,
+        11,
+        "blue"
+      ],
+      [
+        "2 Baked Qatayef w/ Nuts",
+        210,
+        30,
+        4,
+        8,
+        "blue"
+      ],
+      [
+        "5 Zalabia / Honey Dumplings",
+        240,
+        38,
+        3,
+        9,
+        "blue"
+      ],
+      [
+        "2 Balah El Sham w/ Syrup",
+        260,
+        40,
+        3,
+        10,
+        "blue"
+      ],
+      [
+        "3 Almond-Stuffed Dates",
+        120,
+        19,
+        2,
+        4.5,
+        "green"
+      ],
+      [
+        "3 Dates w/ Tahini",
+        135,
+        20,
+        2.5,
+        5.5,
+        "green"
+      ],
+      [
+        "30g Sesame Halawa",
+        155,
+        17,
+        3.8,
+        8.5,
+        "blue"
+      ],
+      [
+        "1 Tbsp Natural Honey (21g)",
+        64,
+        17.3,
+        0.1,
+        0,
+        "green"
+      ],
+      [
+        "1 Tbsp Sugar-Free Strawberry Jam (20g)",
+        24,
+        6,
+        0,
+        0,
+        "green"
+      ],
+      [
+        "3 Cups Air-Popped Popcorn (24g)",
+        93,
+        19,
+        3,
+        1,
+        "green"
+      ],
+      [
+        "1 Low-Sugar Protein Bar (50g)",
+        190,
+        16,
+        20,
+        6,
+        "green"
+      ],
+      [
+        "1 Diet Oat & Cocoa Brownie (50g)",
+        145,
+        18,
+        4.5,
+        6,
+        "green"
+      ]
+    ],
+    "smoothie": [
+      [
+        "❌ None (Skip Smoothie)",
+        0,
+        0,
+        0,
+        0,
+        "blue"
+      ],
+      [
+        "High-Energy Smoothie (Milk + Banana + Oats + Honey)",
+        450,
+        60,
+        14,
+        18,
+        "green"
+      ],
+      [
+        "Deluxe Date & Nuts Smoothie (700 kcal)",
+        700,
+        85,
+        18,
+        32,
+        "green"
+      ],
+      [
+        "Chocolate & Peanut Butter Smoothie (700 kcal)",
+        700,
+        78,
+        22,
+        35,
+        "green"
+      ]
+    ]
+  }
+}
