@@ -3829,7 +3829,7 @@ async function handleSaveCurrentPatientCloud() {
     const name = (document.getElementById("name")?.value || "").trim();
     if (!name) return showToast("أدخل اسم المريض في النموذج أولاً.", "error");
     try {
-        const conds = Array.from(document.querySelectorAll('input[name="condition"]:checked')).map(el => el.value);
+        const conds = Array.from(document.getElementById("medicalCondition")?.selectedOptions || []).map(el => el.value).filter(v => v && v !== "none");
         await savePatientToCloud({
             code: typeof currentPatientCode !== "undefined" ? currentPatientCode : ("NE-" + Date.now()),
             name: name,
