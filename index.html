@@ -2243,7 +2243,7 @@ function showToast(message, type = "info") {
     const container = document.getElementById("toastContainer");
     const el = document.createElement("div");
     el.className = "toast " + type;
-    el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${message}</span>`;
+    el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${escapeHtml(message)}</span>`;
     container.appendChild(el);
     setTimeout(() => { el.remove(); }, 3500);
 }
@@ -2316,31 +2316,43 @@ async function activateWithCode() {
         applyPharmacyConfig();
     }
 
-    // 1. Try server-side Supabase RPC redemption if signed into Clinic Cloud
+    // Server-side verification ONLY (Supabase RPC redeem_activation_code)
     try {
-        if (typeof sb !== "undefined" && sb && sb.auth) {
-            const { data: sessData } = await sb.auth.getSession();
-            if (sessData && sessData.session && typeof redeemSubscriptionCodeCloud === "function") {
-                const cloudRes = await redeemSubscriptionCodeCloud(code);
-                if (cloudRes && cloudRes.ok) {
-                    completeSubscriptionActivation(code, cloudRes.days || 30, cloudRes.plan_name || "Pro Cloud");
-                    if (typeof syncCloudAuthUI === "function") syncCloudAuthUI();
-                    return;
-                } else if (cloudRes && cloudRes.error && code !== "IP-6M104854") {
-                    showToast(cloudRes.error, "error");
-                    return;
-                }
-            }
+        if (typeof sb === "undefined" || !sb || !sb.auth) {
+            throw new Error("Supabase unavailable");
         }
-    } catch (e) {}
-
-    // 2. Offline / Reviewer fallback format check
-    const parsed = parseActivationCode(code);
-    if (!parsed.valid) {
-        showToast(currentLang === "ar" ? "كود التفعيل غير صحيح. تأكد من الكود أو سجّل الدخول في حساب العيادة." : "Invalid activation code. Verify the code or sign into Clinic Cloud.", "error");
-        return;
+        const { data: sessData } = await sb.auth.getSession();
+        if (!sessData || !sessData.session) {
+            showToast(
+                currentLang === "ar"
+                    ? "سجّل الدخول في «حساب العيادة» أولاً للتحقق من كود التفعيل بأمان."
+                    : "Please sign in to Clinic Cloud first to securely verify your activation code.",
+                "error"
+            );
+            if (typeof openCloudAuthModal === "function") openCloudAuthModal();
+            return;
+        }
+        if (typeof redeemSubscriptionCodeCloud !== "function") {
+            throw new Error("Redemption service unavailable");
+        }
+        const cloudRes = await redeemSubscriptionCodeCloud(code);
+        if (cloudRes && cloudRes.ok) {
+            completeSubscriptionActivation(code, cloudRes.days || 30, cloudRes.plan_name || "Pro Cloud");
+            if (typeof syncCloudAuthUI === "function") syncCloudAuthUI();
+            return;
+        }
+        showToast(
+            (cloudRes && cloudRes.error) || (currentLang === "ar" ? "كود التفعيل غير صالح أو مستخدم من قبل." : "Invalid or already used activation code."),
+            "error"
+        );
+    } catch (e) {
+        showToast(
+            currentLang === "ar"
+                ? "تعذر التحقق من الكود على الخادم الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."
+                : "Could not verify activation code on the server. Please check your connection and try again.",
+            "error"
+        );
     }
-    completeSubscriptionActivation(code, parsed.days, parsed.label);
 }
 
 const PADDLE_CLIENT_TOKEN = "live_211eeb08cd2f9d02bf44c8b6ae6";
@@ -2441,7 +2453,7 @@ function openAppDemo() {
 function enterClinicalApp(badgeText) {
     document.getElementById("landingView").style.display = "none";
     document.getElementById("appView").style.display = "flex";
-    document.getElementById("activePlanBadge").innerHTML = `<i class="fa-solid fa-crown"></i> ${badgeText}`;
+    document.getElementById("activePlanBadge").innerHTML = `<i class="fa-solid fa-crown"></i> ${escapeHtml(badgeText)}`;
 }
 
 function backToLanding() {
