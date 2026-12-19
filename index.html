@@ -1255,6 +1255,10 @@ async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
             <i class="fa-brands fa-whatsapp"></i> <span data-i18n="modalSendWaBtn">إرسال بيانات التحويل وطلب التفعيل عبر واتساب</span>
         </button>
 
+        <button type="button" id="googlePlaySubBtn" class="btn-submit" style="display:none; background:#059669; margin-top:8px;" onclick="startGooglePlayCheckout()">
+            <i class="fa-brands fa-google-play"></i> <span id="googlePlayPayBtnLbl">اشترك عبر Google Play</span>
+        </button>
+
         <button type="button" class="btn-submit" style="background:#4f46e5; margin-top:8px;" onclick="startPaddleCheckout()">
             <i class="fa-brands fa-cc-visa"></i> <i class="fa-brands fa-cc-mastercard"></i> <span id="paddlePayBtnLbl">الدفع العالمي بالبطاقة (Visa / Mastercard / Apple Pay)</span>
         </button>
@@ -2360,6 +2364,111 @@ async function activateWithCode() {
 
 const PADDLE_CLIENT_TOKEN = "live_211eeb08cd2f9d02bf44c8b6ae6";
 const PADDLE_MONTHLY_PRICE_ID = "pri_01m9ys2vank7mygxsradgx0d1g";
+// ==================== GOOGLE PLAY BILLING (TWA Digital Goods API) ====================
+const GOOGLE_PLAY_PRODUCT_ID = "nutrition_eye_pro_monthly";
+const GOOGLE_PLAY_PAYMENT_METHOD = "https://play.google.com/billing";
+let googlePlayService = null;
+let googlePlayPriceLabel = "";
+
+async function initGooglePlayBilling() {
+    if (!("getDigitalGoodsService" in window)) return null;
+    try {
+        googlePlayService = await window.getDigitalGoodsService(GOOGLE_PLAY_PAYMENT_METHOD);
+        const btn = document.getElementById("googlePlaySubBtn");
+        const lbl = document.getElementById("googlePlayPayBtnLbl");
+        if (btn) btn.style.display = "flex";
+        try {
+            const details = await googlePlayService.getDetails([GOOGLE_PLAY_PRODUCT_ID]);
+            if (details && details.length > 0 && details[0].price) {
+                const pr = details[0].price;
+                googlePlayPriceLabel = `${pr.value} ${pr.currency}`;
+                if (lbl) {
+                    const prefix = (typeof currentLang !== "undefined" && currentLang === "ar")
+                        ? "اشترك عبر Google Play"
+                        : "Subscribe with Google Play";
+                    lbl.textContent = `${prefix} (${googlePlayPriceLabel}/mo)`;
+                }
+            }
+        } catch (e) {}
+        return googlePlayService;
+    } catch (e) {
+        return null;
+    }
+}
+
+async function verifyGooglePlayPurchaseWithServer(purchaseToken, sku) {
+    if (!sb) throw new Error("Cloud connection unavailable");
+    const { data: sessData } = await sb.auth.getSession();
+    const accessToken = sessData && sessData.session ? sessData.session.access_token : "";
+    if (!accessToken) {
+        throw new Error((typeof currentLang !== "undefined" && currentLang === "ar")
+            ? "سجّل دخولك إلى حساب العيادة السحابي أولاً لإتمام التفعيل."
+            : "Please sign in to your Clinic Cloud account first.");
+    }
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/verify-play-purchase`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${accessToken}`
+        },
+        body: JSON.stringify({ purchaseToken, productId: sku || GOOGLE_PLAY_PRODUCT_ID })
+    });
+    const d = await res.json();
+    if (!res.ok || !d.ok) {
+        throw new Error(d.error || `HTTP ${res.status}`);
+    }
+    return d;
+}
+
+async function startGooglePlayCheckout() {
+    try {
+        const svc = googlePlayService || await initGooglePlayBilling();
+        if (!svc || typeof PaymentRequest === "undefined") {
+            showToast((typeof currentLang !== "undefined" && currentLang === "ar")
+                ? "Google Play Billing متاح فقط داخل التطبيق المثبّت من متجر Google Play."
+                : "Google Play Billing is only available inside the Google Play app.");
+            return;
+        }
+        if (sb) {
+            const { data: sessData } = await sb.auth.getSession();
+            if (!sessData || !sessData.session) {
+                showToast((typeof currentLang !== "undefined" && currentLang === "ar")
+                    ? "من فضلك سجّل دخولك إلى حساب العيادة السحابي أولاً قبل الاشتراك."
+                    : "Please sign in to your Clinic Cloud account before subscribing.");
+                if (typeof openAuthModal === "function") openAuthModal();
+                return;
+            }
+        }
+        const request = new PaymentRequest(
+            [{ supportedMethods: GOOGLE_PLAY_PAYMENT_METHOD, data: { sku: GOOGLE_PLAY_PRODUCT_ID } }],
+            { total: { label: "Nutrition Eye Pro Monthly", amount: { currency: "USD", value: "19.00" } } }
+        );
+        const response = await request.show();
+        const details = response.details || {};
+        const purchaseToken = details.purchaseToken;
+        if (!purchaseToken) {
+            await response.complete("fail");
+            throw new Error("Missing purchaseToken from Google Play");
+        }
+        showToast((typeof currentLang !== "undefined" && currentLang === "ar")
+            ? "جاري تأكيد الاشتراك من السيرفر..."
+            : "Verifying subscription...");
+        const verified = await verifyGooglePlayPurchaseWithServer(purchaseToken, GOOGLE_PLAY_PRODUCT_ID);
+        await response.complete("success");
+        if (typeof completeSubscriptionActivation === "function") {
+            completeSubscriptionActivation(purchaseToken.slice(0, 20), verified.days_remaining || 30, verified.plan_label || "Nutrition Eye Pro Monthly (Google Play)");
+        }
+    } catch (err) {
+        if (err && err.name === "AbortError") return;
+        showToast((err && err.message) ? err.message : String(err));
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => { initGooglePlayBilling().catch(() => {}); }, 600);
+});
+
 let paddleInitialized = false;
 
 function initPaddleBilling() {
