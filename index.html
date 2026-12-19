@@ -2424,7 +2424,7 @@ function activateDemoSubscription() {
 }
 
 function getRemainingDays(expiresAt) {
-    if (!expiresAt) return 30;
+    if (!expiresAt) return 0;
     const diff = new Date(expiresAt).getTime() - Date.now();
     return Math.max(0, Math.ceil(diff / 86400000));
 }
