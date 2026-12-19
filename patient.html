@@ -172,6 +172,11 @@
                     <div id="plateTapLbl" style="font-size:13px; font-weight:800; color:var(--dark); margin-top:6px;">اضغط لتصوير الطبق أو اختيار صورة</div>
                     <img id="ptPlateImg" class="preview-img" alt="Meal">
                 </div>
+                <button type="button" class="btn btn-blue" id="ptAiAnalyzeBtn" onclick="analyzePtPlateAI()" style="margin-bottom:10px;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="plateAiBtnLbl">تحليل الصورة بالذكاء الاصطناعي (5 صور/يوم)</span>
+                </button>
+                <div id="ptAiResult" class="box" style="display:none; margin-bottom:12px; background:#eff6ff; border-color:#bfdbfe;"></div>
+                <div id="plateManualTitle" style="font-size:12px; font-weight:800; color:var(--muted); margin:6px 0 8px;">أو احسب يدوياً مجاناً:</div>
                 <div style="display:grid; gap:8px; margin-bottom:10px;">
                     <select id="ptStarch"></select>
                     <select id="ptProtein"></select>
@@ -240,6 +245,9 @@ let foodDB = {};
 let planKey = "default";
 let ptLang = "ar";
 let bcScanner = null;
+let activeShareToken = "";
+let ptPlateBase64 = "";
+let ptPlateMime = "image/jpeg";
 
 function esc(s) {
     return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -254,7 +262,7 @@ const PT_TXT = {
         notice: "⚠️ يمكنك تبديل الأصناف بحرية وسيتم تحديث السعرات تلقائياً وحفظ اختياراتك على جهازك. القيم تقديرية مرجعية ولا تغني عن متابعة الطبيب/الصيدلي.",
         plateHead: "صوّر طبقك واحسب السعرات", plateTap: "اضغط لتصوير الطبق أو اختيار صورة", plateBtn: "احسب سعرات الطبق",
         bcHead: "ماسح الباركود السريع", bcSearch: "بحث", bcCam: "مسح بالكاميرا",
-        fitHead: "التمارين المنزلية اليومية", taiHead: "تاي شي للاسترخاء والتوازن"
+        fitHead: "التمارين المنزلية اليومية", taiHead: "تاي شي للاسترخاء والتوازن", plateAiBtn: "تحليل الصورة بالذكاء الاصطناعي (5 صور/يوم)", plateAiLoading: "جاري تحليل الطبق بالذكاء الاصطناعي...", plateManualTitle: "أو احسب يدوياً مجاناً:", plateNoImg: "من فضلك صوّر الطبق أو اختر صورة أولاً.", plateNoToken: "تحليل الذكاء الاصطناعي متاح فقط عبر رابط الخطة السحابي المرسل من العيادة.", plateRemaining: "المتبقي اليوم"
     },
     en: {
         tPlan: "My Plan (6 Days)", tPlate: "Plate Photo", tBarcode: "Barcode", tFitness: "Fitness", tTaichi: "Tai Chi",
@@ -264,7 +272,7 @@ const PT_TXT = {
         notice: "⚠️ Swap foods freely—calories update live and save on your device. Estimates do not replace clinical follow-up.",
         plateHead: "Plate Photo Calorie Estimator", plateTap: "Tap to snap or upload a plate photo", plateBtn: "Calculate Plate",
         bcHead: "Fast Barcode Scanner", bcSearch: "Search", bcCam: "Scan Camera",
-        fitHead: "Daily Home Workouts", taiHead: "Tai Chi Balance & Relaxation"
+        fitHead: "Daily Home Workouts", taiHead: "Tai Chi Balance & Relaxation", plateAiBtn: "Analyze Photo with AI (5/day)", plateAiLoading: "Analyzing plate with AI...", plateManualTitle: "Or calculate manually for free:", plateNoImg: "Please take or select a plate photo first.", plateNoToken: "AI analysis is only available via the cloud plan link sent by your clinic.", plateRemaining: "Remaining today"
     },
     fr: {
         tPlan: "Mon Plan (6 j)", tPlate: "Assiette", tBarcode: "Code-barres", tFitness: "Fitness", tTaichi: "Tai Chi",
@@ -274,7 +282,7 @@ const PT_TXT = {
         notice: "⚠️ Changez librement vos aliments : les calories se mettent à jour sur votre téléphone.",
         plateHead: "Estimer mon assiette", plateTap: "Prendre ou importer une photo", plateBtn: "Calculer",
         bcHead: "Scanner code-barres", bcSearch: "Rechercher", bcCam: "Scanner",
-        fitHead: "Exercices maison", taiHead: "Tai Chi détente"
+        fitHead: "Exercices maison", taiHead: "Tai Chi détente", plateAiBtn: "Analyser par IA (5/jour)", plateAiLoading: "Analyse de l'assiette en cours...", plateManualTitle: "Ou calculer manuellement gratuitement :", plateNoImg: "Veuillez d'abord prendre ou choisir une photo.", plateNoToken: "L'analyse IA est réservée au lien cloud de la clinique.", plateRemaining: "Restant aujourd'hui"
     },
     tr: {
         tPlan: "Planım (6 Gün)", tPlate: "Tabak", tBarcode: "Barkod", tFitness: "Egzersiz", tTaichi: "Tai Chi",
@@ -284,7 +292,7 @@ const PT_TXT = {
         notice: "⚠️ Besinleri özgürce değiştirebilirsiniz; kaloriler anlık güncellenir ve cihazınızda saklanır.",
         plateHead: "Tabak Kalori Hesabı", plateTap: "Fotoğraf çek veya yükle", plateBtn: "Hesapla",
         bcHead: "Barkod Tarayıcı", bcSearch: "Ara", bcCam: "Kamera ile Tara",
-        fitHead: "Ev Egzersizleri", taiHead: "Tai Chi Denge ve Rahatlama"
+        fitHead: "Ev Egzersizleri", taiHead: "Tai Chi Denge ve Rahatlama", plateAiBtn: "Yapay Zeka ile Analiz Et (5/gün)", plateAiLoading: "Tabak yapay zeka ile analiz ediliyor...", plateManualTitle: "Veya ücretsiz manuel hesapla:", plateNoImg: "Lütfen önce bir tabak fotoğrafı çekin veya seçin.", plateNoToken: "Yapay zeka analizi yalnızca kliniğin bulut bağlantısında çalışır.", plateRemaining: "Bugün kalan"
     }
 };
 function tx(k) { return (PT_TXT[ptLang] && PT_TXT[ptLang][k]) || PT_TXT.ar[k] || k; }
@@ -412,6 +420,8 @@ function renderPortal() {
     document.getElementById("plateHead").innerHTML = `<i class="fa-solid fa-camera"></i> ${esc(tx("plateHead"))}`;
     document.getElementById("plateTapLbl").textContent = tx("plateTap");
     document.getElementById("plateBtnLbl").textContent = tx("plateBtn");
+    document.getElementById("plateAiBtnLbl").textContent = tx("plateAiBtn");
+    document.getElementById("plateManualTitle").textContent = tx("plateManualTitle");
     document.getElementById("bcHead").innerHTML = `<i class="fa-solid fa-barcode"></i> ${esc(tx("bcHead"))}`;
     document.getElementById("bcSearchLbl").textContent = tx("bcSearch");
     document.getElementById("bcCamLbl").textContent = tx("bcCam");
@@ -483,13 +493,104 @@ function renderPortal() {
 function previewPtPlate(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
+    const imgEl = document.getElementById("ptPlateImg");
     const r = new FileReader();
     r.onload = ev => {
-        const img = document.getElementById("ptPlateImg");
-        img.src = ev.target.result;
-        img.style.display = "block";
+        const rawSrc = ev.target.result;
+        const loader = new Image();
+        loader.onload = () => {
+            const maxDim = 1024;
+            let w = loader.width;
+            let h = loader.height;
+            if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(loader, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            ptPlateBase64 = dataUrl.split(",")[1] || "";
+            ptPlateMime = "image/jpeg";
+            imgEl.src = dataUrl;
+            imgEl.style.display = "block";
+            const out = document.getElementById("ptAiResult");
+            if (out) out.style.display = "none";
+        };
+        loader.src = rawSrc;
     };
     r.readAsDataURL(file);
+}
+
+async function analyzePtPlateAI() {
+    const out = document.getElementById("ptAiResult");
+    const btn = document.getElementById("ptAiAnalyzeBtn");
+    out.style.display = "block";
+    if (!ptPlateBase64) {
+        out.style.background = "#fef2f2";
+        out.style.borderColor = "#fecaca";
+        out.innerHTML = `<p style="text-align:center; color:#b91c1c; font-weight:700;">${esc(tx("plateNoImg"))}</p>`;
+        return;
+    }
+    if (!activeShareToken) {
+        out.style.background = "#fef2f2";
+        out.style.borderColor = "#fecaca";
+        out.innerHTML = `<p style="text-align:center; color:#b91c1c; font-weight:700;">${esc(tx("plateNoToken"))}</p>`;
+        return;
+    }
+    btn.disabled = true;
+    out.style.background = "#eff6ff";
+    out.style.borderColor = "#bfdbfe";
+    out.innerHTML = `<p style="text-align:center; color:#0369a1; font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> ${esc(tx("plateAiLoading"))}</p>`;
+    try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/analyze-plate-patient`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+            },
+            body: JSON.stringify({
+                shareToken: activeShareToken,
+                imageBase64: ptPlateBase64,
+                mimeType: ptPlateMime,
+                lang: ptLang
+            })
+        });
+        const d = await res.json();
+        if (!res.ok || d.error) {
+            throw new Error(d.error || `HTTP ${res.status}`);
+        }
+        const itemsHtml = Array.isArray(d.items) && d.items.length
+            ? `<ul style="margin:8px 0 0; padding-inline-start:18px; font-size:12px; color:#334155;">${d.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`
+            : "";
+        const noteHtml = d.note ? `<div style="margin-top:8px; font-size:12px; color:#0f766e; font-weight:700;">💡 ${esc(d.note)}</div>` : "";
+        const remHtml = (d.remaining_today !== undefined && d.remaining_today !== null)
+            ? `<div style="margin-top:8px; text-align:center;"><span class="badge">${esc(tx("plateRemaining"))}: ${esc(d.remaining_today)} / 5</span></div>`
+            : "";
+        out.style.background = "#f0fdf4";
+        out.style.borderColor = "#bbf7d0";
+        out.innerHTML = `
+            <h4 style="color:var(--dark); text-align:center; font-size:15px;">${esc(d.meal_name || "")}</h4>
+            <p style="text-align:center; font-size:14px; font-weight:900; color:var(--primary); margin-top:4px;">${Math.round(Number(d.calories) || 0)} ${esc(tx("kcal"))}</p>
+            <div class="stats-3">
+                <div class="stat"><strong>${esc(tx("lblProt"))}</strong><span>${Math.round(Number(d.protein_g) || 0)} ${esc(tx("g"))}</span></div>
+                <div class="stat"><strong>${esc(tx("lblCarb"))}</strong><span>${Math.round(Number(d.carbs_g) || 0)} ${esc(tx("g"))}</span></div>
+                <div class="stat"><strong>${esc(tx("lblFat"))}</strong><span>${Math.round(Number(d.fat_g) || 0)} ${esc(tx("g"))}</span></div>
+            </div>
+            ${itemsHtml}
+            ${noteHtml}
+            ${remHtml}`;
+    } catch (err) {
+        out.style.background = "#fef2f2";
+        out.style.borderColor = "#fecaca";
+        out.innerHTML = `<p style="text-align:center; color:#b91c1c; font-weight:700;">${esc((err && err.message) || String(err))}</p>`;
+    } finally {
+        btn.disabled = false;
+    }
 }
 
 function calcPtPlate() {
@@ -575,7 +676,8 @@ async function initPortal() {
 
     try {
         if (token && sb) {
-            planKey = token.slice(0, 12);
+            activeShareToken = token.trim();
+            planKey = activeShareToken.slice(0, 12);
             const { data, error } = await sb.rpc("get_shared_patient_plan", { p_token: token });
             if (error || !data || !data.ok) throw new Error((data && data.error) || "Plan not found or expired");
             planData = data.payload;
