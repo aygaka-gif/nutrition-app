@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nutrition Eye Pro | صفحتك التغذوية الشخصية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --dark: #115e59;
+            --light: #f0fdf4;
+            --card-border: #bbf7d0;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', 'Inter', sans-serif; }
+        html[dir="ltr"] * { font-family: 'Inter', 'Tajawal', sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 90px; }
+
+        .pt-header {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            color: #fff;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .pt-header h1 { font-size: 18px; font-weight: 900; }
+        .pt-header p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+        .wa-chip {
+            background: #25d366; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800;
+            padding: 8px 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        .container { max-width: 780px; margin: 0 auto; padding: 14px; }
+
+        .tabs {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+        }
+        .tab-btn {
+            padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: #fff; color: var(--muted); font-size: 12px; font-weight: 800;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .box {
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+        .stat { background: var(--light); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 6px; }
+        .stat strong { display: block; font-size: 11px; color: var(--muted); }
+        .stat span { display: block; font-size: 15px; font-weight: 900; color: var(--dark); margin-top: 2px; }
+
+        .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 11px; font-weight: 700; margin: 10px 0 0; color: var(--muted); }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-inline-end: 4px; }
+        .dot.g { background: #16a34a; } .dot.b { background: #2563eb; } .dot.r { background: #dc2626; }
+
+        .day-card { background: #fff; border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .day-head { background: var(--primary); color: #fff; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+        .meal-row { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0; }
+        .meal-label { font-size: 12px; font-weight: 800; color: var(--dark); margin-bottom: 5px; }
+        .meal-selects { display: flex; flex-direction: column; gap: 6px; }
+        select, input {
+            width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+            background: #f8fafc; font-size: 12px; font-weight: 700; color: var(--text);
+        }
+        .opt-green { color: #166534; background: #dcfce7; }
+        .opt-blue { color: #1e40af; background: #eff6ff; }
+        .opt-red { color: #991b1b; background: #fee2e2; }
+        .day-sum {
+            background: #dcfce7; color: #166534; border-radius: 10px; padding: 8px;
+            display: flex; flex-wrap: wrap; justify-content: space-around; gap: 4px; font-size: 11px; font-weight: 800;
+        }
+
+        .btn {
+            width: 100%; padding: 11px; border-radius: 12px; border: none; background: var(--primary);
+            color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex;
+            align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-blue { background: #0284c7; }
+        .btn-red { background: #dc2626; }
+
+        .upload-box {
+            border: 2px dashed var(--primary); background: var(--light); border-radius: 14px;
+            padding: 18px; text-align: center; cursor: pointer; margin-bottom: 12px;
+        }
+        .preview-img { max-width: 100%; max-height: 220px; border-radius: 12px; margin: 10px auto 0; display: none; object-fit: cover; }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .mini-card { border: 1px solid var(--card-border); background: #fff; border-radius: 12px; padding: 12px; }
+        .mini-card h4 { color: var(--primary); font-size: 14px; margin-bottom: 6px; }
+        .mini-card p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+        .badge { background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; display: inline-block; }
+
+        .notice {
+            background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+            border-radius: 12px; padding: 10px 12px; font-size: 11px; line-height: 1.6; margin-top: 10px;
+        }
+        .state-msg { text-align: center; padding: 40px 20px; color: var(--muted); font-weight: 700; }
+        .footer { text-align: center; font-size: 11px; color: var(--muted); padding: 16px 12px; }
+        .footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<header class="pt-header">
+    <div>
+        <h1 id="clinicName">Nutrition Eye Pro</h1>
+        <p id="clinicSub">صفحتك التغذوية الشخصية</p>
+    </div>
+    <a id="waBackBtn" class="wa-chip" href="#" target="_blank" rel="noopener" style="display:none;">
+        <i class="fa-brands fa-whatsapp"></i> <span id="waBackLbl">تواصل مع العيادة</span>
+    </a>
+</header>
+
+<div class="container">
+    <div id="loadingBox" class="box state-msg">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:24px; color:var(--primary); margin-bottom:8px;"></i><br>
+        جاري تحميل خطتك الشخصية من السحابة...
+    </div>
+
+    <div id="errorBox" class="box state-msg" style="display:none; color:#b91c1c;"></div>
+
+    <div id="portalContent" style="display:none;">
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="plan" onclick="switchTab('plan')"><i class="fa-solid fa-calendar-days"></i> <span id="tPlan">خطتي (6 أيام)</span></button>
+            <button type="button" class="tab-btn" data-tab="plate" onclick="switchTab('plate')"><i class="fa-solid fa-camera"></i> <span id="tPlate">تصوير الطبق</span></button>
+            <button type="button" class="tab-btn" data-tab="barcode" onclick="switchTab('barcode')"><i class="fa-solid fa-barcode"></i> <span id="tBarcode">الباركود</span></button>
+            <button type="button" class="tab-btn" data-tab="fitness" onclick="switchTab('fitness')"><i class="fa-solid fa-dumbbell"></i> <span id="tFitness">التمارين</span></button>
+            <button type="button" class="tab-btn" data-tab="taichi" onclick="switchTab('taichi')"><i class="fa-solid fa-leaf"></i> <span id="tTaichi">تاي شي</span></button>
+        </div>
+
+        <!-- TAB 1: PLAN -->
+        <section id="tab-plan">
+            <div class="box">
+                <h2 id="patientTitle" style="font-size:17px; color:var(--dark); text-align:center;"></h2>
+                <p id="targetLine" style="font-size:13px; font-weight:800; color:var(--primary); text-align:center; margin-top:4px;"></p>
+                <div class="stats-3">
+                    <div class="stat"><strong id="lblProt">البروتين</strong><span id="valProt">-</span></div>
+                    <div class="stat"><strong id="lblCarb">الكارب</strong><span id="valCarb">-</span></div>
+                    <div class="stat"><strong id="lblFat">الدهون</strong><span id="valFat">-</span></div>
+                </div>
+                <div class="legend">
+                    <span><i class="dot g"></i><span id="legG">مثالي</span></span>
+                    <span><i class="dot b"></i><span id="legB">مسموح</span></span>
+                    <span><i class="dot r"></i><span id="legR">ممنوع/محذور</span></span>
+                </div>
+                <div class="notice" id="ptNotice"></div>
+            </div>
+            <div id="daysWrap"></div>
+        </section>
+
+        <!-- TAB 2: PLATE PHOTO -->
+        <section id="tab-plate" style="display:none;">
+            <div class="box">
+                <h3 id="plateHead" style="font-size:15px; color:var(--dark); margin-bottom:10px;"><i class="fa-solid fa-camera"></i> صوّر طبقك واحسب السعرات</h3>
+                <input type="file" id="ptPlateInput" accept="image/*" capture="environment" style="display:none;" onchange="previewPtPlate(event)">
+                <div class="upload-box" onclick="document.getElementById('ptPlateInput').click()">
+                    <i class="fa-solid fa-camera-retro" style="font-size:28px; color:var(--primary);"></i>
+                    <div id="plateTapLbl" style="font-size:13px; font-weight:800; color:var(--dark); margin-top:6px;">اضغط لتصوير الطبق أو اختيار صورة</div>
+                    <img id="ptPlateImg" class="preview-img" alt="Meal">
+                </div>
+                <div style="display:grid; gap:8px; margin-bottom:10px;">
+                    <select id="ptStarch"></select>
+                    <select id="ptProtein"></select>
+                    <select id="ptVeg"></select>
+                    <select id="ptFat"></select>
+                    <select id="ptMult">
+                        <option value="0.7">×0.7</option>
+                        <option value="1" selected>×1.0</option>
+                        <option value="1.5">×1.5</option>
+                    </select>
+                </div>
+                <button type="button" class="btn" onclick="calcPtPlate()"><i class="fa-solid fa-calculator"></i> <span id="plateBtnLbl">احسب سعرات الطبق</span></button>
+                <div id="ptPlateResult" class="box" style="display:none; margin-top:12px; background:#f0fdf4; border-color:#bbf7d0;"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: BARCODE -->
+        <section id="tab-barcode" style="display:none;">
+            <div class="box">
+                <h3 id="bcHead" style="font-size:15px; color:var(--dark); margin-bottom:10px;"><i class="fa-solid fa-barcode"></i> ماسح الباركود السريع</h3>
+                <div style="display:grid; gap:8px; margin-bottom:10px;">
+                    <input type="text" id="ptBcInput" placeholder="Barcode / product name...">
+                    <button type="button" class="btn" onclick="searchPtBarcode()"><i class="fa-solid fa-magnifying-glass"></i> <span id="bcSearchLbl">بحث</span></button>
+                    <button type="button" class="btn btn-blue" onclick="startPtScanner()"><i class="fa-solid fa-camera"></i> <span id="bcCamLbl">مسح بالكاميرا</span></button>
+                </div>
+                <div id="ptScannerWrap" style="display:none; margin-bottom:10px;">
+                    <div id="ptScanner" style="width:100%;"></div>
+                    <button type="button" class="btn btn-red" style="margin-top:8px;" onclick="stopPtScanner()">✕</button>
+                </div>
+                <div id="ptBcResult"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: FITNESS -->
+        <section id="tab-fitness" style="display:none;">
+            <div class="box">
+                <h3 id="fitHead" style="font-size:15px; color:var(--dark); margin-bottom:12px;"><i class="fa-solid fa-dumbbell"></i> التمارين المنزلية</h3>
+                <div class="card-grid" id="fitGrid"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: TAI CHI -->
+        <section id="tab-taichi" style="display:none;">
+            <div class="box">
+                <h3 id="taiHead" style="font-size:15px; color:var(--dark); margin-bottom:12px;"><i class="fa-solid fa-leaf"></i> تاي شي (Tai Chi)</h3>
+                <div class="card-grid" id="taiGrid"></div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<footer class="footer">
+    <a href="privacy.html" target="_blank">Privacy Policy | سياسة الخصوصية</a> &bull;
+    <a href="terms.html" target="_blank">Terms | الشروط</a>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://mqbrpjdtwmnmquwfnwyb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_hib4txBmq_XwKbbWZYbx6w_5GE7TfD3";
+const sb = (window.supabase && SUPABASE_URL.startsWith("https://"))
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+let planData = null;
+let foodDB = {};
+let planKey = "default";
+let ptLang = "ar";
+let bcScanner = null;
+
+function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+const PT_TXT = {
+    ar: {
+        tPlan: "خطتي (6 أيام)", tPlate: "تصوير الطبق", tBarcode: "الباركود", tFitness: "التمارين", tTaichi: "تاي شي",
+        waBack: "تواصل مع العيادة", lblProt: "البروتين", lblCarb: "الكارب", lblFat: "الدهون",
+        legG: "مثالي", legB: "مسموح", legR: "ممنوع/محذور", day: "اليوم", target: "المستهدف", actual: "الفعلي",
+        kcal: "كال", g: "ج", meals: ["🍳 الإفطار:", "🥜 سناك 1:", "🍲 الغداء:", "🥛 سناك 2:", "🥗 العشاء:"],
+        notice: "⚠️ يمكنك تبديل الأصناف بحرية وسيتم تحديث السعرات تلقائياً وحفظ اختياراتك على جهازك. القيم تقديرية مرجعية ولا تغني عن متابعة الطبيب/الصيدلي.",
+        plateHead: "صوّر طبقك واحسب السعرات", plateTap: "اضغط لتصوير الطبق أو اختيار صورة", plateBtn: "احسب سعرات الطبق",
+        bcHead: "ماسح الباركود السريع", bcSearch: "بحث", bcCam: "مسح بالكاميرا",
+        fitHead: "التمارين المنزلية اليومية", taiHead: "تاي شي للاسترخاء والتوازن"
+    },
+    en: {
+        tPlan: "My Plan (6 Days)", tPlate: "Plate Photo", tBarcode: "Barcode", tFitness: "Fitness", tTaichi: "Tai Chi",
+        waBack: "Message Clinic", lblProt: "Protein", lblCarb: "Carbs", lblFat: "Fat",
+        legG: "Ideal", legB: "Allowed", legR: "Restricted", day: "Day", target: "Target", actual: "Actual",
+        kcal: "kcal", g: "g", meals: ["🍳 Breakfast:", "🥜 Snack 1:", "🍲 Lunch:", "🥛 Snack 2:", "🥗 Dinner:"],
+        notice: "⚠️ Swap foods freely—calories update live and save on your device. Estimates do not replace clinical follow-up.",
+        plateHead: "Plate Photo Calorie Estimator", plateTap: "Tap to snap or upload a plate photo", plateBtn: "Calculate Plate",
+        bcHead: "Fast Barcode Scanner", bcSearch: "Search", bcCam: "Scan Camera",
+        fitHead: "Daily Home Workouts", taiHead: "Tai Chi Balance & Relaxation"
+    },
+    fr: {
+        tPlan: "Mon Plan (6 j)", tPlate: "Assiette", tBarcode: "Code-barres", tFitness: "Fitness", tTaichi: "Tai Chi",
+        waBack: "Contacter la clinique", lblProt: "Protéines", lblCarb: "Glucides", lblFat: "Lipides",
+        legG: "Idéal", legB: "Autorisé", legR: "Déconseillé", day: "Jour", target: "Cible", actual: "Réel",
+        kcal: "kcal", g: "g", meals: ["🍳 Petit-déjeuner :", "🥜 Collation 1 :", "🍲 Déjeuner :", "🥛 Collation 2 :", "🥗 Dîner :"],
+        notice: "⚠️ Changez librement vos aliments : les calories se mettent à jour sur votre téléphone.",
+        plateHead: "Estimer mon assiette", plateTap: "Prendre ou importer une photo", plateBtn: "Calculer",
+        bcHead: "Scanner code-barres", bcSearch: "Rechercher", bcCam: "Scanner",
+        fitHead: "Exercices maison", taiHead: "Tai Chi détente"
+    },
+    tr: {
+        tPlan: "Planım (6 Gün)", tPlate: "Tabak", tBarcode: "Barkod", tFitness: "Egzersiz", tTaichi: "Tai Chi",
+        waBack: "Kliniğe Yaz", lblProt: "Protein", lblCarb: "Karbonhidrat", lblFat: "Yağ",
+        legG: "İdeal", legB: "Uygun", legR: "Önerilmez", day: "Gün", target: "Hedef", actual: "Gerçek",
+        kcal: "kcal", g: "g", meals: ["🍳 Kahvaltı:", "🥜 Ara Öğün 1:", "🍲 Öğle:", "🥛 Ara Öğün 2:", "🥗 Akşam:"],
+        notice: "⚠️ Besinleri özgürce değiştirebilirsiniz; kaloriler anlık güncellenir ve cihazınızda saklanır.",
+        plateHead: "Tabak Kalori Hesabı", plateTap: "Fotoğraf çek veya yükle", plateBtn: "Hesapla",
+        bcHead: "Barkod Tarayıcı", bcSearch: "Ara", bcCam: "Kamera ile Tara",
+        fitHead: "Ev Egzersizleri", taiHead: "Tai Chi Denge ve Rahatlama"
+    }
+};
+function tx(k) { return (PT_TXT[ptLang] && PT_TXT[ptLang][k]) || PT_TXT.ar[k] || k; }
+
+function switchTab(id) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+    ["plan", "plate", "barcode", "fitness", "taichi"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === id) ? "block" : "none";
+    });
+    if (id !== "barcode") stopPtScanner();
+}
+
+function getMappedColor(itemText, origColor, conds) {
+    if (!conds || !conds.length) return origColor;
+    if (conds.includes("celiac") && (itemText.includes("[جلوتين]") || itemText.includes("مكرونة") || itemText.includes("Baguette") || itemText.includes("Toast") || itemText.includes("Bagel"))) return "red";
+    if (conds.includes("g6pd") && (itemText.includes("فول") || itemText.includes("عدس") || itemText.includes("طعمية") || itemText.includes("حمص") || itemText.includes("Beans") || itemText.includes("Lentil"))) return "red";
+    if (conds.includes("pe") && (itemText.includes("فيتامين K") || itemText.includes("سبانخ") || itemText.includes("كبدة") || itemText.includes("Spinach") || itemText.includes("Kale"))) return "red";
+    if ((conds.includes("dm") || conds.includes("prediabetes")) && (itemText.includes("عصير مانجو") || itemText.includes("بسبوسة") || itemText.includes("كنافة") || itemText.includes("Donut") || itemText.includes("Baklava"))) return "red";
+    if (conds.includes("gout") && (itemText.includes("كبدة") || itemText.includes("سردين") || itemText.includes("رنجة") || itemText.includes("فسيخ") || itemText.includes("Liver"))) return "red";
+    if (conds.includes("hypertension") && (itemText.includes("مخلل") || itemText.includes("رنجة") || itemText.includes("فسيخ") || itemText.includes("Pickled"))) return "red";
+    if (conds.includes("ckd") && (itemText.includes("[عالي بوتاسيوم]") || itemText.includes("موز") || itemText.includes("Banana"))) return "red";
+    return origColor;
+}
+
+function buildSel(cat, dayIdx, slotIdx, pickedIdx) {
+    const list = foodDB[cat] || [];
+    const savedMap = getSavedSwaps();
+    const key = `${dayIdx}_${slotIdx}`;
+    const activeIdx = (savedMap[key] !== undefined && savedMap[key] < list.length) ? savedMap[key] : (pickedIdx < list.length ? pickedIdx : 0);
+    const conds = planData.conditions || [];
+    const opts = list.map((it, i) => {
+        const col = getMappedColor(it[0], it[5] || "blue", conds);
+        const pref = col === "green" ? "🟢 " : (col === "red" ? "🔴 " : "🔵 ");
+        const cls = col === "green" ? "opt-green" : (col === "red" ? "opt-red" : "opt-blue");
+        const label = it[1] === 0 ? it[0] : `${pref}${it[0]} (${it[1]} ${tx("kcal")})`;
+        return `<option value="${it[1]},${it[2]},${it[3]},${it[4]}" data-idx="${i}" class="${cls}" ${i === activeIdx ? "selected" : ""}>${esc(label)}</option>`;
+    }).join("");
+    return `<select class="p-sel d-${dayIdx}" data-key="${key}" onchange="onSwapChange(${dayIdx}, this)">${opts}</select>`;
+}
+
+function getSavedSwaps() {
+    try { return JSON.parse(localStorage.getItem("ne_pt_swaps_" + planKey) || "{}"); } catch (e) { return {}; }
+}
+
+function onSwapChange(dayIdx, selEl) {
+    const key = selEl.dataset.key;
+    const idx = selEl.selectedIndex;
+    const map = getSavedSwaps();
+    map[key] = idx;
+    try { localStorage.setItem("ne_pt_swaps_" + planKey, JSON.stringify(map)); } catch (e) {}
+    recalcPtDay(dayIdx);
+}
+
+function recalcPtDay(dayIdx) {
+    let cal = 0, c = 0, p = 0, f = 0;
+    document.querySelectorAll(`.p-sel.d-${dayIdx}`).forEach(s => {
+        const v = s.value.split(",").map(Number);
+        cal += v[0]; c += v[1]; p += v[2]; f += v[3];
+    });
+    document.getElementById(`pd-${dayIdx}-cal`).textContent = Math.round(cal);
+    document.getElementById(`pd-${dayIdx}-c`).textContent = Math.round(c);
+    document.getElementById(`pd-${dayIdx}-p`).textContent = Math.round(p);
+    document.getElementById(`pd-${dayIdx}-f`).textContent = Math.round(f);
+}
+
+function renderPortal() {
+    ptLang = ["ar", "en", "fr", "tr"].includes(planData.lang) ? planData.lang : "ar";
+    document.documentElement.lang = ptLang;
+    document.documentElement.dir = (ptLang === "ar") ? "rtl" : "ltr";
+
+    const clinic = planData.clinic || {};
+    document.getElementById("clinicName").textContent = clinic.name || "Nutrition Eye Pro";
+    document.getElementById("clinicSub").textContent = clinic.doctor ? `${clinic.doctor}` : "Personal Nutrition Portal";
+    if (clinic.phone) {
+        const cleanPhone = String(clinic.phone).replace(/[^\d]/g, "");
+        const waNum = cleanPhone.startsWith("01") ? ("20" + cleanPhone.slice(1)) : cleanPhone;
+        const wb = document.getElementById("waBackBtn");
+        wb.href = `https://wa.me/${waNum}`;
+        wb.style.display = "inline-flex";
+        document.getElementById("waBackLbl").textContent = tx("waBack");
+    }
+
+    document.getElementById("tPlan").textContent = tx("tPlan");
+    document.getElementById("tPlate").textContent = tx("tPlate");
+    document.getElementById("tBarcode").textContent = tx("tBarcode");
+    document.getElementById("tFitness").textContent = tx("tFitness");
+    document.getElementById("tTaichi").textContent = tx("tTaichi");
+    document.getElementById("lblProt").textContent = tx("lblProt");
+    document.getElementById("lblCarb").textContent = tx("lblCarb");
+    document.getElementById("lblFat").textContent = tx("lblFat");
+    document.getElementById("legG").textContent = tx("legG");
+    document.getElementById("legB").textContent = tx("legB");
+    document.getElementById("legR").textContent = tx("legR");
+    document.getElementById("ptNotice").textContent = tx("notice");
+    document.getElementById("plateHead").innerHTML = `<i class="fa-solid fa-camera"></i> ${esc(tx("plateHead"))}`;
+    document.getElementById("plateTapLbl").textContent = tx("plateTap");
+    document.getElementById("plateBtnLbl").textContent = tx("plateBtn");
+    document.getElementById("bcHead").innerHTML = `<i class="fa-solid fa-barcode"></i> ${esc(tx("bcHead"))}`;
+    document.getElementById("bcSearchLbl").textContent = tx("bcSearch");
+    document.getElementById("bcCamLbl").textContent = tx("bcCam");
+    document.getElementById("fitHead").innerHTML = `<i class="fa-solid fa-dumbbell"></i> ${esc(tx("fitHead"))}`;
+    document.getElementById("taiHead").innerHTML = `<i class="fa-solid fa-leaf"></i> ${esc(tx("taiHead"))}`;
+
+    document.getElementById("patientTitle").textContent = planData.name || "Patient";
+    document.getElementById("targetLine").textContent = `${tx("target")}: ${Math.round(planData.target || 0)} ${tx("kcal")}`;
+    document.getElementById("valProt").textContent = `${Math.round(planData.proteinGrams || 0)} ${tx("g")}`;
+    document.getElementById("valCarb").textContent = `${Math.round(planData.carbGrams || 0)} ${tx("g")}`;
+    document.getElementById("valFat").textContent = `${Math.round(planData.fatGrams || 0)} ${tx("g")}`;
+
+    const isThin = !!planData.isThinness;
+    const ml = tx("meals");
+    const days = planData.days || [];
+    let html = "";
+    days.forEach(d => {
+        const p = d.picks || [];
+        html += `
+        <div class="day-card">
+            <div class="day-head">
+                <span>${tx("day")} ${d.day} (${tx("target")}: ${d.cal} ${tx("kcal")})</span>
+                <span>🔄 ${esc(d.label || "")}</span>
+            </div>
+            <div class="meal-row"><div class="meal-label">${ml[0]}</div><div class="meal-selects">${buildSel("starch", d.day, 0, p[0])}${buildSel("protein", d.day, 1, p[1])}${buildSel("milk", d.day, 2, p[2])}</div></div>
+            <div class="meal-row"><div class="meal-label">${ml[1]}</div><div class="meal-selects">${buildSel(isThin ? "smoothie" : "fruit", d.day, 3, p[3])}${buildSel("fat", d.day, 4, p[4])}</div></div>
+            <div class="meal-row"><div class="meal-label">${ml[2]}</div><div class="meal-selects">${buildSel("starch", d.day, 5, p[5])}${buildSel("protein", d.day, 6, p[6])}${buildSel("legumes", d.day, 7, p[7])}${buildSel("veg", d.day, 8, p[8])}</div></div>
+            <div class="meal-row"><div class="meal-label">${ml[3]}</div><div class="meal-selects">${buildSel("milk", d.day, 9, p[9])}${buildSel("sweets", d.day, 10, p[10])}</div></div>
+            <div class="meal-row" style="border-bottom:none;"><div class="meal-label">${ml[4]}</div><div class="meal-selects">${buildSel("protein", d.day, 11, p[11])}${buildSel("starch", d.day, 12, p[12])}${buildSel("veg", d.day, 13, p[13])}</div></div>
+            <div class="day-sum">
+                <span>${tx("actual")}: <b id="pd-${d.day}-cal">0</b> / ${d.cal}</span>
+                <span>${tx("lblCarb")}: <b id="pd-${d.day}-c">0</b>/${d.carb}</span>
+                <span>${tx("lblProt")}: <b id="pd-${d.day}-p">0</b>/${d.prot}</span>
+                <span>${tx("lblFat")}: <b id="pd-${d.day}-f">0</b>/${d.fat}</span>
+            </div>
+        </div>`;
+    });
+    document.getElementById("daysWrap").innerHTML = html;
+    days.forEach(d => recalcPtDay(d.day));
+
+    // Plate dropdowns
+    [["ptStarch", "starch"], ["ptProtein", "protein"], ["ptVeg", "veg"], ["ptFat", "fat"]].forEach(([id, cat]) => {
+        const el = document.getElementById(id);
+        el.innerHTML = (foodDB[cat] || []).map(it =>
+            `<option value="${it[1]},${it[2]},${it[3]},${it[4]}">${esc(it[1] === 0 ? it[0] : `${it[0]} (${it[1]} ${tx("kcal")})`)}</option>`
+        ).join("");
+    });
+
+    // Fitness & Tai Chi cards
+    document.getElementById("fitGrid").innerHTML = [
+        ["Jumping Jacks", "Cardio warm-up", "30×"],
+        ["Squats", "Lower body strength", "20×"],
+        ["Push-ups", "Chest & arms", "15×"],
+        ["Plank", "Core stability", "30s"],
+        ["Lunges", "Legs & balance", "15× / leg"],
+        ["Mountain Climbers", "Core & fat burn", "30×"]
+    ].map(([h, p, b]) => `<div class="mini-card"><h4>${esc(h)}</h4><p>${esc(p)}</p><span class="badge">${esc(b)}</span></div>`).join("");
+
+    document.getElementById("taiGrid").innerHTML = [
+        ["Deep Breathing & Qi", "Slow inhale raising arms, long calm exhale.", "5 min"],
+        ["Wave Hands Like Clouds", "Shift weight gently with soft circular arm motion.", "8 min"],
+        ["Morning Opening", "Open arms wide to chest height, relax shoulders.", "7 min"]
+    ].map(([h, p, b]) => `<div class="mini-card"><h4>${esc(h)}</h4><p>${esc(p)}</p><span class="badge">${esc(b)}</span></div>`).join("");
+
+    document.getElementById("loadingBox").style.display = "none";
+    document.getElementById("portalContent").style.display = "block";
+}
+
+function previewPtPlate(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => {
+        const img = document.getElementById("ptPlateImg");
+        img.src = ev.target.result;
+        img.style.display = "block";
+    };
+    r.readAsDataURL(file);
+}
+
+function calcPtPlate() {
+    const m = parseFloat(document.getElementById("ptMult").value || "1");
+    let cal = 0, c = 0, p = 0, f = 0;
+    ["ptStarch", "ptProtein", "ptVeg", "ptFat"].forEach(id => {
+        const v = document.getElementById(id).value.split(",").map(Number);
+        cal += v[0] * m; c += v[1] * m; p += v[2] * m; f += v[3] * m;
+    });
+    const box = document.getElementById("ptPlateResult");
+    box.style.display = "block";
+    box.innerHTML = `<h4 style="color:var(--dark); text-align:center;">${Math.round(cal)} ${tx("kcal")}</h4>
+        <div class="stats-3">
+            <div class="stat"><strong>${tx("lblProt")}</strong><span>${Math.round(p)} ${tx("g")}</span></div>
+            <div class="stat"><strong>${tx("lblCarb")}</strong><span>${Math.round(c)} ${tx("g")}</span></div>
+            <div class="stat"><strong>${tx("lblFat")}</strong><span>${Math.round(f)} ${tx("g")}</span></div>
+        </div>`;
+}
+
+function startPtScanner() {
+    document.getElementById("ptScannerWrap").style.display = "block";
+    if (!bcScanner && window.Html5QrcodeScanner) {
+        bcScanner = new Html5QrcodeScanner("ptScanner", { fps: 10, qrbox: { width: 230, height: 140 } });
+        bcScanner.render(txt => {
+            document.getElementById("ptBcInput").value = txt;
+            stopPtScanner();
+            searchPtBarcode();
+        }, () => {});
+    }
+}
+
+function stopPtScanner() {
+    if (bcScanner) { bcScanner.clear().catch(() => {}); bcScanner = null; }
+    const w = document.getElementById("ptScannerWrap");
+    if (w) w.style.display = "none";
+}
+
+async function searchPtBarcode() {
+    const q = (document.getElementById("ptBcInput").value || "").trim();
+    const out = document.getElementById("ptBcResult");
+    if (!q) return;
+    out.innerHTML = `<p style="text-align:center; color:var(--primary);">...</p>`;
+    try {
+        const url = /^\d+$/.test(q)
+            ? `https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(q)}.json`
+            : `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1`;
+        const res = await fetch(url);
+        const d = await res.json();
+        const prod = d.product || (d.products && d.products[0]);
+        if (!prod) {
+            out.innerHTML = `<p style="text-align:center; color:#dc2626; font-weight:700;">Not found</p>`;
+            return;
+        }
+        const n = prod.nutriments || {};
+        out.innerHTML = `<div class="mini-card">
+            <h4>${esc(prod.product_name || q)}</h4>
+            <p>${Math.round(n['energy-kcal_100g'] || n['energy-kcal'] || 0)} ${tx("kcal")} / 100g</p>
+            <span class="badge">${tx("lblCarb")}: ${Math.round(n['carbohydrates_100g'] || 0)}${tx("g")} | ${tx("lblProt")}: ${Math.round(n['proteins_100g'] || 0)}${tx("g")} | ${tx("lblFat")}: ${Math.round(n['fat_100g'] || 0)}${tx("g")}</span>
+        </div>`;
+    } catch (e) {
+        out.innerHTML = `<p style="text-align:center; color:#dc2626;">Connection error</p>`;
+    }
+}
+
+function decodeHashPayload(h) {
+    try {
+        const raw = h.replace(/^#data=/, "");
+        const b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) {
+        return null;
+    }
+}
+
+async function initPortal() {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("t");
+
+    try {
+        if (token && sb) {
+            planKey = token.slice(0, 12);
+            const { data, error } = await sb.rpc("get_shared_patient_plan", { p_token: token });
+            if (error || !data || !data.ok) throw new Error((data && data.error) || "Plan not found or expired");
+            planData = data.payload;
+        } else if (window.location.hash.startsWith("#data=")) {
+            planData = decodeHashPayload(window.location.hash);
+            if (!planData) throw new Error("Invalid plan link");
+            planKey = (planData.name || "local") + "_" + (planData.target || 0);
+        } else {
+            throw new Error("افتح الرابط الذي أرسله لك الطبيب أو الصيدلي عبر واتساب. / Please open the personal link sent by your clinic on WhatsApp.");
+        }
+
+        const ctry = (planData.country || "eg").toLowerCase();
+        const fRes = await fetch(`foods/${ctry}.json`);
+        if (!fRes.ok) throw new Error("Food database not found");
+        const fJson = await fRes.json();
+        foodDB = fJson.categories || {};
+        renderPortal();
+    } catch (e) {
+        document.getElementById("loadingBox").style.display = "none";
+        const err = document.getElementById("errorBox");
+        err.style.display = "block";
+        err.textContent = (e && e.message) ? e.message : String(e);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", initPortal);
+</script>
+</body>
+</html>

@@ -3350,6 +3350,11 @@ function generatePlan() {
     let daysHTML = "";
     const isThinness = currentMode.includes("thinness");
     const usedCounts = {};
+    calculatedData.days = [];
+    calculatedData.conditions = selectedConditions.filter(c => c && c !== "none");
+    calculatedData.isThinness = isThinness;
+    calculatedData.country = (typeof currentCountryCode !== "undefined") ? currentCountryCode : "eg";
+    calculatedData.lang = currentLang;
 
     for (let d = 1; d <= 6; d++) {
         const cycle = cyclingPattern[d - 1];
@@ -3366,6 +3371,7 @@ function generatePlan() {
         }
         const dayCal = Math.round(dayProt * 4 + dayCarb * 4 + dayFat * 9);
         const picks = selectVariedDayPlan(d, { cal: dayCal, carb: dayCarb, prot: dayProt, fat: dayFat }, selectedConditions, isThinness, usedCounts);
+        calculatedData.days.push({ day: d, label: cycleLabel, cal: dayCal, carb: dayCarb, prot: dayProt, fat: dayFat, picks: picks });
 
         daysHTML += `
             <div class="day-card">
@@ -3393,15 +3399,74 @@ function generatePlan() {
     showToast("تم إنشاء خطة الـ 6 أيام المتنوعة بنجاح!", "success");
 }
 
-function sendToWhatsApp() {
+function encodePortalHashPayload(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function sendToWhatsApp() {
     if (!calculatedData.name) {
         showToast("يرجى إنشاء التقرير أولاً قبل الإرسال.", "error");
         return;
     }
+
+    const payload = {
+        name: calculatedData.name,
+        target: calculatedData.target,
+        proteinGrams: calculatedData.proteinGrams,
+        carbGrams: calculatedData.carbGrams,
+        fatGrams: calculatedData.fatGrams,
+        conditions: calculatedData.conditions || [],
+        isThinness: !!calculatedData.isThinness,
+        country: calculatedData.country || "eg",
+        lang: calculatedData.lang || currentLang,
+        days: calculatedData.days || [],
+        clinic: {
+            name: pharmacyConfig.name,
+            doctor: pharmacyConfig.doctor,
+            phone: pharmacyConfig.phone
+        }
+    };
+
+    const baseUrl = "https://aygaka-gif.github.io/nutrition-app/patient.html";
+    let patientLink = "";
+
+    // 1. Try Cloud-stored share link via Supabase RPC (short URL, patient opens from own phone)
+    try {
+        if (typeof sb !== "undefined" && sb && sb.auth) {
+            const { data: sessData } = await sb.auth.getSession();
+            if (sessData && sessData.session) {
+                showToast(currentLang === "ar" ? "جاري إنشاء رابط صفحة المريض السحابي..." : "Creating cloud patient link...", "info");
+                const { data: rpcData, error: rpcErr } = await sb.rpc("create_shared_patient_plan", {
+                    p_patient_label: calculatedData.name,
+                    p_payload: payload,
+                    p_days_valid: 90
+                });
+                if (!rpcErr && rpcData && rpcData.ok && rpcData.token) {
+                    patientLink = `${baseUrl}?t=${rpcData.token}`;
+                }
+            }
+        }
+    } catch (e) {}
+
+    // 2. Fallback to self-contained URL hash if offline or not signed in
+    if (!patientLink) {
+        patientLink = `${baseUrl}#data=${encodePortalHashPayload(payload)}`;
+    }
+
     const text = currentLang === "ar"
-        ? `*تقرير ${pharmacyConfig.name} للرعاية التغذوية والصيدلانية*%0Aالاسم: ${calculatedData.name}%0Aالسعرات: ${calculatedData.target} سعرة%0Aالماكروز: بروتين ${calculatedData.proteinGrams}ج | كارب ${calculatedData.carbGrams}ج | دهون ${calculatedData.fatGrams}ج`
-        : `*${pharmacyConfig.name} - Clinical Nutrition Report*%0AName: ${calculatedData.name}%0ACalories: ${calculatedData.target} kcal%0AMacros: Protein ${calculatedData.proteinGrams}g | Carbs ${calculatedData.carbGrams}g | Fat ${calculatedData.fatGrams}g`;
-    window.open(`https://wa.me/?text=${text}`, "_blank");
+        ? `*تقرير ${pharmacyConfig.name} للرعاية التغذوية والصيدلانية*\nالاسم: ${calculatedData.name}\nالسعرات: ${calculatedData.target} سعرة\nالماكروز: بروتين ${calculatedData.proteinGrams}ج | كارب ${calculatedData.carbGrams}ج | دهون ${calculatedData.fatGrams}ج\n\n📱 افتح صفحتك الشخصية (لتبديل البدائل + تصوير الطبق + الباركود + التمارين وتاي شي):\n${patientLink}`
+        : `*${pharmacyConfig.name} - Clinical Nutrition Report*\nName: ${calculatedData.name}\nCalories: ${calculatedData.target} kcal\nMacros: Protein ${calculatedData.proteinGrams}g | Carbs ${calculatedData.carbGrams}g | Fat ${calculatedData.fatGrams}g\n\n📱 Open your personal portal (food swaps, plate photo, barcode scanner, workouts & Tai Chi):\n${patientLink}`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    showToast(
+        patientLink.includes("?t=")
+            ? (currentLang === "ar" ? "تم حفظ الخطة سحابياً وتجهيز رابط المريض!" : "Plan saved to cloud & link ready!")
+            : (currentLang === "ar" ? "تم تجهيز رابط صفحة المريض على واتساب!" : "Personal patient link ready on WhatsApp!"),
+        "success"
+    );
 }
 
 
