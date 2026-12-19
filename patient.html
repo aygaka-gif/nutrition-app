@@ -525,8 +525,10 @@ async function searchPtBarcode() {
 
 function decodeHashPayload(h) {
     try {
-        const raw = h.replace(/^#data=/, "");
-        const b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+        let raw = h.replace(/^#data=/, "").trim();
+        try { raw = decodeURIComponent(raw); } catch (e) {}
+        let b64 = raw.replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, "");
+        while (b64.length % 4 !== 0) b64 += "=";
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
