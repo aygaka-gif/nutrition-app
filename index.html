@@ -3492,13 +3492,38 @@ async function sendToWhatsApp() {
         return;
     }
 
+    const activeConds = (calculatedData.conditions || []).filter(c => c && c !== "none");
+    const isAr = (currentLang === "ar");
+    const conditionLabels = activeConds.map(cid => {
+        const meta = (typeof CONDITION_MAP !== "undefined") ? CONDITION_MAP[cid] : null;
+        return meta ? (isAr ? meta.ar : meta.en) : cid;
+    });
+
+    // Collect exact red/green food color rules for all selected conditions (supports all 90!)
+    const redSet = new Set();
+    const greenSet = new Set();
+    activeConds.forEach(cid => {
+        const meta = (typeof CONDITION_MAP !== "undefined") ? CONDITION_MAP[cid] : null;
+        if (!meta || typeof CLINICAL_90 === "undefined") return;
+        const prof = CLINICAL_90.profiles[meta.profile];
+        if (!prof) return;
+        (prof.red || []).forEach(k => redSet.add(k));
+        (prof.green || []).forEach(k => greenSet.add(k));
+    });
+
+    const medicalWarnings = (document.getElementById("medicalHistory")?.value || "").trim();
+
     const payload = {
         name: calculatedData.name,
         target: calculatedData.target,
         proteinGrams: calculatedData.proteinGrams,
         carbGrams: calculatedData.carbGrams,
         fatGrams: calculatedData.fatGrams,
-        conditions: calculatedData.conditions || [],
+        conditions: activeConds,
+        conditionLabels: conditionLabels,
+        conditionRedKeywords: Array.from(redSet),
+        conditionGreenKeywords: Array.from(greenSet),
+        medicalWarnings: medicalWarnings,
         isThinness: !!calculatedData.isThinness,
         country: calculatedData.country || "eg",
         lang: calculatedData.lang || currentLang,
@@ -3514,7 +3539,7 @@ async function sendToWhatsApp() {
 
     // Require Cloud session so WhatsApp ALWAYS gets a short, un-truncated Supabase link (?t=...)
     if (typeof sb === "undefined" || !sb || !sb.auth) {
-        showToast(currentLang === "ar" ? "تعذر الاتصال بسحابة Supabase. تحقق من الإنترنت وأعد المحاولة." : "Could not connect to Supabase Cloud.", "error");
+        showToast(isAr ? "تعذر الاتصال بسحابة Supabase. تحقق من الإنترنت وأعد المحاولة." : "Could not connect to Supabase Cloud.", "error");
         return;
     }
 
@@ -3522,7 +3547,7 @@ async function sendToWhatsApp() {
         const { data: sessData, error: sessErr } = await sb.auth.getSession();
         if (sessErr || !sessData || !sessData.session) {
             showToast(
-                currentLang === "ar"
+                isAr
                     ? "سجّل دخولك في «حساب العيادة» أولاً عشان نبعت رابط سحابي قصير ومضمون للمريض!"
                     : "Please sign in to Clinic Cloud first to send a short, reliable patient link!",
                 "error"
@@ -3531,7 +3556,7 @@ async function sendToWhatsApp() {
             return;
         }
 
-        showToast(currentLang === "ar" ? "جاري حفظ خطة المريض سحابياً..." : "Saving patient plan to cloud...", "info");
+        showToast(isAr ? "جاري حفظ خطة المريض سحابياً..." : "Saving patient plan to cloud...", "info");
         const { data: rpcData, error: rpcErr } = await sb.rpc("create_shared_patient_plan", {
             p_patient_label: calculatedData.name,
             p_payload: payload,
@@ -3548,12 +3573,17 @@ async function sendToWhatsApp() {
         }
 
         const patientLink = `${baseUrl}?t=${rpcData.token}`;
-        const text = currentLang === "ar"
-            ? `*تقرير ${pharmacyConfig.name} للرعاية التغذوية والصيدلانية*\nالاسم: ${calculatedData.name}\nالسعرات: ${calculatedData.target} سعرة\nالماكروز: بروتين ${calculatedData.proteinGrams}ج | كارب ${calculatedData.carbGrams}ج | دهون ${calculatedData.fatGrams}ج\n\n📱 افتح صفحتك الشخصية (لتبديل البدائل + تصوير الطبق + الباركود + التمارين وتاي شي):\n${patientLink}`
-            : `*${pharmacyConfig.name} - Clinical Nutrition Report*\nName: ${calculatedData.name}\nCalories: ${calculatedData.target} kcal\nMacros: Protein ${calculatedData.proteinGrams}g | Carbs ${calculatedData.carbGrams}g | Fat ${calculatedData.fatGrams}g\n\n📱 Open your personal portal (food swaps, plate photo, barcode scanner, workouts & Tai Chi):\n${patientLink}`;
+        const condLineAr = conditionLabels.length ? `\nالحالة المرضية: ${conditionLabels.join("، ")}` : "";
+        const warnLineAr = medicalWarnings ? `\n⚠️ تنبيهات طبية مهمة:\n${medicalWarnings}` : "";
+        const condLineEn = conditionLabels.length ? `\nCondition(s): ${conditionLabels.join(", ")}` : "";
+        const warnLineEn = medicalWarnings ? `\n⚠️ Medical Warnings:\n${medicalWarnings}` : "";
+
+        const text = isAr
+            ? `*تقرير ${pharmacyConfig.name} للرعاية التغذوية والصيدلانية*\nالاسم: ${calculatedData.name}${condLineAr}\nالسعرات: ${calculatedData.target} سعرة\nالماكروز: بروتين ${calculatedData.proteinGrams}ج | كارب ${calculatedData.carbGrams}ج | دهون ${calculatedData.fatGrams}ج${warnLineAr}\n\n📱 افتح صفحتك الشخصية (لتبديل البدائل حسب حالتك + تصوير الطبق + الباركود + التمارين وتاي شي):\n${patientLink}`
+            : `*${pharmacyConfig.name} - Clinical Nutrition Report*\nName: ${calculatedData.name}${condLineEn}\nCalories: ${calculatedData.target} kcal\nMacros: Protein ${calculatedData.proteinGrams}g | Carbs ${calculatedData.carbGrams}g | Fat ${calculatedData.fatGrams}g${warnLineEn}\n\n📱 Open your personal portal (condition-safe food swaps, plate photo, barcode scanner, workouts & Tai Chi):\n${patientLink}`;
 
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-        showToast(currentLang === "ar" ? "تم حفظ الخطة سحابياً وتجهيز رابط المريض القصير!" : "Plan saved to cloud & short link ready!", "success");
+        showToast(isAr ? "تم حفظ الخطة والحالة والتحذيرات سحابياً!" : "Plan, conditions & warnings saved to cloud!", "success");
     } catch (e) {
         showToast("Cloud Error: " + ((e && e.message) ? e.message : String(e)), "error");
     }

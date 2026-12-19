@@ -156,6 +156,7 @@
                     <span><i class="dot b"></i><span id="legB">مسموح</span></span>
                     <span><i class="dot r"></i><span id="legR">ممنوع/محذور</span></span>
                 </div>
+                <div id="ptCondBox" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.6; margin-top:10px;"></div>
                 <div class="notice" id="ptNotice"></div>
             </div>
             <div id="daysWrap"></div>
@@ -297,6 +298,24 @@ function switchTab(id) {
 }
 
 function getMappedColor(itemText, origColor, conds) {
+    const low = String(itemText || "").toLowerCase();
+    // 1. Dynamic rule keywords sent from doctor's 90-condition engine
+    const redKws = (planData && Array.isArray(planData.conditionRedKeywords)) ? planData.conditionRedKeywords : null;
+    const greenKws = (planData && Array.isArray(planData.conditionGreenKeywords)) ? planData.conditionGreenKeywords : null;
+    if (redKws || greenKws) {
+        if (redKws) {
+            for (const kw of redKws) {
+                if (kw && low.includes(String(kw).toLowerCase())) return "red";
+            }
+        }
+        if (greenKws) {
+            for (const kw of greenKws) {
+                if (kw && low.includes(String(kw).toLowerCase())) return "green";
+            }
+        }
+        return origColor;
+    }
+    // 2. Legacy fallback for older links created before keyword export
     if (!conds || !conds.length) return origColor;
     if (conds.includes("celiac") && (itemText.includes("[جلوتين]") || itemText.includes("مكرونة") || itemText.includes("Baguette") || itemText.includes("Toast") || itemText.includes("Bagel"))) return "red";
     if (conds.includes("g6pd") && (itemText.includes("فول") || itemText.includes("عدس") || itemText.includes("طعمية") || itemText.includes("حمص") || itemText.includes("Beans") || itemText.includes("Lentil"))) return "red";
@@ -378,6 +397,18 @@ function renderPortal() {
     document.getElementById("legB").textContent = tx("legB");
     document.getElementById("legR").textContent = tx("legR");
     document.getElementById("ptNotice").textContent = tx("notice");
+    const condBox = document.getElementById("ptCondBox");
+    const cLabels = Array.isArray(planData.conditionLabels) ? planData.conditionLabels : [];
+    const medWarn = (planData.medicalWarnings || "").trim();
+    if (condBox && (cLabels.length || medWarn)) {
+        const titleTxt = ptLang === "ar" ? "الحالة المرضية والتحذيرات الطبية:" : "Medical Condition(s) & Warnings:";
+        const condHtml = cLabels.length ? `<div style="margin-top:4px;"><strong>${ptLang === "ar" ? "الحالة:" : "Condition:"}</strong> ${esc(cLabels.join(ptLang === "ar" ? "، " : ", "))}</div>` : "";
+        const warnHtml = medWarn ? `<div style="margin-top:4px; white-space:pre-line;">${esc(medWarn)}</div>` : "";
+        condBox.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation"></i> ${titleTxt}</strong>${condHtml}${warnHtml}`;
+        condBox.style.display = "block";
+    } else if (condBox) {
+        condBox.style.display = "none";
+    }
     document.getElementById("plateHead").innerHTML = `<i class="fa-solid fa-camera"></i> ${esc(tx("plateHead"))}`;
     document.getElementById("plateTapLbl").textContent = tx("plateTap");
     document.getElementById("plateBtnLbl").textContent = tx("plateBtn");
