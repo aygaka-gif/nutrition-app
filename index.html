@@ -1575,7 +1575,7 @@ async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
                     </div>
                     <div class="field-group">
                         <label data-i18n-html="lblConditions">الحالات المرضية الخاصة والأمراض السريرية <span style="font-size: 11px; color: var(--primary);">(تحديد متعدد بـ Ctrl)</span>:</label>
-                        <select id="medicalCondition" multiple style="height: 130px;" onchange="applyMedicalAdjustments()">
+                        <select id="medicalCondition" multiple style="height: 190px;" onchange="applyMedicalAdjustments()">
                             <option value="none">حالة عادية / لا توجد أمراض مزمنة</option>
                             <option value="dm">السكري بنوعيه (Diabetes)</option>
                             <option value="prediabetes">ما قبل السكري (Prediabetes)</option>
@@ -3063,17 +3063,74 @@ const modeConfigsI18n = {
     }
 };
 
+
+// ==================== 90-CONDITION CLINICAL RULE ENGINE ====================
+const CLINICAL_90 = {"profiles": {"gluten_free": {"red": ["[جلوتين]", "مكرونة", "بقلاوة", "قطايف", "زلابية", "بلح الشام", "أم علي", "pasta", "bread", "toast", "bagel", "tortilla", "baguette", "croissant", "crumpet", "pita", "simit", "pide", "lahmacun", "börek", "mantı", "scone", "biscuit", "muffin", "pancake", "donut", "pie"], "green": ["[خالي جلوتين]", "أرز", "rice", "كينوا", "quinoa", "بطاطس", "potato", "بيض", "egg", "سمك", "fish", "دجاج", "chicken"], "protMult": null, "calDelta": 0, "carbCap": null}, "low_gi": {"red": ["عصير مانجو", "بسبوسة", "كنافة", "لقيمات", "عصيدة", "بقلاوة", "زلابية", "بلح الشام", "عسل", "مربى", "أوريو", "شوكولاتة بالحليب", "donut", "pie", "baklava", "cookie", "ice cream", "muffin", "cake", "lokum", "künefe", "sütlaç", "éclair", "macaron", "crème brûlée", "juice", "soda", "milk chocolate", "oreo"], "green": ["[منخفض جلايسيمي]", "شوفان", "oats", "كينوا", "quinoa", "بروكلي", "broccoli", "سبانخ", "spinach", "سمك", "fish", "لوز", "almond", "تفاح", "apple"], "protMult": 1.6, "calDelta": 0, "carbCap": 0.35}, "gestational_dm": {"red": ["عصير مانجو", "بسبوسة", "كنافة", "لقيمات", "عصيدة", "بقلاوة", "زلابية", "بلح الشام", "عسل", "أوريو", "donut", "pie", "cake", "baklava", "cookie", "ice cream", "soda", "رنجة", "فسيخ", "نيء"], "green": ["[منخفض جلايسيمي]", "بيض", "egg", "زبادي", "yogurt", "شوفان", "oats", "سلمون", "salmon", "سبانخ", "spinach"], "protMult": 1.3, "calDelta": 300, "carbCap": 0.4}, "low_sodium": {"red": ["مخلل", "رنجة", "فسيخ", "قديمة", "بسطرمة", "بلوبيف", "لانشون", "سجق", "هوت دوج", "ترمس مملح", "اسطنبولي", "براميلي", "pickled", "salted", "smoked", "cured", "luncheon", "sausage", "hot dog", "bacon", "corned", "soy sauce", "feseekh", "ringa", "pastirma", "sucuk"], "green": ["موز", "banana", "أفوكادو", "avocado", "شوفان", "oats", "سمك", "fish", "زيت زيتون", "olive oil", "ثوم", "garlic"], "protMult": null, "calDelta": 0, "carbCap": null}, "low_fat": {"red": ["مقلي", "مقلية", "سجق", "هوت دوج", "كنافة", "بسبوسة", "سمن", "زبدة", "قشطة", "مايونيز", "ريب آي", "ضأن", "fried", "sausage", "butter", "ghee", "cream", "mayo", "ribeye", "pasty", "fish & chips", "croissant", "quiche", "künefe", "donut", "fat"], "green": ["صدر دجاج", "chicken breast", "سمك مشوي", "cod", "haddock", "بياض بيض", "egg white", "خضار", "salad", "شوفان", "oats", "تفاح", "apple"], "protMult": 1.5, "calDelta": 0, "carbCap": null}, "vit_k_warn": {"red": ["فيتامين K", "سبانخ", "كبدة", "كالي", "سلق", "بروكلي", "spinach", "kale", "liver", "swiss chard", "broccoli", "brussels"], "green": ["دجاج", "chicken", "سمك", "fish", "بيض", "egg", "تفاح", "apple", "أرز", "rice", "شوفان", "oats"], "protMult": null, "calDelta": 0, "carbCap": null}, "g6pd_favism": {"red": ["فول", "عدس", "طعمية", "حمص", "ترمس", "فاصوليا", "لوبيا", "إداماميه", "فلافل", "صويا", "foul", "falafel", "lentil", "chickpea", "bean", "lupini", "edamame", "soy", "tofu", "hummus", "nohut", "fasulye", "mercimek", "pois chiches"], "green": ["دجاج", "chicken", "سمك", "fish", "لحم", "beef", "أرز", "rice", "تفاح", "apple", "موز", "banana"], "protMult": null, "calDelta": 0, "carbCap": null}, "low_purine": {"red": ["كبدة", "سردين", "رنجة", "فسيخ", "قوانص", "جمبري", "سبيط", "كابوريا", "ضأن", "liver", "sardine", "herring", "anchovy", "shrimp", "squid", "crab", "lamb", "gizzard", "mackerel", "organ"], "green": ["لبن", "milk", "زبادي", "yogurt", "بيض", "egg", "فراولة", "strawberr", "كرفس", "celery", "شوفان", "oats"], "protMult": 1.1, "calDelta": 0, "carbCap": null}, "ckd_conservative": {"red": ["[عالي بوتاسيوم]", "موز", "رنجة", "فسيخ", "مخلل", "بسطرمة", "سجق", "لانشون", "مكسرات", "عدس", "فاصوليا", "banana", "pickled", "salted", "smoked", "luncheon", "sausage", "bacon", "tomato", "potato", "spinach", "avocado", "orange"], "green": ["[منخفض بوتاسيوم]", "تفاح", "apple", "خيار", "cucumber", "كوسة", "zucchini", "أرز أبيض", "بياض بيض", "egg white"], "protMult": 0.75, "calDelta": 0, "carbCap": null}, "ckd_dialysis": {"red": ["[عالي بوتاسيوم]", "موز", "رنجة", "فسيخ", "مخلل", "بسطرمة", "سجق", "لانشون", "banana", "pickled", "salted", "smoked", "luncheon", "sausage", "avocado", "orange"], "green": ["بياض بيض", "egg white", "صدر دجاج", "chicken breast", "سمك", "fish", "تفاح", "apple", "كوسة", "zucchini"], "protMult": 1.25, "calDelta": 0, "carbCap": null}, "oxalate_low": {"red": ["سبانخ", "بنجر", "شوكولاتة", "لوز", "كاجو", "بطاطا حلوة", "spinach", "beet", "chocolate", "almond", "cashew", "sweet potato", "rhubarb", "sesame", "tahini"], "green": ["زبادي", "yogurt", "حليب", "milk", "خيار", "cucumber", "بطيخ", "watermelon", "موز", "banana", "تفاح", "apple"], "protMult": 1.0, "calDelta": 0, "carbCap": null}, "gi_gentle": {"red": ["حامي", "مقلي", "مقلية", "مخلل", "ثوم", "بصل", "فلفل", "كنافة", "بسبوسة", "قهوة", "شوكولاتة", "طماطم", "chili", "spicy", "fried", "pickled", "garlic", "onion", "chocolate", "tomato", "citrus", "coffee"], "green": ["شوفان", "oats", "موز", "banana", "كوسة", "zucchini", "أرز", "rice", "دجاج مسلوق", "زبادي", "yogurt", "جزر", "carrot"], "protMult": null, "calDelta": 0, "carbCap": null}, "dairy_free": {"red": ["حليب", "لبن", "زبادي", "جبن", "جبنة", "لبنة", "قشطة", "زبدة", "سمن", "كيري", "فيتا", "موزاريلا", "شيدر", "بارميزان", "حلوم", "واي بروتين", "كازين", "milk", "yogurt", "cheese", "labneh", "cream", "butter", "ghee", "whey", "casein", "cheddar", "feta", "mozzarella", "comté", "camembert", "roquefort", "ayran", "kefir", "ice cream", "raita"], "green": ["[نباتي]", "حليب لوز", "almond milk", "حليب صويا", "soy milk", "دجاج", "chicken", "سمك", "fish", "بيض", "egg", "خضار", "salad"], "protMult": null, "calDelta": 0, "carbCap": null}, "peanut_free": {"red": ["فول سوداني", "زبدة فول سوداني", "peanut"], "green": ["لوز", "almond", "جوز", "walnut", "بذور", "seed", "شيا", "chia"], "protMult": null, "calDelta": 0, "carbCap": null}, "treenut_free": {"red": ["لوز", "عين جمل", "جوز", "كاجو", "فستق", "بندق", "بيكان", "مكاديميا", "صنوبر", "مكسرات", "almond", "walnut", "cashew", "pistachio", "hazelnut", "pecan", "macadamia", "pine nut", "mixed nuts", "baklava", "marzipan"], "green": ["فول سوداني", "شيا", "chia", "كتان", "flax", "دوار الشمس", "sunflower", "يقطين", "pumpkin"], "protMult": null, "calDelta": 0, "carbCap": null}, "shellfish_free": {"red": ["جمبري", "سبيط", "كاليماري", "كابوريا", "محار", "shrimp", "prawn", "squid", "calamari", "crab", "lobster", "mussel", "moules", "shellfish"], "green": ["دجاج", "chicken", "بيض", "egg", "لحم", "beef", "توفو", "tofu"], "protMult": null, "calDelta": 0, "carbCap": null}, "fish_free": {"red": ["سمك", "سلمون", "تونة", "سردين", "ماكريل", "رنجة", "فسيخ", "دنيس", "قاروص", "بلطي", "بوري", "كنعد", "هامور", "شعري", "صافي", "زبيدي", "fish", "salmon", "tuna", "sardine", "mackerel", "cod", "haddock", "trout", "sea bass", "bream", "perch", "levrek", "çipura", "hamsi", "cabillaud", "dorade"], "green": ["دجاج", "chicken", "بيض", "egg", "ديك رومي", "turkey", "بذور الكتان", "flax", "جوز", "walnut"], "protMult": null, "calDelta": 0, "carbCap": null}, "egg_free": {"red": ["بيض", "بيضة", "بيضات", "أومليت", "مايونيز", "egg", "omelette", "mayo", "pancake", "muffin", "cake", "cookie", "menemen", "balaleet"], "green": ["دجاج", "chicken", "سمك", "fish", "زبادي", "yogurt", "توفو", "tofu", "شوفان", "oats"], "protMult": null, "calDelta": 0, "carbCap": null}, "soy_free": {"red": ["صويا", "توفو", "إداماميه", "soy", "tofu", "edamame", "miso", "tempeh"], "green": ["دجاج", "chicken", "سمك", "fish", "بيض", "egg", "عدس", "lentil", "حمص", "chickpea"], "protMult": null, "calDelta": 0, "carbCap": null}, "iron_boost": {"red": [], "green": ["كبدة", "liver", "لحم", "beef", "سبانخ", "spinach", "عدس", "lentil", "فول", "بقدونس", "parsley", "برتقال", "orange", "فلفل", "pepper"], "protMult": null, "calDelta": 0, "carbCap": null}, "b12_folate_boost": {"red": [], "green": ["كبدة", "liver", "سلمون", "salmon", "سردين", "sardine", "تونة", "tuna", "بيض", "egg", "لحم", "beef", "حليب", "milk", "سبانخ", "spinach", "بقدونس", "parsley"], "protMult": null, "calDelta": 0, "carbCap": null}, "bone_vitd_boost": {"red": ["رنجة", "فسيخ", "مخلل", "سجق", "هوت دوج"], "green": ["سلمون", "salmon", "سردين", "sardine", "حليب", "milk", "زبادي", "yogurt", "جبن", "cheese", "بيض", "egg", "لوز", "almond", "سمسم", "sesame", "توفو", "tofu"], "protMult": null, "calDelta": 0, "carbCap": null}, "anti_inflam": {"red": ["مقلي", "مقلية", "سجق", "هوت دوج", "لانشون", "بسبوسة", "كنافة", "donut", "fried", "sausage", "bacon", "sugar", "cake", "oreo"], "green": ["سلمون", "salmon", "سردين", "sardine", "زيت زيتون", "olive oil", "جوز", "walnut", "بذور الشيا", "chia", "كتان", "flax", "بروكلي", "broccoli", "سبانخ", "spinach", "فراولة", "strawberr", "أفوكادو", "avocado"], "protMult": null, "calDelta": 0, "carbCap": null}, "high_fiber": {"red": ["أوريو", "بسبوسة", "كنافة", "خبز أبيض", "توست أبيض", "donut", "white toast", "white bread"], "green": ["شوفان", "oats", "كينوا", "quinoa", "عدس", "lentil", "فول", "تفاح", "apple", "كمثرى", "pear", "بذور الشيا", "chia", "كتان", "flax", "خضار", "broccoli", "سبانخ", "spinach"], "protMult": null, "calDelta": 0, "carbCap": null}, "pregnancy_t1": {"red": ["رنجة", "فسيخ", "كبدة", "سجق", "لانشون", "نيء", "salted", "smoked", "liver", "raw", "unpasteurized", "alcohol"], "green": ["سبانخ", "spinach", "عدس", "lentil", "بيض", "egg", "حليب", "milk", "زبادي", "yogurt", "سلمون", "salmon", "برتقال", "orange"], "protMult": 1.2, "calDelta": 100, "carbCap": null}, "pregnancy_t23": {"red": ["رنجة", "فسيخ", "كبدة", "سجق", "لانشون", "نيء", "salted", "smoked", "liver", "raw", "unpasteurized"], "green": ["سلمون", "salmon", "بيض", "egg", "زبادي", "yogurt", "حليب", "milk", "لحم", "beef", "عدس", "lentil", "شوفان", "oats"], "protMult": 1.35, "calDelta": 350, "carbCap": null}, "lactation": {"red": ["رنجة", "فسيخ", "سجق", "كحول", "alcohol", "salted"], "green": ["شوفان", "oats", "حليب", "milk", "زبادي", "yogurt", "لوز", "almond", "سمسم", "sesame", "سلمون", "salmon", "بيض", "egg"], "protMult": 1.4, "calDelta": 450, "carbCap": null}, "liver_cirrhosis": {"red": ["مخلل", "رنجة", "فسيخ", "بسطرمة", "سجق", "لانشون", "مقلي", "نيء", "pickled", "salted", "smoked", "fried", "alcohol", "sausage", "bacon"], "green": ["بيض", "egg", "زبادي", "yogurt", "دجاج", "chicken", "شوفان", "oats", "تفاح", "apple", "أرز", "rice"], "protMult": 1.2, "calDelta": 150, "carbCap": null}, "sport_endurance": {"red": ["مقلي", "مقلية", "سجق", "هوت دوج", "fried", "sausage"], "green": ["أرز", "rice", "شوفان", "oats", "موز", "banana", "تمر", "date", "بطاطا", "sweet potato", "صدر دجاج", "chicken breast", "سلمون", "salmon"], "protMult": 1.6, "calDelta": 350, "carbCap": null}, "sport_strength": {"red": ["مقلي", "مقلية", "أوريو", "donut", "fried"], "green": ["صدر دجاج", "chicken breast", "بيض", "egg", "واي بروتين", "whey", "كازين", "casein", "تونة", "tuna", "سلمون", "salmon", "لحم", "beef", "جبن قريش", "cottage"], "protMult": 2.0, "calDelta": 250, "carbCap": null}, "healthy_aging": {"red": ["مخلل", "رنجة", "فسيخ", "سجق", "مقلي", "pickled", "salted", "fried", "sausage"], "green": ["بيض", "egg", "زبادي يوناني", "greek yogurt", "سمك", "fish", "سلمون", "salmon", "شوفان", "oats", "لوز", "almond", "بروكلي", "broccoli"], "protMult": 1.25, "calDelta": 0, "carbCap": null}, "neutropenic": {"red": ["رنجة", "فسيخ", "نيء", "سوشي", "بسطرمة", "سلطة خضراء", "raw", "sushi", "unpasteurized", "soft cheese", "blue cheese", "roquefort", "camembert"], "green": ["مطبوخ", "مسلوق", "مشوي", "cooked", "boiled", "grilled", "baked", "بيض مسلوق", "boiled egg"], "protMult": 1.4, "calDelta": 150, "carbCap": null}, "keto_epilepsy": {"red": ["أرز", "خبز", "مكرونة", "بطاطس", "عسل", "تمر", "مانجو", "موز", "عنب", "بسبوسة", "كنافة", "rice", "bread", "pasta", "potato", "honey", "date", "banana", "grape", "sugar", "oat", "bagel", "tortilla"], "green": ["أفوكادو", "avocado", "زيت زيتون", "olive oil", "بيض", "egg", "سلمون", "salmon", "لوز", "almond", "جوز", "walnut", "سبانخ", "spinach"], "protMult": 1.2, "calDelta": 0, "carbCap": 0.12}, "balanced_support": {"red": ["مقلي", "مقلية", "سجق", "هوت دوج", "لانشون", "fried", "sausage", "bacon", "donut"], "green": ["سلمون", "salmon", "جوز", "walnut", "زيت زيتون", "olive oil", "شوفان", "oats", "سبانخ", "spinach", "زبادي", "yogurt", "تفاح", "apple"], "protMult": null, "calDelta": 0, "carbCap": null}, "hypothyroid": {"red": ["بسبوسة", "كنافة", "أوريو", "donut", "fried", "مقلي"], "green": ["بيض", "egg", "سمك", "fish", "سلمون", "salmon", "تونة", "tuna", "جوز برازيلي", "brazil nut", "زبادي", "yogurt"], "protMult": 1.5, "calDelta": -150, "carbCap": null}, "hyperthyroid": {"red": ["قهوة", "شاي", "فلفل حامي", "spicy", "chili", "coffee", "energy"], "green": ["بيض", "egg", "دجاج", "chicken", "سمسم", "sesame", "شوفان", "oats", "حليب", "milk", "زبادي", "yogurt", "لوز", "almond"], "protMult": 1.5, "calDelta": 350, "carbCap": null}}, "groups": [["الغدد والتمثيل الغذائي", "Metabolic & Endocrine", [["dm", "السكري بنوعيه (عام)", "Diabetes Mellitus", "low_gi"], ["dm_t1", "السكري من النوع الأول", "Type 1 Diabetes", "low_gi"], ["dm_t2", "السكري من النوع الثاني", "Type 2 Diabetes", "low_gi"], ["prediabetes", "ما قبل السكري", "Prediabetes", "low_gi"], ["gdm", "سكري الحمل", "Gestational Diabetes", "gestational_dm"], ["insulin_res", "مقاومة الإنسولين", "Insulin Resistance", "low_gi"], ["metabolic_syn", "المتلازمة الأيضية", "Metabolic Syndrome", "low_gi"], ["pcos", "تكيس المبايض (PCOS)", "PCOS", "low_gi"], ["hypothyroid", "خمول الغدة الدرقية", "Hypothyroidism", "hypothyroid"], ["hyperthyroid", "فرط نشاط الغدة الدرقية", "Hyperthyroidism", "hyperthyroid"], ["obesity_12", "سمنة درجة أولى/ثانية", "Obesity (Class I–II)", "low_gi"], ["underweight_adult", "نحافة / سوء تغذية للبالغين", "Adult Underweight / Malnutrition", "sport_endurance"]]], ["القلب والأوعية والدهون", "Cardiovascular & Lipids", [["hypertension", "ارتفاع ضغط الدم", "Hypertension", "low_sodium"], ["hyperchol", "ارتفاع الكوليسترول الضار", "Hypercholesterolemia", "low_fat"], ["hypertrig", "ارتفاع الدهون الثلاثية", "Hypertriglyceridemia", "low_gi"], ["cad", "أمراض الشريان التاجي", "Coronary Artery Disease", "low_sodium"], ["heart_failure", "قصور القلب المزمن", "Heart Failure", "low_sodium"], ["atherosclerosis", "تصلب الشرايين", "Atherosclerosis", "low_fat"], ["post_mi", "التعافي بعد جلطة القلب", "Post-MI Recovery", "low_sodium"], ["arrhythmia", "اضطراب نظم القلب", "Cardiac Arrhythmia", "balanced_support"], ["orthostatic_hypo", "هبوط الضغط الانتصابي", "Orthostatic Hypotension", "balanced_support"], ["pad", "مرض الشرايين الطرفية", "Peripheral Artery Disease", "anti_inflam"]]], ["أمراض الدم والتجلط", "Hematology & Coagulation", [["pe", "الانسداد الرئوي (تحذير فيتامين K)", "Pulmonary Embolism (Vit K Warning)", "vit_k_warn"], ["dvt", "جلطة الأوردة العميقة (مميعات دم)", "DVT (Anticoagulant Therapy)", "vit_k_warn"], ["afib_warfarin", "الرجفان الأذيني مع الوارفارين", "AFib on Warfarin", "vit_k_warn"], ["iron_anemia", "أنيميا نقص الحديد", "Iron Deficiency Anemia", "iron_boost"], ["b12_deficiency", "نقص فيتامين ب12", "Vitamin B12 Deficiency", "b12_folate_boost"], ["folate_def", "نقص حمض الفوليك", "Folate Deficiency", "b12_folate_boost"], ["g6pd", "أنيميا الفول (G6PD)", "G6PD Deficiency (Favism)", "g6pd_favism"], ["thalassemia", "الثلاسيميا (فقر دم البحر المتوسط)", "Thalassemia", "b12_folate_boost"]]], ["الكلى والمسالك البولية", "Renal & Urologic", [["ckd_12", "أمراض الكلى المزمنة (مرحلة 1–2)", "CKD (Stage 1–2)", "low_sodium"], ["ckd", "أمراض الكلى المزمنة (مرحلة 3–4)", "CKD (Stage 3–4)", "ckd_conservative"], ["ckd_dialysis", "الفشل الكلوي / الغسيل الكلوي", "CKD Stage 5 / Dialysis", "ckd_dialysis"], ["stones_oxalate", "حصوات الكلى (أوكسالات)", "Kidney Stones (Oxalate)", "oxalate_low"], ["stones_uric", "حصوات الكلى (حمض اليوريك)", "Kidney Stones (Uric Acid)", "low_purine"], ["nephrotic", "المتلازمة الكلوية", "Nephrotic Syndrome", "low_sodium"], ["uti_recurrent", "التهاب المسالك البولية المتكرر", "Recurrent UTI", "balanced_support"], ["hyperkalemia", "ارتفاع بوتاسيوم الدم", "Hyperkalemia", "ckd_conservative"]]], ["الجهاز الهضمي والكبد", "Gastrointestinal & Hepatic", [["celiac", "حساسية الجلوتين / السيلياك", "Celiac Disease", "gluten_free"], ["ncgs", "حساسية القمح غير السيلياكية", "Non-Celiac Gluten Sensitivity", "gluten_free"], ["gerd", "ارتجاع المريء (GERD)", "GERD (Acid Reflux)", "gi_gentle"], ["gastritis", "التهاب المعدة / قرحة المعدة", "Gastritis / Peptic Ulcer", "gi_gentle"], ["ibs", "القولون العصبي (IBS)", "Irritable Bowel Syndrome (IBS)", "gi_gentle"], ["crohns", "مرض كرون", "Crohn's Disease", "gi_gentle"], ["uc", "التهاب القولون التقرحي", "Ulcerative Colitis", "gi_gentle"], ["fatty_liver", "الكبد الدهني (MASLD)", "Fatty Liver Disease (MASLD)", "low_fat"], ["cirrhosis", "تليف الكبد", "Liver Cirrhosis", "liver_cirrhosis"], ["gallstones", "حصوات / التهاب المرارة", "Gallstones / Cholecystitis", "low_fat"], ["pancreatitis", "التهاب البنكرياس المزمن", "Chronic Pancreatitis", "low_fat"], ["constipation", "الإمساك المزمن", "Chronic Constipation", "high_fiber"], ["diarrhea_acute", "الإسهال الحاد / التعافي الهضمي", "Acute Diarrhea Recovery", "gi_gentle"], ["lactose_intol", "عدم تحمل اللاكتوز", "Lactose Intolerance", "dairy_free"]]], ["العظام والمفاصل والروماتيزم", "Rheumatology, Bone & Joint", [["gout", "النقرس (Gout)", "Gout", "low_purine"], ["hyperuricemia", "ارتفاع حمض اليوريك", "Hyperuricemia", "low_purine"], ["osteoporosis", "هشاشة العظام", "Osteoporosis", "bone_vitd_boost"], ["osteopenia", "نقص كثافة العظام", "Osteopenia", "bone_vitd_boost"], ["osteoarthritis", "خشونة المفاصل", "Osteoarthritis", "anti_inflam"], ["ra", "التهاب المفاصل الروماتويدي", "Rheumatoid Arthritis", "anti_inflam"], ["fibromyalgia", "الألم العضلي الليفي", "Fibromyalgia", "anti_inflam"], ["vit_d_deficiency", "نقص فيتامين د", "Vitamin D Deficiency", "bone_vitd_boost"]]], ["الحساسيات الغذائية", "Food Allergies", [["wheat_allergy", "حساسية القمح", "Wheat Allergy", "gluten_free"], ["peanut_allergy", "حساسية الفول السوداني", "Peanut Allergy", "peanut_free"], ["treenut_allergy", "حساسية المكسرات", "Tree Nut Allergy", "treenut_free"], ["shellfish_allergy", "حساسية المحار والقشريات", "Shellfish Allergy", "shellfish_free"], ["fish_allergy", "حساسية الأسماك", "Fish Allergy", "fish_free"], ["egg_allergy", "حساسية البيض", "Egg Allergy", "egg_free"], ["milk_allergy", "حساسية حليب الأبقار", "Cow's Milk Allergy", "dairy_free"], ["soy_allergy", "حساسية الصويا", "Soy Allergy", "soy_free"]]], ["الأعصاب والصحة النفسية والنوم", "Neurology, Mental Health & Sleep", [["migraine", "الصداع النصفي", "Migraine", "gi_gentle"], ["epilepsy", "الصرع (تغذية منخفضة الكارب)", "Epilepsy (Keto-Oriented)", "keto_epilepsy"], ["parkinsons", "مرض باركنسون", "Parkinson's Disease", "high_fiber"], ["dementia_prev", "الوقاية من الخرف والزهايمر", "Cognitive Health / Dementia Risk", "anti_inflam"], ["depression_sup", "دعم غذائي للمزاج والاكتئاب الخفيف", "Mood & Mild Depression Support", "anti_inflam"], ["anxiety_sup", "دعم غذائي للقلق والتوتر", "Anxiety & Stress Support", "balanced_support"], ["insomnia", "الأرق واضطرابات النوم", "Insomnia / Sleep Support", "balanced_support"]]], ["التنفس والمناعة والأورام", "Respiratory, Immune & Oncology", [["asthma", "الربو الشعبي", "Asthma", "anti_inflam"], ["copd", "الانصداد الرئوي المزمن (COPD)", "COPD", "healthy_aging"], ["sleep_apnea", "انقطاع النفس النومي", "Sleep Apnea", "low_gi"], ["post_viral", "التعافي بعد العدوى الفيروسية", "Post-Viral Recovery", "balanced_support"], ["cancer_sup", "دعم تغذوي لمرضى الأورام", "Oncology Nutrition Support", "healthy_aging"], ["neutropenic", "احتياطات نقص المناعة (المطهو فقط)", "Neutropenic Precautions", "neutropenic"], ["lupus", "الذئبة الحمراء (SLE)", "Lupus (SLE)", "anti_inflam"], ["psoriasis", "الصدفية", "Psoriasis", "anti_inflam"]]], ["صحة المرأة ومراحل العمر والرياضة", "Women's Health, Life Stage & Sports", [["pregnancy_t1", "الحمل (الثلث الأول)", "Pregnancy (1st Trimester)", "pregnancy_t1"], ["pregnancy_t23", "الحمل (الثلث الثاني والثالث)", "Pregnancy (2nd–3rd Trimester)", "pregnancy_t23"], ["lactation", "الرضاعة الطبيعية", "Lactation / Breastfeeding", "lactation"], ["menopause", "انقطاع الطمث", "Menopause", "bone_vitd_boost"], ["endurance_ath", "رياضيي التحمل والماراثون", "Endurance Athlete", "sport_endurance"], ["strength_ath", "رياضيي القوة وبناء العضلات", "Strength / Hypertrophy Athlete", "sport_strength"], ["healthy_aging", "كبار السن (65+ سنة)", "Healthy Aging (65+)", "healthy_aging"]]]]};
+const CONDITION_MAP = {};
+CLINICAL_90.groups.forEach(([gAr, gEn, items]) => {
+    items.forEach(([id, ar, en, prof]) => {
+        CONDITION_MAP[id] = { id, ar, en, groupAr: gAr, groupEn: gEn, profile: prof };
+    });
+});
+
+function populateMedicalConditions() {
+    const sel = document.getElementById("medicalCondition");
+    if (!sel) return;
+    const prevSelected = new Set(Array.from(sel.selectedOptions).map(o => o.value));
+    const isAr = (currentLang === "ar");
+    let html = `<option value="none" ${prevSelected.has("none") ? "selected" : ""}>${isAr ? "حالة عادية / لا توجد أمراض مزمنة" : "Normal / No Chronic Conditions"}</option>`;
+    CLINICAL_90.groups.forEach(([gAr, gEn, items]) => {
+        html += `<optgroup label="${escapeHtml(isAr ? gAr : gEn)}">`;
+        items.forEach(([id, ar, en]) => {
+            html += `<option value="${id}" ${prevSelected.has(id) ? "selected" : ""}>${escapeHtml(isAr ? ar : en)}</option>`;
+        });
+        html += `</optgroup>`;
+    });
+    sel.innerHTML = html;
+}
+
+function getConditionMacroAdjustments(selectedConditions) {
+    let protOverride = null;
+    let calDelta = 0;
+    let carbCap = null;
+    selectedConditions.forEach(cid => {
+        const meta = CONDITION_MAP[cid];
+        if (!meta) return;
+        const prof = CLINICAL_90.profiles[meta.profile];
+        if (!prof) return;
+        if (prof.protMult !== null && prof.protMult !== undefined) {
+            // Safety priority: CKD conservative lowest protein cap always wins!
+            if (cid === "ckd" || cid === "hyperkalemia") {
+                protOverride = Math.min(protOverride ?? prof.protMult, prof.protMult);
+            } else if (protOverride === null) {
+                protOverride = prof.protMult;
+            } else if (protOverride > 0.85) {
+                protOverride = Math.max(protOverride, prof.protMult);
+            }
+        }
+        if (prof.calDelta) calDelta += prof.calDelta;
+        if (prof.carbCap !== null && prof.carbCap !== undefined) {
+            carbCap = (carbCap === null) ? prof.carbCap : Math.min(carbCap, prof.carbCap);
+        }
+    });
+    return { protOverride, calDelta: Math.max(-400, Math.min(500, calDelta)), carbCap };
+}
+
 function applyMedicalAdjustments() {
     const conditionSelect = document.getElementById("medicalCondition");
     const selectedOptions = Array.from(conditionSelect.selectedOptions);
+    const isAr = (currentLang === "ar");
     const notes = [];
     selectedOptions.forEach(opt => {
-        if (opt.value === "dm") notes.push("توجيه طبي (السكري): مؤشر جلايسيمي منخفض وضبط الكربوهيدرات.");
-        if (opt.value === "hypertension") notes.push("توجيه طبي (ضغط الدم): تقليل الصوديوم والأملاح.");
-        if (opt.value === "celiac") notes.push("تحذير صارم (السيلياك): منع الجلوتين نهائياً.");
-        if (opt.value === "g6pd") notes.push("تحذير (أنيميا الفول): منع البقوليات تماماً.");
-        if (opt.value === "gout") notes.push("توجيه طبي (النقرس): تقليل اللحوم الحمراء والبيورينات.");
-        if (opt.value === "ckd") notes.push("توجيه طبي (الكلى): ضبط البروتين والبوتاسيوم.");
+        if (!opt.value || opt.value === "none") return;
+        const meta = (typeof CONDITION_MAP !== "undefined") ? CONDITION_MAP[opt.value] : null;
+        if (!meta) return;
+        const prof = CLINICAL_90.profiles[meta.profile];
+        const parts = [];
+        if (prof && prof.red && prof.red.length) parts.push(isAr ? "تجنب الأطعمة الملوّنة بالأحمر" : "Avoid red-flagged items");
+        if (prof && prof.protMult) parts.push(isAr ? `ضبط البروتين (~${prof.protMult} جم/كجم)` : `Protein target (~${prof.protMult} g/kg)`);
+        if (prof && prof.calDelta) parts.push(isAr ? `تعديل سعرات (${prof.calDelta > 0 ? "+" : ""}${prof.calDelta} كال)` : `Calorie adj. (${prof.calDelta > 0 ? "+" : ""}${prof.calDelta} kcal)`);
+        notes.push(`${isAr ? meta.ar : meta.en}: ${parts.join(" | ") || (isAr ? "توجيه غذائي داعم" : "Supportive guidance")}`);
     });
     document.getElementById("medicalHistory").value = notes.join("\n");
     if (document.getElementById("resultBox").style.display === "block") generatePlan();
@@ -3108,15 +3165,23 @@ function switchWorkoutDay(secId, btn) {
 }
 
 function getMappedColor(itemText, originalColor, selectedConditions) {
-    if (selectedConditions.includes("celiac") && (itemText.includes("[جلوتين]") || itemText.includes("مكرونة") || itemText.includes("بقلاوة") || itemText.includes("قطايف") || itemText.includes("زلابية") || itemText.includes("بلح الشام") || itemText.includes("أم علي"))) return "red";
-    if (selectedConditions.includes("g6pd") && (itemText.includes("فول") || itemText.includes("عدس") || itemText.includes("طعمية") || itemText.includes("حمص") || itemText.includes("ترمس") || itemText.includes("فاصوليا") || itemText.includes("لوبيا") || itemText.includes("إداماميه"))) return "red";
-    if (selectedConditions.includes("pe") && (itemText.includes("فيتامين K") || itemText.includes("سبانخ") || itemText.includes("كبدة") || itemText.includes("كالي") || itemText.includes("سلق"))) return "red";
-    if ((selectedConditions.includes("dm") || selectedConditions.includes("prediabetes")) && (itemText.includes("عصير مانجو") || itemText.includes("بسبوسة") || itemText.includes("كنافة") || itemText.includes("لقيمات") || itemText.includes("عصيدة") || itemText.includes("بقلاوة") || itemText.includes("زلابية") || itemText.includes("بلح الشام"))) return "red";
-    if (selectedConditions.includes("gout") && (itemText.includes("كبدة") || itemText.includes("سردين") || itemText.includes("رنجة") || itemText.includes("فسيخ") || itemText.includes("قوانص"))) return "red";
-    if (selectedConditions.includes("hypertension") && (itemText.includes("مخلل") || itemText.includes("رنجة") || itemText.includes("فسيخ") || itemText.includes("قديمة") || itemText.includes("بسطرمة") || itemText.includes("بلوبيف"))) return "red";
-    if (selectedConditions.includes("fatty_liver") && (itemText.includes("مقلي") || itemText.includes("مقلية") || itemText.includes("سجق") || itemText.includes("هوت دوج") || itemText.includes("كنافة") || itemText.includes("بسبوسة"))) return "red";
-    if (selectedConditions.includes("ckd") && (itemText.includes("[عالي بوتاسيوم]") || itemText.includes("موز") || itemText.includes("رنجة") || itemText.includes("فسيخ"))) return "red";
-    return originalColor;
+    if (!selectedConditions || !selectedConditions.length) return originalColor;
+    const low = String(itemText || "").toLowerCase();
+    let isGreen = false;
+    for (const cid of selectedConditions) {
+        if (!cid || cid === "none") continue;
+        const meta = (typeof CONDITION_MAP !== "undefined") ? CONDITION_MAP[cid] : null;
+        if (!meta) continue;
+        const prof = CLINICAL_90.profiles[meta.profile];
+        if (!prof) continue;
+        for (const kw of prof.red) {
+            if (low.includes(kw.toLowerCase())) return "red";
+        }
+        for (const kw of prof.green) {
+            if (low.includes(kw.toLowerCase())) isGreen = true;
+        }
+    }
+    return isGreen ? "green" : originalColor;
 }
 
 function buildDropdown(type, dayIndex, selectedIndex = 0) {
@@ -3314,8 +3379,23 @@ function generatePlan() {
         fatGrams = Math.round((target * 0.28) / 9);
     }
 
+    // Apply 90-condition clinical macro & calorie rules safely
+    if (typeof getConditionMacroAdjustments === "function") {
+        const adj = getConditionMacroAdjustments(selectedConditions);
+        if (adj.calDelta) {
+            target = Math.max(target + adj.calDelta, gender === "male" ? 1300 : 1150);
+        }
+        if (adj.protOverride !== null) {
+            proteinGrams = Math.round((adj.protOverride < 1.0 ? protWeight : weight) * adj.protOverride);
+        }
+        if (adj.carbCap !== null) {
+            const cappedCarb = Math.max(30, Math.round((target * adj.carbCap) / 4));
+            let carbGramsTmp = cappedCarb;
+            fatGrams = Math.max(25, Math.round((target - (proteinGrams * 4) - (carbGramsTmp * 4)) / 9));
+        }
+    }
     target = Math.round(target);
-    let carbGrams = Math.max(40, Math.round((target - (proteinGrams * 4) - (fatGrams * 9)) / 4));
+    let carbGrams = Math.max(30, Math.round((target - (proteinGrams * 4) - (fatGrams * 9)) / 4));
     if (cyclingMode === "high_protein") {
         carbGrams = Math.max(40, Math.round(carbGrams * 0.70));
         target = Math.round(proteinGrams * 4 + carbGrams * 4 + fatGrams * 9);
@@ -3766,6 +3846,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE);
         if (savedKey && document.getElementById("geminiApiKeyInput")) document.getElementById("geminiApiKeyInput").value = savedKey;
     } catch (e) {}
+    populateMedicalConditions();
     switchMode("general");
     searchInteractions();
     if (typeof populatePlateDropdowns === "function") populatePlateDropdowns();
@@ -4060,12 +4141,7 @@ setLanguage = function(lang) {
         const key = el.getAttribute("data-i18n-ph");
         if (I18N[currentLang] && I18N[currentLang][key] !== undefined) el.placeholder = I18N[currentLang][key];
     });
-    const condSel = document.getElementById("medicalCondition");
-    if (condSel && I18N[currentLang].conditions) {
-        Array.from(condSel.options).forEach(opt => {
-            if (I18N[currentLang].conditions[opt.value]) opt.text = I18N[currentLang].conditions[opt.value];
-        });
-    }
+    if (typeof populateMedicalConditions === "function") populateMedicalConditions();
     applyPharmacyConfig();
     switchMode(currentMode);
     searchInteractions();
