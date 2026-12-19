@@ -3431,42 +3431,52 @@ async function sendToWhatsApp() {
     };
 
     const baseUrl = "https://aygaka-gif.github.io/nutrition-app/patient.html";
-    let patientLink = "";
 
-    // 1. Try Cloud-stored share link via Supabase RPC (short URL, patient opens from own phone)
-    try {
-        if (typeof sb !== "undefined" && sb && sb.auth) {
-            const { data: sessData } = await sb.auth.getSession();
-            if (sessData && sessData.session) {
-                showToast(currentLang === "ar" ? "جاري إنشاء رابط صفحة المريض السحابي..." : "Creating cloud patient link...", "info");
-                const { data: rpcData, error: rpcErr } = await sb.rpc("create_shared_patient_plan", {
-                    p_patient_label: calculatedData.name,
-                    p_payload: payload,
-                    p_days_valid: 90
-                });
-                if (!rpcErr && rpcData && rpcData.ok && rpcData.token) {
-                    patientLink = `${baseUrl}?t=${rpcData.token}`;
-                }
-            }
-        }
-    } catch (e) {}
-
-    // 2. Fallback to self-contained URL hash if offline or not signed in
-    if (!patientLink) {
-        patientLink = `${baseUrl}#data=${encodePortalHashPayload(payload)}`;
+    // Require Cloud session so WhatsApp ALWAYS gets a short, un-truncated Supabase link (?t=...)
+    if (typeof sb === "undefined" || !sb || !sb.auth) {
+        showToast(currentLang === "ar" ? "تعذر الاتصال بسحابة Supabase. تحقق من الإنترنت وأعد المحاولة." : "Could not connect to Supabase Cloud.", "error");
+        return;
     }
 
-    const text = currentLang === "ar"
-        ? `*تقرير ${pharmacyConfig.name} للرعاية التغذوية والصيدلانية*\nالاسم: ${calculatedData.name}\nالسعرات: ${calculatedData.target} سعرة\nالماكروز: بروتين ${calculatedData.proteinGrams}ج | كارب ${calculatedData.carbGrams}ج | دهون ${calculatedData.fatGrams}ج\n\n📱 افتح صفحتك الشخصية (لتبديل البدائل + تصوير الطبق + الباركود + التمارين وتاي شي):\n${patientLink}`
-        : `*${pharmacyConfig.name} - Clinical Nutrition Report*\nName: ${calculatedData.name}\nCalories: ${calculatedData.target} kcal\nMacros: Protein ${calculatedData.proteinGrams}g | Carbs ${calculatedData.carbGrams}g | Fat ${calculatedData.fatGrams}g\n\n📱 Open your personal portal (food swaps, plate photo, barcode scanner, workouts & Tai Chi):\n${patientLink}`;
+    try {
+        const { data: sessData, error: sessErr } = await sb.auth.getSession();
+        if (sessErr || !sessData || !sessData.session) {
+            showToast(
+                currentLang === "ar"
+                    ? "سجّل دخولك في «حساب العيادة» أولاً عشان نبعت رابط سحابي قصير ومضمون للمريض!"
+                    : "Please sign in to Clinic Cloud first to send a short, reliable patient link!",
+                "error"
+            );
+            if (typeof openCloudAuthModal === "function") openCloudAuthModal();
+            return;
+        }
 
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-    showToast(
-        patientLink.includes("?t=")
-            ? (currentLang === "ar" ? "تم حفظ الخطة سحابياً وتجهيز رابط المريض!" : "Plan saved to cloud & link ready!")
-            : (currentLang === "ar" ? "تم تجهيز رابط صفحة المريض على واتساب!" : "Personal patient link ready on WhatsApp!"),
-        "success"
-    );
+        showToast(currentLang === "ar" ? "جاري حفظ خطة المريض سحابياً..." : "Saving patient plan to cloud...", "info");
+        const { data: rpcData, error: rpcErr } = await sb.rpc("create_shared_patient_plan", {
+            p_patient_label: calculatedData.name,
+            p_payload: payload,
+            p_days_valid: 90
+        });
+
+        if (rpcErr) {
+            showToast("Supabase Error: " + (rpcErr.message || String(rpcErr)), "error");
+            return;
+        }
+        if (!rpcData || !rpcData.ok || !rpcData.token) {
+            showToast("Error: " + ((rpcData && rpcData.error) || "Could not create share token"), "error");
+            return;
+        }
+
+        const patientLink = `${baseUrl}?t=${rpcData.token}`;
+        const text = currentLang === "ar"
+            ? `*تقرير ${pharmacyConfig.name} للرعاية التغذوية والصيدلانية*\nالاسم: ${calculatedData.name}\nالسعرات: ${calculatedData.target} سعرة\nالماكروز: بروتين ${calculatedData.proteinGrams}ج | كارب ${calculatedData.carbGrams}ج | دهون ${calculatedData.fatGrams}ج\n\n📱 افتح صفحتك الشخصية (لتبديل البدائل + تصوير الطبق + الباركود + التمارين وتاي شي):\n${patientLink}`
+            : `*${pharmacyConfig.name} - Clinical Nutrition Report*\nName: ${calculatedData.name}\nCalories: ${calculatedData.target} kcal\nMacros: Protein ${calculatedData.proteinGrams}g | Carbs ${calculatedData.carbGrams}g | Fat ${calculatedData.fatGrams}g\n\n📱 Open your personal portal (food swaps, plate photo, barcode scanner, workouts & Tai Chi):\n${patientLink}`;
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+        showToast(currentLang === "ar" ? "تم حفظ الخطة سحابياً وتجهيز رابط المريض القصير!" : "Plan saved to cloud & short link ready!", "success");
+    } catch (e) {
+        showToast("Cloud Error: " + ((e && e.message) ? e.message : String(e)), "error");
+    }
 }
 
 
