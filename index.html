@@ -3669,7 +3669,7 @@ async function sendToWhatsApp() {
         const { data: rpcData, error: rpcErr } = await sb.rpc("create_shared_patient_plan", {
             p_patient_label: calculatedData.name,
             p_payload: payload,
-            p_days_valid: 90
+            p_days_valid: 6
         });
 
         if (rpcErr) {
