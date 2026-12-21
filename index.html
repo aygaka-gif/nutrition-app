@@ -971,7 +971,7 @@ async function redeemSubscriptionCodeCloud(code) {
 
 async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
     if (!sb) throw new Error("Supabase client not initialized");
-    const { data, error } = await sb.functions.invoke("analyze-plate", {
+    const { data, error } = await sb.functions.invoke("smart-function", {
         body: { imageBase64, mimeType, lang }
     });
     if (error) {
