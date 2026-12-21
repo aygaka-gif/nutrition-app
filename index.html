@@ -971,7 +971,7 @@ async function redeemSubscriptionCodeCloud(code) {
 
 async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
     if (!sb) throw new Error("Supabase client not initialized");
-    const { data, error } = await sb.functions.invoke("smart-function", {
+    const { data, error } = await sb.functions.invoke("analyze-plate", {
         body: { imageBase64, mimeType, lang }
     });
     if (error) {
@@ -2300,14 +2300,6 @@ function submitInstaPayOrder() {
 
     window.open(`https://wa.me/${INSTAPAY_CONFIG.whatsapp}?text=${msg}`, "_blank");
     showToast("تم تجهيز رسالة التفعيل عبر واتساب بنجاح.", "success");
-}
-
-function parseActivationCode(code) {
-    if (/^IP-1M\d{6}$/.test(code)) return { valid: true, days: 30, label: "باقة شهر واحد" };
-    if (/^IP-3M\d{6}$/.test(code)) return { valid: true, days: 90, label: "باقة 3 شهور" };
-    if (/^IP-6M\d{6}$/.test(code)) return { valid: true, days: 180, label: "باقة 6 شهور" };
-    if (/^IP-\d{6}$/.test(code)) return { valid: true, days: 30, label: "باقة شهر واحد" };
-    return { valid: false, days: 0, label: "" };
 }
 
 async function activateWithCode() {
