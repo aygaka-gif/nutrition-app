@@ -3305,10 +3305,15 @@ function buildDropdown(type, dayIndex, selectedIndex = 0) {
 function recalculateDay(dayIndex) {
     const selects = document.querySelectorAll(`.food-select.day-${dayIndex}`);
     let calories = 0, carbs = 0, protein = 0, fat = 0;
+    const currentPicks = [];
     selects.forEach(select => {
         const v = select.value.split(",").map(Number);
         calories += v[0]; carbs += v[1]; protein += v[2]; fat += v[3];
+        currentPicks.push(select.selectedIndex >= 0 ? select.selectedIndex : 0);
     });
+    if (calculatedData && Array.isArray(calculatedData.days) && calculatedData.days[dayIndex - 1] && currentPicks.length > 0) {
+        calculatedData.days[dayIndex - 1].picks = currentPicks;
+    }
     document.getElementById(`day-${dayIndex}-cal`).innerText = Math.round(calories);
     document.getElementById(`day-${dayIndex}-carb`).innerText = Math.round(carbs * 10) / 10;
     document.getElementById(`day-${dayIndex}-prot`).innerText = Math.round(protein * 10) / 10;
@@ -3613,6 +3618,17 @@ async function sendToWhatsApp() {
     });
 
     const medicalWarnings = (document.getElementById("medicalHistory")?.value || "").trim();
+
+    // Sync any manual dropdown edits from the live DOM before sending to Supabase
+    if (calculatedData && Array.isArray(calculatedData.days)) {
+        calculatedData.days.forEach((dayObj, idx) => {
+            const dNum = dayObj && dayObj.day ? dayObj.day : (idx + 1);
+            const liveSelects = document.querySelectorAll(`.food-select.day-${dNum}`);
+            if (liveSelects.length > 0) {
+                dayObj.picks = Array.from(liveSelects).map(s => (s.selectedIndex >= 0 ? s.selectedIndex : 0));
+            }
+        });
+    }
 
     const payload = {
         name: calculatedData.name,
