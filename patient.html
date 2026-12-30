@@ -446,11 +446,11 @@ function renderPortal() {
                 <span>${tx("day")} ${d.day} (${tx("target")}: ${d.cal} ${tx("kcal")})</span>
                 <span>🔄 ${esc(d.label || "")}</span>
             </div>
-            <div class="meal-row"><div class="meal-label">${ml[0]}</div><div class="meal-selects">${buildSel("starch", d.day, 0, p[0])}${buildSel("protein", d.day, 1, p[1])}${buildSel("milk", d.day, 2, p[2])}</div></div>
+            <div class="meal-row"><div class="meal-label">${ml[0]}</div><div class="meal-selects">${buildSel("starch", d.day, 0, p[0])}${buildSel("protein", d.day, 1, p[1])}${buildSel("legumes", d.day, 14, p[14] || 0)}${buildSel("milk", d.day, 2, p[2])}</div></div>
             <div class="meal-row"><div class="meal-label">${ml[1]}</div><div class="meal-selects">${buildSel(isThin ? "smoothie" : "fruit", d.day, 3, p[3])}${buildSel("fat", d.day, 4, p[4])}</div></div>
             <div class="meal-row"><div class="meal-label">${ml[2]}</div><div class="meal-selects">${buildSel("starch", d.day, 5, p[5])}${buildSel("protein", d.day, 6, p[6])}${buildSel("legumes", d.day, 7, p[7])}${buildSel("veg", d.day, 8, p[8])}</div></div>
             <div class="meal-row"><div class="meal-label">${ml[3]}</div><div class="meal-selects">${buildSel("milk", d.day, 9, p[9])}${buildSel("sweets", d.day, 10, p[10])}</div></div>
-            <div class="meal-row" style="border-bottom:none;"><div class="meal-label">${ml[4]}</div><div class="meal-selects">${buildSel("protein", d.day, 11, p[11])}${buildSel("starch", d.day, 12, p[12])}${buildSel("veg", d.day, 13, p[13])}</div></div>
+            <div class="meal-row" style="border-bottom:none;"><div class="meal-label">${ml[4]}</div><div class="meal-selects">${buildSel("protein", d.day, 11, p[11])}${buildSel("starch", d.day, 12, p[12])}${buildSel("legumes", d.day, 15, p[15] || 0)}${buildSel("veg", d.day, 13, p[13])}</div></div>
             <div class="day-sum">
                 <span>${tx("actual")}: <b id="pd-${d.day}-cal">0</b> / ${d.cal}</span>
                 <span>${tx("lblCarb")}: <b id="pd-${d.day}-c">0</b>/${d.carb}</span>

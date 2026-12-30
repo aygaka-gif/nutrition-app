@@ -3285,7 +3285,7 @@ function getMappedColor(itemText, originalColor, selectedConditions) {
     return isGreen ? "green" : originalColor;
 }
 
-function buildDropdown(type, dayIndex, selectedIndex = 0) {
+function buildDropdown(type, dayIndex, selectedIndex = 0, slotIndex = -1) {
     const list = foodExchangesData[type] || [];
     const conditionSelect = document.getElementById("medicalCondition");
     const selectedConditions = conditionSelect ? Array.from(conditionSelect.selectedOptions).map(opt => opt.value) : ["none"];
@@ -3299,20 +3299,23 @@ function buildDropdown(type, dayIndex, selectedIndex = 0) {
         const text = item[1] === 0 ? dispName : `${prefix}${dispName} (${item[1]} ${t("calUnit")} | ${item[2]}${t("gShort")} ${t("cShort")} | ${item[3]}${t("gShort")} ${t("pShort")} | ${item[4]}${t("gShort")} ${t("fShort")})`;
         return `<option value="${item[1]},${item[2]},${item[3]},${item[4]}" class="${cssClass}" ${idx === selectedIndex ? "selected" : ""}>${text}</option>`;
     }).join("");
-    return `<select class="food-select day-${dayIndex}" onchange="recalculateDay(${dayIndex})">${options}</select>`;
+    const slotAttr = slotIndex >= 0 ? ` data-slot="${slotIndex}"` : "";
+    return `<select class="food-select day-${dayIndex}"${slotAttr} onchange="recalculateDay(${dayIndex})">${options}</select>`;
 }
 
 function recalculateDay(dayIndex) {
     const selects = document.querySelectorAll(`.food-select.day-${dayIndex}`);
     let calories = 0, carbs = 0, protein = 0, fat = 0;
     const currentPicks = [];
-    selects.forEach(select => {
+    selects.forEach((select, domIdx) => {
         const v = select.value.split(",").map(Number);
         calories += v[0]; carbs += v[1]; protein += v[2]; fat += v[3];
-        currentPicks.push(select.selectedIndex >= 0 ? select.selectedIndex : 0);
+        const ds = select.getAttribute("data-slot");
+        const targetIdx = ds !== null && ds !== "" ? parseInt(ds, 10) : domIdx;
+        currentPicks[targetIdx] = select.selectedIndex >= 0 ? select.selectedIndex : 0;
     });
     if (calculatedData && Array.isArray(calculatedData.days) && calculatedData.days[dayIndex - 1] && currentPicks.length > 0) {
-        calculatedData.days[dayIndex - 1].picks = currentPicks;
+        calculatedData.days[dayIndex - 1].picks = Array.from({ length: currentPicks.length }, (_, i) => currentPicks[i] ?? 0);
     }
     document.getElementById(`day-${dayIndex}-cal`).innerText = Math.round(calories);
     document.getElementById(`day-${dayIndex}-carb`).innerText = Math.round(carbs * 10) / 10;
@@ -3356,7 +3359,9 @@ function selectVariedDayPlan(dayIdx, dayTarget, selectedConditions, isThinness, 
         { cat: "sweets", allowZero: true },
         { cat: "protein", allowZero: false },
         { cat: "starch", allowZero: true },
-        { cat: "veg", allowZero: false }
+        { cat: "veg", allowZero: false },
+        { cat: "legumes", allowZero: true }, // slot 14: breakfast legumes
+        { cat: "legumes", allowZero: true }  // slot 15: dinner legumes
     ];
 
     const slotOptions = slots.map(s => getEligibleIndices(s.cat, selectedConditions, s.allowZero));
@@ -3367,6 +3372,9 @@ function selectVariedDayPlan(dayIdx, dayTarget, selectedConditions, isThinness, 
         const nonZero = opts.filter(o => o.idx !== 0);
         if (s.allowZero && s.cat === "sweets" && dayTarget.cal < 1900 && !isThinness) {
             return opts[0]; // default 0 sweets for lower-calorie plans
+        }
+        if (si === 14 || si === 15) {
+            return opts[0]; // breakfast/dinner legumes optional (doctor can pick)
         }
         const pool = nonZero.length ? nonZero : opts;
         // Sort by usage count ascending, then green first, then rotate by dayIdx + si
@@ -3403,7 +3411,7 @@ function selectVariedDayPlan(dayIdx, dayTarget, selectedConditions, isThinness, 
 
     // Coordinate descent refinement (3 passes) to hit daily Calories, Protein, Carbs & Fat
     for (let pass = 0; pass < 3; pass++) {
-        for (let si = 0; si < slots.length; si++) {
+        for (let si = 0; si < 14; si++) {
             let bestOpt = chosen[si];
             let bestScore = scorePlan(chosen);
             for (const cand of slotOptions[si]) {
@@ -3565,11 +3573,11 @@ function generatePlan() {
                     <span class="day-title">${t("dayWord")} ${d} (${t("targetWord")}: ${dayCal} ${t("calUnit")} | ${t("cShort")} ${dayCarb}${t("gShort")} | ${t("pShort")} ${dayProt}${t("gShort")} | ${t("fShort")} ${dayFat}${t("gShort")})</span>
                     <span class="cycle-badge">🔄 ${cycleLabel}</span>
                 </div>
-                <div class="meal-row"><div class="meal-name">${t("mealBreakfast")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[0])}${buildDropdown("protein", d, picks[1])}${buildDropdown("milk", d, picks[2])}</div></div>
-                <div class="meal-row"><div class="meal-name">${t("mealSnack1")}</div><div class="meal-selects">${isThinness ? buildDropdown("smoothie", d, picks[3]) : buildDropdown("fruit", d, picks[3])}${buildDropdown("fat", d, picks[4])}</div></div>
-                <div class="meal-row"><div class="meal-name">${t("mealLunch")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[5])}${buildDropdown("protein", d, picks[6])}${buildDropdown("legumes", d, picks[7])}${buildDropdown("veg", d, picks[8])}</div></div>
-                <div class="meal-row"><div class="meal-name">${t("mealSnack2")}</div><div class="meal-selects">${buildDropdown("milk", d, picks[9])}${buildDropdown("sweets", d, picks[10])}</div></div>
-                <div class="meal-row"><div class="meal-name">${t("mealDinner")}</div><div class="meal-selects">${buildDropdown("protein", d, picks[11])}${buildDropdown("starch", d, picks[12])}${buildDropdown("veg", d, picks[13])}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealBreakfast")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[0], 0)}${buildDropdown("protein", d, picks[1], 1)}${buildDropdown("legumes", d, picks[14] || 0, 14)}${buildDropdown("milk", d, picks[2], 2)}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealSnack1")}</div><div class="meal-selects">${isThinness ? buildDropdown("smoothie", d, picks[3], 3) : buildDropdown("fruit", d, picks[3], 3)}${buildDropdown("fat", d, picks[4], 4)}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealLunch")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[5], 5)}${buildDropdown("protein", d, picks[6], 6)}${buildDropdown("legumes", d, picks[7], 7)}${buildDropdown("veg", d, picks[8], 8)}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealSnack2")}</div><div class="meal-selects">${buildDropdown("milk", d, picks[9], 9)}${buildDropdown("sweets", d, picks[10], 10)}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealDinner")}</div><div class="meal-selects">${buildDropdown("protein", d, picks[11], 11)}${buildDropdown("starch", d, picks[12], 12)}${buildDropdown("legumes", d, picks[15] || 0, 15)}${buildDropdown("veg", d, picks[13], 13)}</div></div>
                 <div class="day-summary">
                     <span>${t("actualWord")}: <span id="day-${d}-cal">0</span> / ${dayCal} ${t("calUnit")}</span>
                     <span>${t("carbLabel")}: <span id="day-${d}-carb">0</span> / ${dayCarb}${t("gShort")}</span>
@@ -3625,7 +3633,13 @@ async function sendToWhatsApp() {
             const dNum = dayObj && dayObj.day ? dayObj.day : (idx + 1);
             const liveSelects = document.querySelectorAll(`.food-select.day-${dNum}`);
             if (liveSelects.length > 0) {
-                dayObj.picks = Array.from(liveSelects).map(s => (s.selectedIndex >= 0 ? s.selectedIndex : 0));
+                const syncedPicks = [];
+                liveSelects.forEach((s, domIdx) => {
+                    const ds = s.getAttribute("data-slot");
+                    const targetIdx = ds !== null && ds !== "" ? parseInt(ds, 10) : domIdx;
+                    syncedPicks[targetIdx] = s.selectedIndex >= 0 ? s.selectedIndex : 0;
+                });
+                dayObj.picks = Array.from({ length: syncedPicks.length }, (_, i) => syncedPicks[i] ?? 0);
             }
         });
     }
