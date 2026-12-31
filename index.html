@@ -3733,6 +3733,12 @@ async function sendToWhatsApp() {
         country: calculatedData.country || "eg",
         lang: calculatedData.lang || currentLang,
         days: calculatedData.days || [],
+        hideAds: (() => {
+            try {
+                const sub = JSON.parse(localStorage.getItem(SUBSCRIPTION_STORAGE_KEY) || "null");
+                return !!(sub && sub.active && typeof getRemainingDays === "function" && getRemainingDays(sub.expiresAt) > 0);
+            } catch (e) { return false; }
+        })(),
         clinic: {
             name: pharmacyConfig.name,
             doctor: pharmacyConfig.doctor,

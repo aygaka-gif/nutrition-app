@@ -110,7 +110,9 @@
         .state-msg { text-align: center; padding: 40px 20px; color: var(--muted); font-weight: 700; }
         .footer { text-align: center; font-size: 11px; color: var(--muted); padding: 16px 12px; }
         .footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
-    </style>
+    .nep-ad-slot { margin: 16px auto; max-width: 960px; padding: 10px 14px; border-radius: 10px; border: 1px dashed #94a3b8; background: #f8fafc; color: #64748b; text-align: center; font-size: 0.78rem; }
+@media print { .nep-ad-slot { display: none !important; } }
+</style>
 </head>
 <body>
 
@@ -231,6 +233,7 @@
 <footer class="footer">
     <a href="privacy.html" target="_blank">Privacy Policy | سياسة الخصوصية</a> &bull;
     <a href="terms.html" target="_blank">Terms | الشروط</a>
+<div id="patientAdBanner" class="nep-ad-slot no-print" style="display:none;"></div>
 </footer>
 
 <script>
@@ -460,6 +463,7 @@ function renderPortal() {
         </div>`;
     });
     document.getElementById("daysWrap").innerHTML = html;
+    if (typeof initPatientAdBanner === "function") initPatientAdBanner(typeof DATA !== "undefined" ? DATA : (window.portalData || null));
     days.forEach(d => recalcPtDay(d.day));
 
     // Plate dropdowns
@@ -703,6 +707,35 @@ async function initPortal() {
 }
 
 document.addEventListener("DOMContentLoaded", initPortal);
+
+// ==================== SMART FREE-WITH-ADS (PATIENT PORTAL) ====================
+const PATIENT_AD_CONFIG = {
+    adsenseEnabled: false, // Set true after AdSense approval
+    publisherId: "",       // Example: "ca-pub-XXXXXXXXXXXXXXXX"
+    slotId: ""             // Example: "1234567890"
+};
+
+function initPatientAdBanner(planPayload) {
+    const slot = document.getElementById("patientAdBanner");
+    if (!slot) return;
+    // Never show ads to patients of paid Pro doctors
+    if (planPayload && planPayload.hideAds === true) {
+        slot.style.display = "none";
+        return;
+    }
+    if (PATIENT_AD_CONFIG.adsenseEnabled && PATIENT_AD_CONFIG.publisherId && PATIENT_AD_CONFIG.slotId) {
+        const s = document.createElement("script");
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(PATIENT_AD_CONFIG.publisherId)}`;
+        document.head.appendChild(s);
+        slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${PATIENT_AD_CONFIG.publisherId}" data-ad-slot="${PATIENT_AD_CONFIG.slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+        slot.style.display = "block";
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    } else {
+        slot.style.display = "none";
+    }
+}
 </script>
 </body>
 </html>
