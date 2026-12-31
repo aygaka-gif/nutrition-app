@@ -821,7 +821,9 @@
         .country-card .flag { font-size: 28px; display: block; margin-bottom: 6px; }
         .country-card strong { display: block; font-size: 13px; color: var(--text-main); }
         .country-card span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-    </style>
+    .nep-ad-slot { margin: 16px auto; max-width: 960px; padding: 10px 14px; border-radius: 10px; border: 1px dashed #94a3b8; background: #f8fafc; color: #64748b; text-align: center; font-size: 0.78rem; }
+@media print { .nep-ad-slot { display: none !important; } }
+</style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <script>
@@ -1652,6 +1654,7 @@ async function analyzeMealPlateViaEdge(imageBase64, mimeType, lang = "ar") {
 
                 <h4 data-i18n="tableTitle" style="margin-top: 20px; font-size: 14px; color: var(--dark);">جدول الوجبات والبدائل مع التدقيق اللحظي:</h4>
                 <div id="sixDaysContainer"></div>
+                <div class="nep-ad-slot no-print" style="display:none;" id="nepAdBannerInline"></div>
 
                 <div class="print-footer-branding">
                     <div>
@@ -3338,6 +3341,73 @@ function getEligibleIndices(cat, selectedConditions, allowZero = true) {
     return eligible;
 }
 
+function findFoodIdxByTerms(cat, termsList, fallbackIdx = 0) {
+    const list = foodExchangesData[cat] || [];
+    for (const terms of termsList) {
+        const lowerTerms = terms.map(x => x.toLowerCase());
+        const hit = list.findIndex(item => {
+            const name = String(item[0] || "").toLowerCase();
+            return lowerTerms.every(t => name.includes(t));
+        });
+        if (hit >= 0) return hit;
+    }
+    return fallbackIdx < list.length ? fallbackIdx : 0;
+}
+
+function buildDoctorTemplatePicks(dayIdx) {
+    const d = (dayIdx - 1) % 6; // 0..5 rotation
+    const breadBaladi = findFoodIdxByTerms("starch", [["1/2", "رغيف بلدي"], ["نصف", "رغيف"], ["bread", "1/2"]], 1);
+    const breadBrown  = findFoodIdxByTerms("starch", [["1/2", "رغيف أسمر"], ["رغيف سن"], ["brown", "bread"], ["whole wheat"]], breadBaladi);
+    const eggs4       = findFoodIdxByTerms("protein", [["4 بيضات"], ["4 egg"]], 3);
+    const cottage100  = findFoodIdxByTerms("protein", [["100", "قريش"], ["جبن قريش"], ["cottage"]], eggs4);
+    const fulHalfCup  = findFoodIdxByTerms("legumes", [["1/2", "فول"], ["فول مدمس"], ["fava"]], 1);
+    const saladGreen  = findFoodIdxByTerms("veg", [["سلطة خضراء"], ["green salad"], ["salad"]], 1);
+    const saladCukeTom= findFoodIdxByTerms("veg", [["خيار", "طماطم"], ["cucumber", "tomato"]], saladGreen);
+    const apple       = findFoodIdxByTerms("fruit", [["1 ثمرة تفاح"], ["تفاح"], ["apple"]], 1);
+    const chicken210  = findFoodIdxByTerms("protein", [["210", "فراخ"], ["210", "دجاج"], ["chicken", "210"]], 5);
+    const tunaCan     = findFoodIdxByTerms("protein", [["تونة مصفاة"], ["تونة"], ["tuna"]], chicken210);
+    const skimMilk    = findFoodIdxByTerms("milk", [["حليب خالي الدسم"], ["خالي الدسم"], ["skim milk"]], 1);
+    const rayeb       = findFoodIdxByTerms("milk", [["رايب"], ["لبن رايب"], ["buttermilk"], ["kefir"]], skimMilk);
+    const greekYogurt = findFoodIdxByTerms("milk", [["زبادي يوناني", "قليل"], ["زبادي يوناني"], ["greek yogurt"]], skimMilk);
+
+    const bfBread   = (d % 2 === 0) ? breadBaladi : breadBrown;
+    const bfProtein = (d % 2 === 0) ? eggs4 : cottage100;
+    const bfSalad   = (d === 1 || d === 4) ? saladCukeTom : saladGreen;
+    const lunchProt = (d % 2 === 0) ? chicken210 : tunaCan;
+    const lunchVeg  = (d === 2 || d === 5) ? saladCukeTom : saladGreen;
+    const snk2Milk  = (d % 2 === 0) ? skimMilk : rayeb;
+
+    // Dinner cycles through: 4 eggs -> Greek yogurt -> 100g cottage cheese
+    const dnMode = d % 3;
+    const dnProtein = (dnMode === 0) ? eggs4 : (dnMode === 2 ? cottage100 : 0);
+    const dnMilk    = (dnMode === 1) ? greekYogurt : 0;
+
+    // Exact 18-slot layout:
+    // 0:bf_starch 1:bf_prot 2:bf_milk 3:snk1_fruit 4:snk1_fat
+    // 5:lu_starch 6:lu_prot 7:lu_legumes 8:lu_veg 9:snk2_milk 10:snk2_sweets
+    // 11:dn_prot 12:dn_starch 13:dn_veg 14:bf_legumes 15:dn_legumes 16:bf_veg 17:dn_milk
+    return [
+        bfBread,      // 0: breakfast starch (1/2 loaf)
+        bfProtein,    // 1: breakfast protein (4 eggs / 100g cottage)
+        0,            // 2: breakfast milk (none)
+        apple,        // 3: snack 1 (apple)
+        0,            // 4: snack 1 fat (none)
+        0,            // 5: lunch starch (none)
+        lunchProt,    // 6: lunch protein (210g chicken / canned tuna)
+        0,            // 7: lunch legumes (none)
+        lunchVeg,     // 8: lunch salad
+        snk2Milk,     // 9: snack 2 milk (skim milk / rayeb)
+        0,            // 10: snack 2 sweets (none)
+        dnProtein,    // 11: dinner protein (4 eggs / none / 100g cottage)
+        0,            // 12: dinner starch (none)
+        saladCukeTom, // 13: dinner tomato & cucumber salad
+        fulHalfCup,   // 14: breakfast legumes (1/2 cup ful)
+        0,            // 15: dinner legumes (none)
+        bfSalad,      // 16: breakfast salad
+        dnMilk        // 17: dinner milk (Greek yogurt on days 2 & 5)
+    ];
+}
+
 function selectVariedDayPlan(dayIdx, dayTarget, selectedConditions, isThinness, usedCounts) {
     // 14 slots across 5 meals:
     // Breakfast (3): starch, protein, milk
@@ -3361,7 +3431,9 @@ function selectVariedDayPlan(dayIdx, dayTarget, selectedConditions, isThinness, 
         { cat: "starch", allowZero: true },
         { cat: "veg", allowZero: false },
         { cat: "legumes", allowZero: true }, // slot 14: breakfast legumes
-        { cat: "legumes", allowZero: true }  // slot 15: dinner legumes
+        { cat: "legumes", allowZero: true }, // slot 15: dinner legumes
+        { cat: "veg", allowZero: true },     // slot 16: breakfast veg/salad
+        { cat: "milk", allowZero: true }     // slot 17: dinner milk (e.g. Greek yogurt)
     ];
 
     const slotOptions = slots.map(s => getEligibleIndices(s.cat, selectedConditions, s.allowZero));
@@ -3373,8 +3445,8 @@ function selectVariedDayPlan(dayIdx, dayTarget, selectedConditions, isThinness, 
         if (s.allowZero && s.cat === "sweets" && dayTarget.cal < 1900 && !isThinness) {
             return opts[0]; // default 0 sweets for lower-calorie plans
         }
-        if (si === 14 || si === 15) {
-            return opts[0]; // breakfast/dinner legumes optional (doctor can pick)
+        if (si >= 14) {
+            return opts[0]; // breakfast legumes/veg & dinner legumes/milk optional
         }
         const pool = nonZero.length ? nonZero : opts;
         // Sort by usage count ascending, then green first, then rotate by dayIdx + si
@@ -3564,7 +3636,9 @@ function generatePlan() {
             cycleLabel = "High Protein / Low Carb";
         }
         const dayCal = Math.round(dayProt * 4 + dayCarb * 4 + dayFat * 9);
-        const picks = selectVariedDayPlan(d, { cal: dayCal, carb: dayCarb, prot: dayProt, fat: dayFat }, selectedConditions, isThinness, usedCounts);
+        const picks = (currentMode === "general")
+            ? buildDoctorTemplatePicks(d)
+            : selectVariedDayPlan(d, { cal: dayCal, carb: dayCarb, prot: dayProt, fat: dayFat }, selectedConditions, isThinness, usedCounts);
         calculatedData.days.push({ day: d, label: cycleLabel, cal: dayCal, carb: dayCarb, prot: dayProt, fat: dayFat, picks: picks });
 
         daysHTML += `
@@ -3573,11 +3647,11 @@ function generatePlan() {
                     <span class="day-title">${t("dayWord")} ${d} (${t("targetWord")}: ${dayCal} ${t("calUnit")} | ${t("cShort")} ${dayCarb}${t("gShort")} | ${t("pShort")} ${dayProt}${t("gShort")} | ${t("fShort")} ${dayFat}${t("gShort")})</span>
                     <span class="cycle-badge">🔄 ${cycleLabel}</span>
                 </div>
-                <div class="meal-row"><div class="meal-name">${t("mealBreakfast")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[0], 0)}${buildDropdown("protein", d, picks[1], 1)}${buildDropdown("legumes", d, picks[14] || 0, 14)}${buildDropdown("milk", d, picks[2], 2)}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealBreakfast")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[0], 0)}${buildDropdown("protein", d, picks[1], 1)}${buildDropdown("legumes", d, picks[14] || 0, 14)}${buildDropdown("veg", d, picks[16] || 0, 16)}${buildDropdown("milk", d, picks[2], 2)}</div></div>
                 <div class="meal-row"><div class="meal-name">${t("mealSnack1")}</div><div class="meal-selects">${isThinness ? buildDropdown("smoothie", d, picks[3], 3) : buildDropdown("fruit", d, picks[3], 3)}${buildDropdown("fat", d, picks[4], 4)}</div></div>
                 <div class="meal-row"><div class="meal-name">${t("mealLunch")}</div><div class="meal-selects">${buildDropdown("starch", d, picks[5], 5)}${buildDropdown("protein", d, picks[6], 6)}${buildDropdown("legumes", d, picks[7], 7)}${buildDropdown("veg", d, picks[8], 8)}</div></div>
                 <div class="meal-row"><div class="meal-name">${t("mealSnack2")}</div><div class="meal-selects">${buildDropdown("milk", d, picks[9], 9)}${buildDropdown("sweets", d, picks[10], 10)}</div></div>
-                <div class="meal-row"><div class="meal-name">${t("mealDinner")}</div><div class="meal-selects">${buildDropdown("protein", d, picks[11], 11)}${buildDropdown("starch", d, picks[12], 12)}${buildDropdown("legumes", d, picks[15] || 0, 15)}${buildDropdown("veg", d, picks[13], 13)}</div></div>
+                <div class="meal-row"><div class="meal-name">${t("mealDinner")}</div><div class="meal-selects">${buildDropdown("protein", d, picks[11], 11)}${buildDropdown("milk", d, picks[17] || 0, 17)}${buildDropdown("starch", d, picks[12], 12)}${buildDropdown("legumes", d, picks[15] || 0, 15)}${buildDropdown("veg", d, picks[13], 13)}</div></div>
                 <div class="day-summary">
                     <span>${t("actualWord")}: <span id="day-${d}-cal">0</span> / ${dayCal} ${t("calUnit")}</span>
                     <span>${t("carbLabel")}: <span id="day-${d}-carb">0</span> / ${dayCarb}${t("gShort")}</span>
@@ -4615,6 +4689,41 @@ async function handleDeletePatientCloud(id) {
     } catch (e) { showToast("خطأ في الحذف: " + (e.message || e), "error"); }
 }
 document.addEventListener("DOMContentLoaded", () => { setTimeout(syncCloudAuthUI, 400); });
+
+// ==================== FREE WITH ADS CONFIG ====================
+const AD_CONFIG = {
+    mode: "free_with_ads",
+    adsenseEnabled: false,       // Set true after adding your Google AdSense Publisher ID
+    publisherId: "",             // Example: "ca-pub-XXXXXXXXXXXXXXXX"
+    slotId: ""                   // Example: "1234567890"
+};
+
+function initFreeWithAdsBanner() {
+    const slot = document.getElementById("nepAdBannerTop");
+    if (!slot) return;
+    // Hide ads automatically for paid ad-free Pro subscribers
+    try {
+        const sub = JSON.parse(localStorage.getItem(SUBSCRIPTION_STORAGE_KEY) || "null");
+        if (sub && sub.active && typeof getRemainingDays === "function" && getRemainingDays(sub.expiresAt) > 0) {
+            slot.style.display = "none";
+            return;
+        }
+    } catch (e) {}
+    if (AD_CONFIG.adsenseEnabled && AD_CONFIG.publisherId && AD_CONFIG.slotId) {
+        const s = document.createElement("script");
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(AD_CONFIG.publisherId)}`;
+        document.head.appendChild(s);
+        slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CONFIG.publisherId}" data-ad-slot="${AD_CONFIG.slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+        slot.style.display = "block";
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    } else {
+        // Keep hidden from users/reviewers until real ad unit ID is configured
+        slot.style.display = "none";
+    }
+}
+document.addEventListener("DOMContentLoaded", initFreeWithAdsBanner);
 </script>
 
 <!-- ==================== GLOBAL COUNTRY SELECTOR MODAL ==================== -->
@@ -4630,5 +4739,6 @@ document.addEventListener("DOMContentLoaded", () => { setTimeout(syncCloudAuthUI
         <div id="countryLoadStatus" style="font-size:12px; text-align:center; color:var(--primary); font-weight:700; min-height:18px;"></div>
     </div>
 </div>
+<div id="nepAdBannerTop" class="nep-ad-slot no-print" style="display:none;"></div>
 </body>
 </html>
